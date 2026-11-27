@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment review</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1>Assessment</h1>
+  <p class="lede">The assessment agent proposes an evaluation from each learner's answers and reflection. You decide; only then does the
+  certification step verify the learner's learning states and record whether the cluster is achieved.</p></div>
+</div>
+<div class="review">
+  <aside>
+    <table class="attempts">
+      <thead><tr><th>Learner</th><th>Submitted</th><th>Status</th></tr></thead>
+      <tbody id="list"><tr class="empty"><td colspan="3">Loading…</td></tr></tbody>
+    </table>
+    <div id="def" class="small" style="margin-top:22px"></div>
+  </aside>
+  <main id="detail"></main>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar(''));
+let meta, sc, list = [];
+const when = t => new Date(t).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const STATUS = { PROPOSED: 'to review', REVIEWED: 'reviewed', RETURNED: 'sent back' };
+
+function definitions(spec) {
+  const bp = blueprintOf(meta, spec), cls = bp.clusterReference.map(n => byKey(meta, n));
+  return [el('h2', {}, 'What is assessed'),
+    el('p', {}, el('b', {}, bp.title), ` (AssessmentBlueprint ${bp.name}, version ${bp.version}, ${bp.status.toLowerCase()}; run as AssessmentSpecification ${spec.id})`),
+    cls.map(c => el('p', {}, `CompetencyCluster ${c.name} “${c.title}”, ${c.proficiency.toLowerCase()}. Mandatory: ${c.mandatoryCompetencies.join(', ')}`
+      + (c.optionalCompetencies.length ? `; optional: ${c.optionalCompetencies.join(', ')}` : '') + '.'
+      + (c.prerequisites.length ? ' Prerequisites: ' + c.prerequisites.map(p => `${p.target} (${p.type.toLowerCase()})`).join(', ') + '.' : ''))),
+    el('p', {}, 'Coverage: ', el('code', {}, bp.itemCoverageRules)), el('p', {}, 'Pass: ', el('code', {}, bp.passRules)),
+    el('p', {}, 'Timing: ', el('code', {}, bp.timingRules), ' Integrity: ', el('code', {}, bp.identifyIntegrityRules)),
+    el('p', {}, 'Certification Design and aIm objects from the AIM Pro Jjodel project. The agents read them and never change them.')];
+}
+
+async function load(pick) {
+  list = await api('/api/attempts?scenario=' + sc.id);
+  $('#list').replaceChildren(...list.map(a => { const m = a._meta; return el('tr', { onclick: () => show(m.attemptKey) },
+    el('td', {}, el('a', { href: '#' + m.attemptKey, onclick: e => { e.preventDefault(); show(m.attemptKey); } }, m.learner)),
+    el('td', {}, when(m.submittedAt)),
+    el('td', { class: m.status === 'PROPOSED' ? 'bad' : '' }, STATUS[m.status])); }));
+  if (!list.length) $('#list').replaceChildren(el('tr', { class: 'empty' }, el('td', { colspan: 3 }, 'No learner has asked for an assessment yet.')));
+  const first = pick || location.hash.slice(1) || (list.find(a => a._meta.status === 'PROPOSED') || list[0] || { _meta: {} })._meta.attemptKey;
+  if (first) show(first); else $('#detail').replaceChildren(el('p', { class: 'state' }, 'When a learner submits from the Competencies tab of their session, the proposal appears here.'));
+}
+
+function show(key) {
+  const a = list.find(x => x._meta.attemptKey === key);
+  if (!a) return;
+  history.replaceState(null, '', '#' + key);
+  [...$('#list').children].forEach((tr, k) => tr.className = list[k]?._meta.attemptKey === key ? 'on' : '');
+  const m = a._meta, open = m.status === 'PROPOSED', O = id => a.objects.find(o => o.id === id);
+  const of = cls => a.objects.filter(o => o._class === cls);
+  const ev = O(m.evaluation), tr = of('aIm::TaskResult')[0], evidence = of('aIm::LearningEvidence');
+  const judg = id => ev.criterionJudgments.filter(j => j.evidenceRefs.includes(id));
+  const finals = {};
+  const changeBtn = el('button', { disabled: true, onclick: () => send('CHANGE') }, 'Approve with changed marks');
+  const mark = () => { changeBtn.disabled = !m.results.some(r => finals[r.competency] && finals[r.competency] !== r.proposed); };
+  const who = el('input', { type: 'text', value: (() => { try { return localStorage.getItem('reviewer') || ''; } catch (e) { return ''; } })(), placeholder: 'your name' });
+  const reason = el('textarea', { rows: 2, placeholder: 'Why you approve, change or send back. Required, and shown to the learner.' });
+  const msg = el('p', { class: 'small' });
+  async function send(decision) {
+    try { localStorage.setItem('reviewer', who.value.trim()); } catch (e) {}
+    const res = await fetch(`/api/attempts/${key}/decision`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision, educator: who.value, reason: reason.value, finals }) }).then(x => x.json());
+    if (res.error) { msg.textContent = res.error; return; }
+    load(key);
+  }
+  const verdict = open ? 'Proposed: ' + lower(m.proposed) : m.status === 'RETURNED' ? `Sent back (proposed: ${lower(m.proposed)})`
+    : 'Result: ' + lower(m.outcome) + (m.outcome !== m.proposed ? ` (proposed: ${lower(m.proposed)})` : '');
+  const refl = evidence.find(e => e.kind === 'REFLECTIVE_RECORD');
+  const levels = m.rubric?.levels || {};
+
+  $('#detail').replaceChildren(
+    el('div', { class: 'verdict' },
+      el('div', {}, el('div', { class: 'small' }, `${m.learner} · ${m.sessions.length} session${m.sessions.length > 1 ? 's' : ''} · submitted ${when(m.submittedAt)}`),
+        el('h2', { style: 'margin:4px 0 0' }, verdict)),
+      el('div', { class: 'small', style: 'text-align:right' }, `Evaluation ${ev.id}, ${ev.mode.toLowerCase()}`, el('br'),
+        m.agentEnergy ? `Assessment agent: ${fmtWh(m.agentEnergy.wh)} ${m.agentEnergy.confidence.toLowerCase()}` : 'No language model used')),
+    el('p', { class: 'small ' + (m.conformance.length ? 'bad' : ''), style: 'margin:8px 0 0' }, m.conformance.length
+      ? `${m.conformance.length} record(s) do not conform: ${m.conformance.slice(0, 3).join('; ')}`
+      : `All ${a.objects.length} records conform to Certification Design, aIm and Attempt (AIM Pro, Rev 30.8).`),
+
+    el('h3', {}, 'Learning outcomes'),
+    el('div', { class: 'scrollx' }, el('table', {},
+      el('thead', {}, el('tr', {}, el('th', {}, 'Outcome'), el('th', { class: 'r' }, 'In favour'), el('th', { class: 'r' }, 'Against'),
+        el('th', {}, 'Proposed'), el('th', {}, open ? 'Your decision' : 'Final'))),
+      el('tbody', {}, m.results.map(r => el('tr', {},
+        el('td', {}, `${r.outcome} ${r.name}`, r.required ? '' : el('span', { class: 'small' }, ' · optional')),
+        el('td', { class: 'r' }, String(r.inFavour)), el('td', { class: 'r' }, String(r.against)),
+        el('td', {}, lower(r.proposed)),
+        el('td', {}, open ? el('select', { onchange: e => { finals[r.competency] = e.target.value; mark(); } },
+          ['SUPPORTED', 'NOT_YET', 'INSUFFICIENT'].map(o => el('option', { value: o, selected: o === r.proposed }, lower(o)))) : lower(r.final))))))),
+    el('p', { class: 'small' }, `Rules: ${m.rules.coverage}; ${m.rules.pass} (R-ACHIEVE, ${byKey(meta, m.spec).decisionRule}). Optional outcomes are reported, not counted.`),
+
+    el('h3', {}, 'Reflection'),
+    refl ? el('blockquote', { class: 'refl' }, refl.contentOrLocator) : el('p', { class: 'small' }, 'No reflection was submitted.'),
+    refl ? el('table', {}, el('tbody', {}, Object.entries(levels).map(([k, l]) => el('tr', {},
+      el('td', { style: 'width:7em' }, k), el('td', { style: 'width:4em' }, l.level),
+      el('td', {}, l.level !== 'L0' && l.quote ? '“' + l.quote + '”' : el('span', { class: 'small' }, l.proposed ? `proposed ${l.proposed}, not counted` : 'not shown'),
+        l.note ? el('div', { class: 'small' }, l.note) : null))))) : null,
+    refl ? el('p', { class: 'small' }, `Levels proposed by ${m.rubric.model}, a small local model, against rubric RB-GREEN. A level counts only with a quote found in the reflection (R-AGG).`) : null,
+
+    el('h3', {}, 'Evidence and judgments'),
+    el('div', { class: 'scrollx' }, el('table', { class: 'evidence' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'LearningEvidence'), el('th', {}, 'Judgments'))),
+      el('tbody', {}, evidence.map(e => el('tr', {},
+        el('td', { style: 'width:46%' }, el('div', {}, `${e.id} · ${lower(e.kind)}`), el('div', { class: 'small' }, e.kind === 'REFLECTIVE_RECORD' ? 'the reflection above' : e.contentOrLocator)),
+        el('td', {}, judg(e.id).map(j => el('div', {}, el('b', { class: /AGAINST|L0/.test(j.levelKey) ? 'bad' : 'good' }, `${j.criterionKey} ${/^L\d$/.test(j.levelKey) ? j.levelKey : lower(j.levelKey)}`), ' ', j.reason)),
+          tr.findings.filter(f => f.target === e.id).map(f => el('div', { class: 'small' }, `${f.code}: ${f.reason} ${f.resolution}`)))))))),
+
+    open ? el('div', { class: 'decide' },
+      el('h3', {}, 'Your decision'),
+      el('div', { class: 'field' }, el('label', {}, 'Reviewed by'), who),
+      el('div', { class: 'field' }, el('label', {}, 'Reason'), reason),
+      el('div', { class: 'row' }, el('button', { class: 'primary', onclick: () => send('APPROVE') }, 'Approve'), changeBtn,
+        el('button', { onclick: () => send('REQUEST_REVISION') }, 'Send back to the learner')), msg,
+      el('p', { class: 'small' }, 'Recorded as an aIm HumanDecision: approve, reject (when you change marks, your evaluation replaces the agent\'s and is approved) or request revision.'))
+    : el('div', { class: 'decide' },
+      el('h3', {}, 'Decision'),
+      of('aIm::HumanDecision').map(h => el('p', {}, `${h.id}: ${h.decision.toLowerCase().replace('_', ' ')} of ${h.target.id} by ${m.decidedBy}, ${when(h.decidedAt)}. ${h.reason}`)),
+      m.certification ? certBlock(a) : null),
+    el('details', { style: 'margin-top:20px' }, el('summary', { class: 'small' }, 'Model records of this attempt'), tree({ _class: 'records', objects: a.objects })));
+}
+
+function certBlock(a) {
+  const m = a._meta, changes = a.objects.filter(o => o._class === 'aIm::StateChange');
+  return el('div', {},
+    el('h3', {}, 'Certification'),
+    m.certification.report.map(x => { const c = byKey(meta, x.cluster);
+      return el('p', {}, el('b', {}, x.recorded ? 'Achieved: ' : x.already ? 'Already achieved: ' : 'Not recorded: '),
+        `${c.title} (CompetencyCluster ${x.cluster}, OutcomeGroup ${x.group}). `, x.reasons.join(' '),
+        x.notes.length ? el('div', { class: 'small' }, x.notes.join(' ')) : null); }),
+    el('ul', { class: 'small', style: 'padding-left:1.1em' }, changes.map(s => el('li', {}, `${s.id}: ${s.change}`))),
+    el('p', { class: 'small' }, 'Recorded as aIm StateChanges by fixed rules (R-VERIFY, R-SAT), with no language model. The project has no class for an issued badge or certificate, so none is written.'));
+}
+
+(async () => {
+  meta = await api('/api/meta');
+  const scs = await api('/api/scenarios');
+  sc = scs.find(s => s.id === param('scenario'));
+  if (!sc) { $('#detail').replaceChildren(el('p', { class: 'state' }, 'There is no such scenario. ', el('a', { href: 'index.html' }, 'Back to the scenarios'), '.')); $('#list').replaceChildren(); return; }
+  setContext(sc, 'assess');
+  document.title = 'Assessment · ' + sc.name;
+  const spec = (sc.assessmentSpecs || []).length ? byKey(meta, sc.assessmentSpecs[0]) : null;
+  if (!spec) {
+    $('#list').replaceChildren(el('tr', { class: 'empty' }, el('td', { colspan: 3 }, 'No assessment in this scenario.')));
+    $('#detail').replaceChildren(el('p', { class: 'state' }, 'This scenario has no assessment specification, so its feedback is formative only. ',
+      el('a', { href: 'teacher.html?scenario=' + sc.id }, 'Choose one on the scenario sheet'), '.'));
+    return;
+  }
+  $('#def').replaceChildren(...definitions(spec).flat());
+  load();
+})();
+</script>
+</body>
+</html>

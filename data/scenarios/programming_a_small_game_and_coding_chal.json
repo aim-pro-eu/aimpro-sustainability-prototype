@@ -1,0 +1,47 @@
+{
+ "name": "Programming: a small game and coding challenges",
+ "audience": "Upper secondary, computing option",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "subject": "Programming",
+ "activities": [
+  "concept_explanation",
+  "code_generation",
+  "debugging",
+  "coding_challenge",
+  "game_development",
+  "create_application"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 4.0,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  }
+ ],
+ "id": "programming_a_small_game_and_coding_chal"
+}

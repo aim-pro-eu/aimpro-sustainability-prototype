@@ -1,0 +1,62 @@
+{
+ "name": "Data science: from survey to chart",
+ "audience": "Upper secondary, mathematics and computing",
+ "durationMin": 90,
+ "region": "DE",
+ "tutorStyle": "socratic",
+ "subject": "Data Science",
+ "activities": [
+  "data_analysis",
+  "collect_data",
+  "create_chart",
+  "interpret_results"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23",
+  "G01"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 1.3,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "create_chart",
+   "threshold": 0.14,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "data_science_from_survey_to_chart",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

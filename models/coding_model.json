@@ -1,0 +1,203 @@
+{
+ "_conformsTo": "Core and CODING (models/core_metamodel.txt)",
+ "_note": "Second domain: a coding agent in VS Code. Activity types are the agent's commands and what the developer asks in the chat; the objectives are a team's frugality guidelines, one also linked to GreenComp; the rules reuse the conditions of the AIM-PRO rules and add two on whole workflows.",
+ "objects": [
+  {
+   "_class": "Core::ActivityType",
+   "id": "explain_code",
+   "name": "Explain code",
+   "description": "Ask what code in the open file does, returns or means, without changing it.",
+   "expectedRequests": 1,
+   "expectedOutputTokens": 250,
+   "sufficientModel": "REF-SMALL",
+   "serves": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "examples": [
+    "What does this function do?",
+    "What does low_stock return?",
+    "Explain this file",
+    "How does this loop work?",
+    "What is this parameter for?",
+    "Explain this loop to me"
+   ]
+  },
+  {
+   "_class": "Core::ActivityType",
+   "id": "write_tests",
+   "name": "Write tests",
+   "description": "Ask the coding agent to plan and write unit tests for a selection.",
+   "expectedRequests": 2,
+   "expectedOutputTokens": 500,
+   "sufficientModel": "REF-SMALL",
+   "serves": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "examples": [
+    "Write unit tests for total_value",
+    "Which test cases should cover this function?",
+    "Add a pytest for the empty list case"
+   ]
+  },
+  {
+   "_class": "Core::ActivityType",
+   "id": "fix_problem",
+   "name": "Fix a reported problem",
+   "description": "Ask the coding agent to fix the problems the editor reports, then check its own fix.",
+   "expectedRequests": 2,
+   "expectedOutputTokens": 400,
+   "sufficientModel": "REF-LARGE",
+   "serves": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "examples": [
+    "Why does total_value return the wrong result?",
+    "Fix the bug on line 4",
+    "This raises a TypeError, how do I fix it?"
+   ]
+  },
+  {
+   "_class": "Core::ActivityType",
+   "id": "refactor_code",
+   "name": "Refactor code",
+   "description": "Ask the coding agent to restructure a selection without changing its behaviour.",
+   "expectedRequests": 1,
+   "expectedOutputTokens": 500,
+   "sufficientModel": "REF-LARGE",
+   "serves": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "examples": [
+    "Rewrite this function with sum()",
+    "Make this code more readable",
+    "Split this function into smaller ones",
+    "Simplify this function"
+   ]
+  },
+  {
+   "_class": "Core::ActivityType",
+   "id": "format_code",
+   "name": "Format code",
+   "description": "Ask the coding agent to reformat a selection.",
+   "expectedRequests": 1,
+   "expectedOutputTokens": 300,
+   "sufficientModel": "REF-SMALL",
+   "serves": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "nonAIAlternative": "the editor's Format Document command",
+   "examples": [
+    "Format this code",
+    "Fix the indentation of this block",
+    "Reformat this file to PEP 8"
+   ]
+  },
+  {
+   "_class": "Core::ActivityType",
+   "id": "ask_question",
+   "name": "Ask a programming question",
+   "description": "Ask a general question about a language, a library or a concept, not about changing the open file.",
+   "examples": [
+    "What is the difference between a list and a tuple?",
+    "How do I read a JSON file in Python?",
+    "What does yield do?",
+    "How do I sort a list of dictionaries by a key?",
+    "How do I remove duplicates from a list?",
+    "What is a decorator?"
+   ],
+   "expectedRequests": 1,
+   "expectedOutputTokens": 200,
+   "sufficientModel": "REF-SMALL",
+   "nonAIAlternative": "the language documentation",
+   "serves": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "OBJ-RIGHT-SIZE",
+   "name": "Use the smallest model that is enough",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Team policy",
+     "type": "Guideline",
+     "id": "frugal-coding-agent/right-size"
+    },
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "GreenComp",
+     "type": "Statement",
+     "id": "4.3 S1",
+     "version": "JRC128040 (2022)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "OBJ-FRUGAL",
+   "name": "Call the agent only as much as the task needs",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Team policy",
+     "type": "Guideline",
+     "id": "frugal-coding-agent/frugal"
+    }
+   ]
+  },
+  {
+   "_class": "Core::ObservationRule",
+   "id": "OR-C-SUFFICIENT",
+   "condition": "request != None and type.sufficientModel.sizeClass == 'small' and model.sizeClass == 'small'",
+   "positive": true,
+   "message": "{request.purpose}: a small model was used for “{type.name}”, which is enough for it.",
+   "evidences": "OBJ-RIGHT-SIZE",
+   "appliesTo": []
+  },
+  {
+   "_class": "Core::ObservationRule",
+   "id": "OR-C-OVERSIZED",
+   "condition": "request != None and type.sufficientModel.sizeClass == 'small' and model.sizeClass == 'large'",
+   "positive": false,
+   "message": "{request.purpose}: “{type.name}” is usually within reach of a small model; {model.name} was used.",
+   "evidences": "OBJ-RIGHT-SIZE",
+   "appliesTo": []
+  },
+  {
+   "_class": "Core::ObservationRule",
+   "id": "OR-C-LONG",
+   "condition": "request != None and request.outputTokens > 2 * type.expectedOutputTokens",
+   "positive": false,
+   "message": "{request.purpose}: a long answer ({request.outputTokens} tokens, against about {type.expectedOutputTokens} for this task).",
+   "evidences": "OBJ-FRUGAL",
+   "appliesTo": []
+  },
+  {
+   "_class": "Core::ObservationRule",
+   "id": "OR-C-ALTERNATIVE",
+   "condition": "workflow != None and type.nonAIAlternative != None",
+   "positive": false,
+   "message": "This task can be done with {type.nonAIAlternative}, without calling a model.",
+   "evidences": "OBJ-FRUGAL",
+   "appliesTo": []
+  },
+  {
+   "_class": "Core::ObservationRule",
+   "id": "OR-C-MANY-CALLS",
+   "condition": "workflow != None and workflow.modelCalls > type.expectedRequests",
+   "positive": false,
+   "message": "The workflow made {workflow.modelCalls} model calls, against {type.expectedRequests} expected for “{type.name}”.",
+   "evidences": "OBJ-FRUGAL",
+   "appliesTo": []
+  }
+ ]
+}

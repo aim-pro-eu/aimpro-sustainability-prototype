@@ -1,0 +1,61 @@
+{
+ "name": "Operating systems: install, files and the command line",
+ "audience": "First-year computer science",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "direct",
+ "subject": "Operating Systems",
+ "activities": [
+  "os_installation",
+  "file_management",
+  "system_settings",
+  "command_line"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.36,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "os_installation",
+   "threshold": 0.14,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "operating_systems_install_files_and_the_",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

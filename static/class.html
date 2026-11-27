@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class results</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1>Class results</h1>
+  <p class="lede">What the sessions of this scenario recorded, for deciding what to change before the next one. Learners are not
+  identified and prompts are not shown.</p></div>
+</div>
+
+<div class="filters" id="filters" hidden>
+  <label>From <select id="from"></select></label>
+  <label>To <select id="to"></select></label>
+  <label>Model <select id="fmodel"></select></label>
+  <label>Activity <select id="fact"></select></label>
+  <button id="reset" type="button">Reset</button>
+  <span class="count" id="count"></span>
+</div>
+
+<div id="body"><p class="state">Loading the sessions…</p></div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar(''));
+const SVG = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs, ...kids) => {
+  const n = document.createElementNS(SVG, tag);
+  for (const [k, x] of Object.entries(attrs || {})) if (x != null) n.setAttribute(k, x);
+  for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
+  return n;
+};
+const day = t => (t || '').slice(0, 10);
+const dayLabel = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const sum = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
+const median = xs => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const list = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+
+let V, PLAN, ACT = {};
+
+function slice() {
+  const f = { from: $('#from').value, to: $('#to').value, model: $('#fmodel').value, activity: $('#fact').value };
+  if (f.from > f.to) [f.from, f.to] = [f.to, f.from];
+  const inDays = t => day(t) >= f.from && day(t) <= f.to;
+  const narrowed = !!(f.model || f.activity);
+  const all = V.rows.interactions.filter(i => inDays(i.time) && (!f.model || i.model === f.model) && (!f.activity || i.activity === f.activity));
+  const answers = all.filter(i => !i.blocked);
+  const keys = new Set(all.map(i => i.session + '/' + i.id));
+  const sessions = new Set(all.map(i => i.session));
+  const linked = x => x.interaction ? keys.has(x.session + '/' + x.interaction) : !narrowed && sessions.has(x.session) && inDays(x.time);
+  const agentWh = narrowed ? 0 : sum(V.rows.metrics.filter(m => m.consumer === 'AGENT' && m.type === 'EnergyConsumptionMetric' && sessions.has(m.session) && inDays(m.time)), m => m.value);
+  return { f, narrowed, all, answers, sessions, agentWh,
+    answerWh: sum(answers, i => i.energyWh), co2: sum(answers, i => i.co2g) + agentWh * (V.intensity.gCO2PerKWh || 0) / 1000,
+    violations: V.rows.violations.filter(linked), observations: V.rows.observations.filter(linked) };
+}
+
+function record(S) {
+  const total = S.answerWh + S.agentWh, n = S.answers.length, s = S.sessions.size;
+  const measured = S.answers.filter(i => i.confidence === 'MEASURED').length;
+  const ci = V.intensity;
+  const rows = [
+    ['CO2e', `${fmtG(S.co2)}, with the carbon intensity of the hour of each answer on the ${ci.name} grid (Electricity Maps), ${ci.gCO2PerKWh ?? '–'} g/kWh on average. ${S.answers.filter(i => i.co2Measured).length} of ${S.answers.length} answers have a measured energy figure and a measured hour; the others are estimates.`],
+    ['Answers', `${n} in ${plural(s, 'session')}` + (S.all.length > n ? `, and ${S.all.length - n} requests blocked by a limit` : '')],
+    ['Per session', s ? `${fmtWh(total / s)} on average` : ''],
+    ['How obtained', n ? `${measured} of ${n} answers measured with the chip energy counters` + (n > measured ? `; ${n - measured} estimated from duration` : '') : ''],
+    ...(() => { const both = S.answers.filter(i => i.alsoSystem != null && i.confidence === 'MEASURED');
+      if (!both.length) return [];
+      const chip = sum(both, i => i.energyWh), mach = sum(both, i => i.alsoSystem), run = sum(both.filter(i => i.alsoProcess != null), i => i.alsoProcess);
+      return [['Second source', `${both.length} of ${n} answers also measured by powermetrics: ${fmtWh(mach)} for the whole machine and ${fmtWh(run)} credited to the Ollama runner, against ${fmtWh(chip)} from the chip counters for the same answers. Shown as a check, not added to the totals.`]]; })(),
+  ];
+  if (!S.narrowed) rows.push(['Activity recognition', `${fmtWh(S.agentWh)}, ${(100 * S.agentWh / (total || 1)).toFixed(1)}% of the total`]);
+  if (PLAN) rows.push(['Planned per learner', S.narrowed ? 'Shown when no model or activity is selected.'
+    : `${fmtWh(PLAN.soberWh)} with small models where they are enough, ${fmtWh(PLAN.totalWh)} with ${PLAN.model} throughout`]);
+  return el('div', { class: 'record' },
+    el('div', { class: 'small' }, S.narrowed ? 'Energy of the selected answers' : 'Energy of the answers and of activity recognition'),
+    el('div', { class: 'big' }, fmtWh(total)),
+    el('dl', {}, rows.map(([k, x]) => [el('dt', {}, k), el('dd', {}, x)])));
+}
+
+// Points for the next session. Each one is computed from the selection and appears only when its condition holds.
+function findings(S) {
+  const out = [], n = S.answers.length, s = S.sessions.size, total = S.answerWh;
+  const name = a => V.activityNames[a] || a;
+
+  const W = S.answers.filter(i => i.modelClass === 'large' && ACT[i.activity] === 'small');
+  if (W.length) {
+    const acts = [...new Set(W.map(i => i.activity))];
+    const smallSame = S.answers.filter(i => i.modelClass === 'small' && acts.includes(i.activity));
+    const mL = median(W.map(i => i.energyWh)), mS = median(smallSame.map(i => i.energyWh));
+    const ws = new Set(W.map(i => i.session)).size;
+    out.push([`${W.length} of ${n} answers came from a large model in activities where a small one is enough (${list(acts.map(name))}). `
+      + `They account for ${pct(sum(W, i => i.energyWh), total)}% of the energy of the answers. `
+      + (mS ? `In these activities the median large-model answer used ${fmtWh(mL)} and the median small-model answer ${fmtWh(mS)}, so a large-model answer cost ${(mL / mS).toFixed(1)} times as much. ` : '')
+      + `They come from ${ws} of ${plural(s, 'session')}.`,
+      ws === 1 && s > 1 ? 'Talk about model choice (G03) with that group before the next session.'
+        : 'Discuss model choice (G03) with the class before the next session; the medians above are a concrete starting point.']);
+  }
+
+  const passed = V.constraints.map((c, k) => {
+    const sc = V.scenario.constraints[k], ev = S.violations.filter(x => x.id === sc.id);
+    const by = {}; ev.forEach(x => by[x.session] = (by[x.session] || 0) + 1);
+    const large = ev.filter(x => S.answers.find(i => i.session === x.session && i.id === x.interaction)?.modelClass === 'large').length;
+    return { c, scope: sc.scope, ev, by, large, ss: Object.keys(by).length };
+  }).filter(p => p.ev.length);
+  const where = new Set(passed.flatMap(p => Object.keys(p.by)));
+  const times = p => p.scope === 'SCENARIO' ? `exceeded, with ${plural(p.ev.length, 'answer')} after the total passed it` : `passed ${plural(p.ev.length, 'time')}`;
+  const policy = p => p.c.policy === 'WARN' ? 'warn only' : p.c.policy.toLowerCase();
+  if (passed.length > 1 && where.size === 1 && s > 1) {
+    // Every limit that was passed was passed in the same session: one point, not one per limit.
+    const ev = sum(passed, p => p.ev.length), large = sum(passed, p => p.large);
+    out.push([`One session of ${s} accounts for every limit passed: ${list(passed.map(p => `“${p.c.text}” ${times(p)} (${policy(p)})`))}. `
+      + (large ? `${large === ev ? 'All' : large + ' of ' + ev} of these answers came from a large model. ` : '') + 'The other sessions stayed within every limit.',
+      'Look at that session’s model choices before changing any limit. Where the policy only warns, a degrade policy would have kept the answers short once the limit was reached.']);
+  } else for (const p of passed) {
+    const top = Math.max(...Object.values(p.by));
+    let text = `The limit “${p.c.text}” was ${times(p)}, in ${p.ss} of ${plural(s, 'session')}.`;
+    if (p.ss === 1 && s > 1) text += ' All in one session.';
+    else if (s > 1 && top / p.ev.length >= 0.7) text += ` ${pct(top, p.ev.length)}% of them in one session.`;
+    if (p.large) text += ` ${p.large === p.ev.length ? 'All' : p.large + ' of ' + p.ev.length} were answers from a large model.`;
+    text += ` Policy: ${policy(p)}.`;
+    out.push([text, p.ss === 1 && s > 1 ? 'Look at that session’s model choices before changing the limit; the other sessions stayed within it.'
+      : p.ss / s >= 0.5 ? 'The limit may be too tight for this activity mix. Compare it with the planned footprint on the scenario sheet.'
+      : 'Look at the model choices in those sessions.']);
+  }
+
+  if (PLAN && !S.narrowed && s >= 2) {
+    const planned = sum(PLAN.rows, r => r.interactions), mean = (S.answerWh + S.agentWh) / s, meanN = n / s;
+    if (meanN < planned / 2 || meanN > planned * 2 || mean < PLAN.soberWh / 2 || mean > PLAN.totalWh * 1.5)
+      out.push([`Sessions so far average ${meanN.toFixed(1)} answers and ${fmtWh(mean)}. The scenario sheet plans ${planned} answers per learner `
+        + `and between ${fmtWh(PLAN.soberWh)} and ${fmtWh(PLAN.totalWh)}.`,
+        meanN < planned / 2 ? 'These sessions may be short trials. If they reflect real use, lower the interactions per learner on the scenario sheet so the plan and the limits are set against it.'
+          : 'Raise the interactions per learner on the scenario sheet so the plan and the limits are set against real use.']);
+  }
+
+  if (!S.narrowed && s >= 3) {
+    const used = new Set(S.answers.map(i => i.activity));
+    const unused = V.scenario.activities.filter(a => !used.has(a));
+    if (unused.length) out.push([`No answer was recognised as ${list(unused.map(name).map(x => '“' + x + '”'))} in ${s} sessions.`,
+      'Drop these activities from the scenario, or check with learners whether their requests were labelled as another activity.']);
+  }
+
+  const est = S.answers.filter(i => i.confidence !== 'MEASURED').length;
+  if (est) out.push([`${est} of ${n} answers are estimates from duration, not measurements.`, 'Compare them with the measured ones with care.']);
+
+  return el('div', { class: 'findings' },
+    el('h2', {}, 'For the next session'),
+    el('p', { class: 'small' }, 'Derived from the selection by fixed rules; each point states the figures it rests on.'),
+    out.length ? el('ol', {}, out.map(([t, a]) => el('li', {}, el('div', {}, t), el('p', { class: 'act' }, el('b', {}, 'Consider: '), a))))
+      : el('p', {}, 'Nothing in this selection calls for a change: no limit was passed and the model sizes matched the activities.'));
+}
+
+// One row per activity, one dot per answer, on a logarithmic energy axis.
+function strip(S, box) {
+  const W = Math.max(320, box.clientWidth), narrow = W < 640;
+  const acts = S.f.activity ? [S.f.activity] : V.scenario.activities;
+  const labW = narrow ? 0 : 200, rowH = narrow ? 52 : 38, top = 8, axisH = 26;
+  const H = top + acts.length * rowH + axisH;
+  const vals = S.answers.map(i => i.energyWh).filter(x => x > 0);
+  const limits = V.scenario.constraints.map((c, k) => ({ c, text: V.constraints[k].text }))
+    .filter(x => x.c.scope === 'INTERACTION' && x.c.metricType === 'ENERGY');
+  const steps = [0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5];
+  const lo = Math.min(...vals, ...limits.map(x => x.c.threshold), 0.002), hi = Math.max(...vals, ...limits.map(x => x.c.threshold), 0.01);
+  const d0 = [...steps].reverse().find(t => t <= lo) || steps[0], d1 = steps.find(t => t >= hi * 1.1) || steps[steps.length - 1];
+  const x0 = labW + 10, x1 = W - 14;
+  const X = v => x0 + (Math.log(v) - Math.log(d0)) / (Math.log(d1) - Math.log(d0)) * (x1 - x0);
+  const tickLabel = v => v < 1 ? +(v * 1000).toFixed(1) + ' mWh' : v + ' Wh';
+  const ticks = steps.filter(t => t >= d0 && t <= d1);
+  const g = sv('svg', { class: 'strip', viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img',
+    'aria-label': 'Energy of each answer by activity; the table below gives the same figures.' });
+  const yb = top + acts.length * rowH;
+  g.append(sv('g', { class: 'grid' }, ticks.map(t => sv('line', { x1: X(t), x2: X(t), y1: top, y2: yb }))));
+  g.append(sv('g', { class: 'axis' }, ticks.map((t, k) => sv('text', { x: X(t), y: yb + 16, 'text-anchor': 'middle' },
+    narrow && k % 2 ? '' : tickLabel(t)))));
+  acts.forEach((a, r) => {
+    const y = top + r * rowH + (narrow ? 34 : rowH / 2);
+    g.append(sv('line', { class: 'rowline', x1: narrow ? 0 : x0, x2: x1, y1: top + (r + 1) * rowH, y2: top + (r + 1) * rowH }));
+    g.append(sv('text', { class: 'rowlabel', x: 0, y: narrow ? top + r * rowH + 15 : y + 4 }, V.activityNames[a]));
+    const pts = S.answers.filter(i => i.activity === a).sort((p, q) => p.energyWh - q.energyWh);
+    pts.forEach((i, k) => {
+      const cx = X(Math.max(i.energyWh, d0)), cy = y + ((k % 3) - 1) * 6;
+      const dot = sv('circle', { class: 'dot', cx, cy, r: 5, fill: i.modelClass === 'large' ? 'var(--large)' : 'var(--small)' });
+      const hit = sv('circle', { cx, cy, r: 12, fill: 'transparent', tabindex: 0, 'aria-label': `${fmtWh(i.energyWh)}, ${i.model}, ${V.activityNames[a]}` });
+      const show = e => { dot.classList.add('hot'); tip(i, e.clientX ?? hit.getBoundingClientRect().right, e.clientY ?? hit.getBoundingClientRect().top); };
+      const hide = () => { dot.classList.remove('hot'); $('#tip').hidden = true; };
+      hit.addEventListener('pointermove', show); hit.addEventListener('pointerleave', hide);
+      hit.addEventListener('focus', show); hit.addEventListener('blur', hide);
+      g.append(dot, hit);
+    });
+  });
+  limits.forEach(({ c }) => {
+    const lx = X(c.threshold);
+    g.append(sv('line', { class: 'limit', x1: lx, x2: lx, y1: top - 4, y2: yb }));
+  });
+  const legend = el('div', { class: 'legend' },
+    el('span', {}, el('i', { style: 'background:var(--small)' }), 'small model'),
+    el('span', {}, el('i', { style: 'background:var(--large)' }), 'large model'),
+    limits.map(x => el('span', {}, el('i', { class: 'line' }), `limit per answer, ${fmtUnit(x.c.threshold, 'Wh')}`)));
+  box.replaceChildren(legend, g);
+}
+
+function tip(i, x, y) {
+  const t = $('#tip');
+  t.replaceChildren(el('b', {}, fmtWh(i.energyWh)),
+    el('div', {}, `${i.model} (${i.modelClass})`),
+    el('div', {}, V.activityNames[i.activity]),
+    el('div', { class: 'k' }, `${i.durationS} s, ${i.outputTokens} tokens · ${i.confidence.toLowerCase()}`),
+    el('div', { class: 'k' }, `${dayLabel(day(i.time))} · session ${i.session}`));
+  t.hidden = false;
+  const r = t.getBoundingClientRect();
+  t.style.left = Math.min(x + 14, innerWidth - r.width - 8) + 'px';
+  t.style.top = Math.max(8, y - r.height - 10) + 'px';
+}
+
+function byActivity(S) {
+  const total = S.answerWh || 1;
+  const acts = (S.f.activity ? [S.f.activity] : V.scenario.activities).map(a => {
+    const xs = S.answers.filter(i => i.activity === a);
+    const sm = xs.filter(i => i.modelClass === 'small'), lg = xs.filter(i => i.modelClass === 'large');
+    return { a, xs, wh: sum(xs, i => i.energyWh), sm, lg };
+  }).sort((p, q) => q.wh - p.wh);
+  const max = Math.max(...acts.map(r => r.wh), 1e-9);
+  return el('div', { class: 'scrollx' }, el('table', {},
+    el('thead', {}, el('tr', {}, el('th', {}, 'Activity'), el('th', { class: 'r' }, 'Answers'), el('th', { class: 'r' }, 'Energy'), el('th', {}, 'Share'),
+      el('th', { class: 'r' }, 'Median, small model'), el('th', { class: 'r' }, 'Median, large model'), el('th', {}, 'Model size'))),
+    el('tbody', {}, acts.map(r => el('tr', {},
+      el('td', {}, V.activityNames[r.a]),
+      el('td', { class: 'r' }, String(r.xs.length)),
+      el('td', { class: 'r' }, r.xs.length ? fmtWh(r.wh) : ''),
+      el('td', {}, r.xs.length ? el('div', { class: 'share' }, el('i', { style: `width:${Math.max(2, 90 * r.wh / max)}px` }), el('span', {}, pct(r.wh, total) + '%')) : ''),
+      el('td', { class: 'r' }, r.sm.length ? fmtWh(median(r.sm.map(i => i.energyWh))) : ''),
+      el('td', { class: 'r' }, r.lg.length ? fmtWh(median(r.lg.map(i => i.energyWh))) : ''),
+      el('td', { class: ACT[r.a] === 'small' && r.lg.length ? 'bad' : '' }, !r.xs.length ? 'not used'
+        : ACT[r.a] === 'small' && r.lg.length ? `${r.lg.length} of ${r.xs.length} on a large model; small is enough`
+        : ACT[r.a] === 'small' ? 'small, as expected' : 'large model expected'))))));
+}
+
+function limitsTable(S) {
+  const s = S.sessions.size;
+  return el('table', {},
+    el('thead', {}, el('tr', {}, el('th', {}, 'Limit'), el('th', {}, 'If passed'), el('th', { class: 'r' }, 'Sessions over it'), el('th', { class: 'r' }, 'Times'))),
+    el('tbody', {}, V.constraints.map((c, k) => {
+      const ev = S.violations.filter(x => x.id === V.scenario.constraints[k].id), ss = new Set(ev.map(x => x.session)).size;
+      return el('tr', {}, el('td', {}, c.text), el('td', {}, c.policy.toLowerCase()),
+        el('td', { class: 'r' + (ss ? ' bad' : '') }, `${ss} of ${s}`), el('td', { class: 'r' }, String(ev.length)));
+    })));
+}
+
+function compTable(S) {
+  const s = S.sessions.size;
+  return el('table', {},
+    el('thead', {}, el('tr', {}, el('th', {}, 'Competency'), el('th', { class: 'r' }, 'Sessions with evidence'), el('th', { class: 'r' }, 'In favour'), el('th', { class: 'r' }, 'To work on'))),
+    el('tbody', {}, V.competencies.map(c => {
+      const o = S.observations.filter(x => x.competency === c.id);
+      return el('tr', {},
+        el('td', {}, `${c.id} ${c.name}`, el('div', { class: 'small', title: (c.greenComp || []).flatMap(g => g.statements.map(x => `${g.competence} ${x.id}: ${x.text}`)).join('\n') }, 'GreenComp ' + gcShort(c.greenComp))),
+        el('td', { class: 'r' }, `${new Set(o.map(x => x.session)).size} of ${s}`),
+        el('td', { class: 'r' }, String(o.filter(x => x.positive).length)),
+        el('td', { class: 'r' }, String(o.filter(x => !x.positive).length)));
+    })));
+}
+
+function render() {
+  const S = slice(), f = S.f;
+  const q = new URLSearchParams({ scenario: V.scenario.id });
+  if (f.from !== $('#from').options[0].value) q.set('from', f.from);
+  if (f.to !== $('#to').options[$('#to').options.length - 1].value) q.set('to', f.to);
+  if (f.model) q.set('model', f.model);
+  if (f.activity) q.set('activity', f.activity);
+  history.replaceState(null, '', 'class.html?' + q);
+  const totalAnswers = V.rows.interactions.filter(i => !i.blocked).length;
+  $('#count').textContent = `${S.answers.length} of ${totalAnswers} answers`;
+  const b = $('#body');
+  if (!S.answers.length) {
+    b.replaceChildren(el('p', { class: 'state' }, 'No answer matches this selection. ', el('button', { class: 'link', onclick: () => $('#reset').click() }, 'Show all answers'), '.'));
+    return;
+  }
+  const chart = el('div', { id: 'chart' });
+  b.replaceChildren(
+    el('div', { class: 'lead' }, record(S), findings(S)),
+    el('div', { class: 'section' }, el('h2', {}, 'Energy of each answer'),
+      el('p', { class: 'small' }, 'One dot per answer, by recognised activity. Logarithmic scale: each grid step roughly doubles the energy. Hover or focus a dot for its details.'),
+      chart),
+    el('div', { class: 'section' }, el('h2', {}, 'By activity'),
+      el('p', { class: 'small' }, 'Sorted by energy. Medians compare answers of the same activity across model sizes.'), byActivity(S)),
+    el('div', { class: 'section two' },
+      el('div', {}, el('h2', {}, 'Limits'), el('p', { class: 'small' }, 'As set on the scenario sheet.'), limitsTable(S)),
+      el('div', {}, el('h2', {}, 'Green competencies'),
+        el('p', { class: 'small' }, 'What the sessions recorded, not a mark. Hover a GreenComp line for the statements.'), compTable(S))));
+  strip(S, chart);
+}
+
+(async () => {
+  document.body.append(el('div', { class: 'tip', id: 'tip', hidden: true }));
+  try { V = await api('/api/class/' + param('scenario')); }
+  catch (e) { $('#body').replaceChildren(el('p', { class: 'state' }, 'The server did not answer. Is server.py running?')); return; }
+  if (V.error) { $('#body').replaceChildren(el('p', { class: 'state' }, 'There is no such scenario. ', el('a', { href: 'index.html' }, 'Back to the scenarios'), '.')); return; }
+  setContext(V.scenario, 'class');
+  document.title = 'Class results · ' + V.scenario.name;
+  V.scenario.activities.forEach((a, k) => ACT[a] = V.activities[k].sufficient);
+  if (!V.sessions) {
+    $('#body').replaceChildren(el('p', { class: 'state' }, 'No learner has worked on this scenario yet. ',
+      el('a', { href: 'student.html?scenario=' + V.scenario.id }, 'Open a learner session'), ' to record the first answers.'));
+    return;
+  }
+  PLAN = await api('/api/estimate', V.scenario).catch(() => null);
+  if (PLAN && PLAN.errors) PLAN = null;
+  const days = [...new Set(V.rows.interactions.map(i => day(i.time)))].sort();
+  const models = [...new Set(V.rows.interactions.map(i => i.model))].sort();
+  const opt = (v, t, sel) => el('option', { value: v, selected: v === sel }, t);
+  $('#from').append(...days.map(d => opt(d, dayLabel(d), param('from') || days[0])));
+  $('#to').append(...days.map(d => opt(d, dayLabel(d), param('to') || days[days.length - 1])));
+  $('#fmodel').append(opt('', 'All models'), ...models.map(m => opt(m, m, param('model'))));
+  $('#fact').append(opt('', 'All activities'), ...V.scenario.activities.map(a => opt(a, V.activityNames[a], param('activity'))));
+  ['#from', '#to', '#fmodel', '#fact'].forEach(s => $(s).onchange = render);
+  $('#reset').onclick = () => { $('#from').selectedIndex = 0; $('#to').selectedIndex = days.length - 1; $('#fmodel').value = ''; $('#fact').value = ''; render(); };
+  $('#filters').hidden = false;
+  render();
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if ($('#chart')) strip(slice(), $('#chart')); }, 150); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learner record</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1 id="title">Learner records</h1><p class="lede" id="sub"></p></div>
+  <div class="actions"><label class="small">Learner <select id="who"></select></label></div>
+</div>
+<div id="body"></div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar('learner.html'));
+const day = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const STATE = { ACQUIRED: 'acquired', IN_PROGRESS: 'in progress', NOT_OBSERVED: 'not observed yet' };
+const scName = {};
+
+(async () => {
+  const [names, scs] = await Promise.all([api('/api/learners'), api('/api/scenarios')]);
+  scs.forEach(s => scName[s.id] = s.name);
+  const who = param('learner');
+  $('#who').replaceChildren(el('option', { value: '' }, 'choose…'), ...names.map(n => el('option', { value: n, selected: n === who }, n)));
+  $('#who').onchange = e => { location.search = e.target.value ? '?learner=' + encodeURIComponent(e.target.value) : ''; };
+  if (!who) return index(names);
+  render(await api('/api/learners/' + encodeURIComponent(who)));
+})();
+
+// Without a learner: everyone, with what has been recorded for them.
+async function index(names) {
+  $('#sub').textContent = 'What has been verified for each learner, across scenarios. Choose a learner to see their record.';
+  const recs = await Promise.all(names.map(n => api('/api/learners/' + encodeURIComponent(n))));
+  $('#body').replaceChildren(el('div', { class: 'scrollx' }, el('table', { class: 'ledger' },
+    el('thead', {}, el('tr', {}, el('th', {}, 'Learner'), el('th', {}, 'Clusters achieved'), el('th', { class: 'r' }, 'Assessments'),
+      el('th', {}, 'Waiting for review'), el('th', { class: 'r' }, 'Energy of their sessions'))),
+    el('tbody', {}, recs.map(r => el('tr', {},
+      el('td', {}, el('a', { href: '?learner=' + encodeURIComponent(r.learner) }, r.learner)),
+      el('td', {}, r.clusters.filter(c => c.achieved).map(c => c.title).join('; ') || 'none yet'),
+      el('td', { class: 'r' }, String(r.attempts.length)),
+      el('td', {}, r.attempts.some(a => a.status === 'PROPOSED') ? 'yes' : ''),
+      el('td', { class: 'r num' }, fmtWh(r.sessions.reduce((s, x) => s + x.energyWh, 0)))))))));
+}
+
+function render(r) {
+  document.title = 'Record of ' + r.learner;
+  $('#title').textContent = 'Record of ' + r.learner;
+  $('#sub').textContent = 'What has been verified for this learner, across scenarios. Each line comes from a record that the certification step wrote after an educator’s decision.';
+  const kids = [];
+
+  // Clusters: achieved or not, and why not.
+  kids.push(el('h2', {}, 'Competency clusters'));
+  for (const c of r.clusters) {
+    const a = c.achieved;
+    const missing = c.competencies.filter(x => x.required && x.acquisition !== 'ACQUIRED');
+    const blocked = c.prerequisites.filter(p => !p.met);
+    kids.push(el('section', { class: 'panel block', style: 'margin-bottom:16px' },
+      el('div', { style: 'display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline' },
+        el('h3', { style: 'margin:0;font:600 16px var(--serif)' }, c.title),
+        el('span', { class: 'small' }, `${c.name} · ${c.proficiency} · version ${c.version}`)),
+      a ? el('p', {}, el('b', { class: 'good' }, 'Achieved'), ` on ${day(a.recordedAt)}, in “${a.scenario}”, reviewed by ${a.decidedBy}.`)
+        : el('p', {}, el('b', {}, 'Not achieved yet. '),
+          [missing.length ? `Still needed: ${missing.map(x => `${x.competency} ${x.name}`.trim()).join(', ')}. ` : '',
+           blocked.length ? `Requires ${blocked.map(p => p.target).join(', ')} first. ` : '',
+           c.assessedIn.length ? '' : 'No scenario assesses this cluster yet.'].join('')),
+      el('div', { class: 'scrollx' }, el('table', {},
+        el('thead', {}, el('tr', {}, el('th', {}, 'Competency'), el('th', {}, ''), el('th', {}, 'Learning state'), el('th', {}, 'Verified'))),
+        el('tbody', {}, c.competencies.map(x => el('tr', {},
+          el('td', {}, `${x.competency} ${x.name}`),
+          el('td', { class: 'small' }, x.required ? 'required' : 'optional'),
+          el('td', { class: x.acquisition === 'ACQUIRED' ? 'good' : null }, STATE[x.acquisition] || lower(x.acquisition)),
+          el('td', { class: 'small' }, x.verification === 'VERIFIED' ? `${day(x.recordedAt)}, ${x.decidedBy}` : 'not yet')))))),
+      c.prerequisites.length ? el('p', { class: 'small' }, 'Prerequisite: ',
+        c.prerequisites.map(p => `${p.target} (${lower(p.type)}, ${p.met ? 'achieved' : 'not achieved'})`).join('; ')) : null,
+      c.assessedIn.length ? el('details', { class: 'small', style: 'margin:10px 0' },
+        el('summary', {}, `Assessed in ${c.assessedIn.length} scenario${c.assessedIn.length > 1 ? 's' : ''}`),
+        el('p', { style: 'margin:4px 0 0' }, c.assessedIn.map((s, k) => [k ? ', ' : '', el('a', { href: 'student.html?scenario=' + s.id }, s.name)]))) : null,
+      a ? el('p', { class: 'small' }, `Record ${a.stateChange}, attempt ${a.attempt}. Basis: ${a.basis}.`) : null));
+  }
+
+  // Assessments, newest first.
+  kids.push(el('h2', { style: 'margin-top:28px' }, 'Assessments'));
+  kids.push(r.attempts.length ? el('div', { class: 'scrollx' }, el('table', {},
+    el('thead', {}, el('tr', {}, el('th', {}, 'Submitted'), el('th', {}, 'Scenario'), el('th', {}, 'Status'), el('th', {}, 'Result'), el('th', {}, 'Educator’s reason'))),
+    el('tbody', {}, r.attempts.map(a => el('tr', {},
+      el('td', {}, day(a.submittedAt)),
+      el('td', {}, el('a', { href: 'student.html?session=' + a.session }, a.scenarioName)),
+      el('td', {}, a.status === 'PROPOSED' ? 'waiting for review' : a.status === 'RETURNED' ? `sent back by ${a.decidedBy}` : `reviewed by ${a.decidedBy}`),
+      el('td', { class: a.outcome === 'PASS' ? 'good' : null }, a.status === 'REVIEWED' ? lower(a.outcome) : ''),
+      el('td', { class: 'small' }, a.reason || '')))))) : el('p', { class: 'small' }, 'No assessment submitted yet.'));
+
+  // Sessions and what they used.
+  const tot = r.sessions.reduce((s, x) => s + x.energyWh, 0), totG = r.sessions.reduce((s, x) => s + x.co2g, 0);
+  kids.push(el('h2', { style: 'margin-top:28px' }, 'Sessions and their footprint'));
+  kids.push(r.sessions.length ? el('div', { class: 'scrollx' }, el('table', {},
+    el('thead', {}, el('tr', {}, el('th', {}, 'Date'), el('th', {}, 'Scenario'), el('th', { class: 'r' }, 'Answers'), el('th', { class: 'r' }, 'Energy'), el('th', { class: 'r' }, 'CO2e'))),
+    el('tbody', {}, r.sessions.map(s => el('tr', {},
+      el('td', {}, day(s.startedAt)),
+      el('td', {}, el('a', { href: 'student.html?session=' + s.id }, scName[s.scenario] || s.scenario)),
+      el('td', { class: 'r num' }, String(s.answers)), el('td', { class: 'r num' }, fmtWh(s.energyWh)), el('td', { class: 'r num' }, fmtG(s.co2g)))),
+      r.sessions.length > 1 ? el('tr', {}, el('td', {}, el('b', {}, 'Total')), el('td', {}), el('td', { class: 'r num' }, String(r.sessions.reduce((s, x) => s + x.answers, 0))),
+        el('td', { class: 'r num' }, el('b', {}, fmtWh(tot))), el('td', { class: 'r num' }, fmtG(totG))) : null))) : el('p', { class: 'small' }, 'No session yet.'));
+
+  kids.push(el('p', { class: 'note' }, r.note));
+  $('#body').replaceChildren(...kids);
+}
+</script>
+</body>
+</html>

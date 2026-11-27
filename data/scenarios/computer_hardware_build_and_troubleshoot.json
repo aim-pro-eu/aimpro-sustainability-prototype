@@ -1,0 +1,61 @@
+{
+ "name": "Computer hardware: build and troubleshoot a PC",
+ "audience": "Vocational IT, first year",
+ "durationMin": 120,
+ "region": "FR",
+ "tutorStyle": "direct",
+ "subject": "Computer Hardware",
+ "activities": [
+  "identify_components",
+  "assemble_computer",
+  "connect_devices",
+  "hardware_troubleshooting"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.91,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "identify_components",
+   "threshold": 0.11,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "computer_hardware_build_and_troubleshoot",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

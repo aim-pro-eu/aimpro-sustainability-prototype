@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learner · session</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="app">
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1 id="title">Session</h1><p class="lede" id="sub"></p></div>
+  <div class="actions" id="headact" hidden><button class="link" id="helpbtn">How this page works</button></div>
+</div>
+
+<div id="start" class="panel startbox" hidden>
+  <div id="guide0"></div>
+  <div class="beginrow"><label for="who">Name or pseudonym</label><input type="text" id="who" value="learner-1">
+    <button class="primary" id="go">Begin the session</button></div>
+</div>
+
+<div class="learn" id="work" hidden>
+  <section class="panel chatcol">
+    <div class="chat" id="chat">
+      <div id="guide" hidden></div>
+      <div id="first" class="first" hidden>
+        <h2>Your first question</h2>
+        <p class="small">Type it in the box below, or start from one of these.</p>
+        <ul id="examples" class="examples"></ul>
+      </div>
+      <div id="turns"></div>
+      <div id="story" class="story" hidden></div>
+    </div>
+    <div class="ask">
+      <textarea id="prompt" rows="2" aria-label="Your question, or your reply to the tutor" placeholder="Your question, or your reply to the tutor"></textarea>
+      <div class="row">
+        <label>Model <select id="model"></select></label>
+        <label>Activity <select id="activity"></select></label>
+        <span class="small" id="status"></span>
+        <span class="grow"></span>
+        <span class="small">Ctrl or ⌘ + Enter</span>
+        <button class="primary" id="send">Ask</button>
+      </div>
+      <p class="small hint" id="hint">The small model uses less energy and is enough for simple questions. The page works out the activity of your question; change it only if it gets it wrong.</p>
+    </div>
+  </section>
+
+  <aside class="panel side" id="side">
+    <div class="tabs">
+      <button data-tab="fp">Footprint</button><button data-tab="game">Par</button><button data-tab="lim" id="limtab">Limits</button><button data-tab="comp">Competencies</button>
+    </div>
+    <div class="panebody">
+      <div data-pane="fp">
+        <p class="small">Energy used by all your questions so far, measured on this laptop.</p>
+        <div class="big" id="totWh">0 mWh</div>
+        <div id="totG"></div>
+        <div class="small" id="counts" style="margin-top:6px"></div>
+        <h3>By activity</h3>
+        <table><thead><tr><th>Activity</th><th class="r">Asked</th><th class="r">Energy</th></tr></thead><tbody id="acts"></tbody></table>
+        <p style="margin-top:18px"><button id="tell">Read this session as a story</button></p>
+        <p class="small"><a id="modellink" href="#">See the model behind this page</a></p>
+      </div>
+      <div data-pane="game">
+        <h3>Scorecard</h3>
+        <div id="card"></div>
+        <h3>Challenges</h3>
+        <p class="small">Optional goals. Each one practises a habit of using AI with less energy.</p>
+        <dl id="chal"></dl>
+      </div>
+      <div data-pane="lim">
+        <p class="small">Limits set by your teacher. The bar fills as you use energy; what happens when it is full is written under each limit.</p>
+        <dl id="limits"></dl>
+      </div>
+      <div data-pane="comp">
+        <p class="small">What this session shows about how you use AI. It is not a mark.</p>
+        <dl id="comps"></dl>
+        <div id="assess" class="assess"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar(''));
+let session, scenario, meta, busy = false;
+
+function inline(line) {
+  // bold and inline code only; everything is inserted as text
+  return line.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map(p =>
+    p.startsWith('**') && p.length > 4 ? el('b', {}, p.slice(2, -2)) : p.startsWith('`') && p.length > 2 ? el('code', {}, p.slice(1, -1)) : p);
+}
+
+function guide() {
+  const soc = !scenario || (scenario.tutorStyle || 'socratic') === 'socratic';
+  return el('div', { class: 'guide' },
+    el('h2', {}, 'How this page works'),
+    el('ol', {},
+      el('li', {}, el('b', {}, 'Ask. '), 'Write your question in the box at the bottom of the page. ',
+        soc ? 'The tutor does not hand you the answer: it replies with a question or a hint. Answer it in the same box and carry on until you get there. If you are stuck, say that you give up.'
+            : 'The tutor answers directly.'),
+      el('li', {}, el('b', {}, 'See what it cost. '), 'Under each reply, the first line gives the energy this laptop used to produce it and the carbon that goes with it. ',
+        'Energy is in mWh, a thousandth of a watt-hour: a 10 W LED bulb uses 1 mWh in about a third of a second.'),
+      el('li', {}, el('b', {}, 'Compare with par. '), 'Par is what a typical reply for that kind of task needs. Under par is good, over par means the reply cost more than it had to.'),
+      el('li', {}, el('b', {}, 'Read the notes. '), 'A note starting with a code such as G03 or G23 points at a habit worth changing, for example using a large model for a simple question or asking the same thing twice. ',
+        'The code is the green competency it relates to.'),
+      el('li', {}, el('b', {}, 'Follow your session. '), 'The panel on the right has four tabs: your total and where it went, a scorecard of every reply against par with a few optional challenges (Par), the limits your teacher set for this lab, and the green competencies. ',
+        '“Read this session as a story” sums it all up in plain words.')),
+    el('p', {}, 'None of this is a mark. Your prompts and your figures stay yours: your teacher sees totals for the class, not what you wrote.'));
+}
+
+function answerNodes(text) {
+  return text.split('```').flatMap((part, i) => {
+    if (i % 2) return [el('pre', {}, part.replace(/^\w*\n/, '').replace(/\n$/, ''))];
+    return part.replace(/^\n+|\n+$/g, '').split('\n').flatMap(line => {
+      const h = line.match(/^#{1,6}\s+(.*)$/);
+      return [h ? el('b', {}, h[1]) : inline(line), '\n'].flat();
+    });
+  });
+}
+
+function noteFor(i) {
+  const note = el('div', { class: 'note' });
+  if (i.blocked) {
+    note.append(el('p', { class: 'line bad' }, i.policyActions.map(a => a.text).join(' ')));
+    return note;
+  }
+  const ci = session.usingIntensity;
+  const sc = session.derived.game.card.find(c => c.id === i.id);
+  const details = el('div', { class: 'details', hidden: true });
+  note.append(el('p', { class: 'line' }, el('b', {}, fmtWh(i.energyWh)), ` ${i.confidence.toLowerCase()} · ${fmtG(i.co2g)} · ${i.activityName}`,
+    sc ? [' · ', el('b', { class: sc.result === 'over' ? 'bad' : sc.result === 'under' ? 'good' : '' }, parText(sc))] : null,
+    ' · ', el('button', { class: 'link', onclick: e => {
+      details.hidden = !details.hidden;
+      e.target.textContent = details.hidden ? 'details' : 'hide details';
+    } }, 'details')));
+  for (const a of i.policyActions) note.append(el('p', { class: 'obs' }, el('span', { class: 'tag' }, a.policy.toLowerCase() + ' '), a.text));
+  for (const f of i.feedback) note.append(el('p', { class: 'obs' + (f.positive ? ' good' : '') }, el('span', { class: 'tag' }, f.competency + ' '), f.text));
+  for (const c of (i.constraints || []).filter(c => !c.holds))
+    note.append(el('p', { class: 'obs' }, el('span', { class: 'tag' }, 'limit passed '), `${c.text}: now ${fmtUnit(c.value, c.unit)}.`));
+
+  details.append(
+    el('p', { class: 'line' }, `Read as “${i.activityName}”${i.intentOverridden ? ' because you chose it' : i.intent.continued ? ', continuing the exchange' : `, similarity ${i.intent.score}`}. ${i.model}, ${i.outputTokens} tokens in ${i.durationS} s.`),
+    i.intensity ? el('p', { class: 'line', title: i.intensity.how }, `Carbon at ${i.intensity.gPerKWh} g/kWh, the ${i.intensity.zone} grid in the hour ${(i.intensity.from || '').slice(11)}–${(i.intensity.to || '').slice(11)} (Electricity Maps` +
+      (i.intensity.estimated ? ', an estimate of that hour; the figure is updated when the measured value comes in).' : ').'))
+      : el('p', { class: 'line' }, 'No carbon intensity for this hour yet: the CO2 is added when Electricity Maps has it.'),
+    sc ? el('p', { class: 'line' }, `Par for “${sc.activity}” is ${fmtWh(sc.parWh)}, a typical reply on ${sc.parModel}.`) : null);
+  const prov = el('div', { class: 'prov', hidden: true });
+  details.append(el('p', { class: 'line' }, el('button', { class: 'link', onclick: async () => {
+    prov.hidden = !prov.hidden;
+    if (!prov.hidden && !prov.firstChild) {
+      prov.append(el('p', { class: 'small' }, 'The two records behind these figures. The carbon figure is derived from the energy figure and a carbon intensity for a place and a time.'),
+        ...session.metrics.filter(m => m.id === i.energyMetric || m.id === i.co2Metric).map(tree));
+      session = (await api('/api/evidence', { sessionId: session.id, interaction: i.id })).session;
+      ledger();
+    }
+  } }, 'How were these figures obtained?')), prov);
+  note.append(details);
+  return note;
+}
+
+const signed = v => (v > 0 ? '+' : '−') + Math.abs(v * 1000).toFixed(0);
+const parText = c => c.result === 'on' ? 'at par' : `${Math.abs(c.diff * 1000).toFixed(0)} mWh ${c.result} par`;
+
+function scoreboard() {
+  const g = session.derived.game;
+  if (!g.card.length) {
+    $('#card').replaceChildren(el('p', { class: 'small' }, 'Each answer is set against a par: what a typical answer for that activity needs on a model of sufficient size. Lower is better. Asking less never counts against you.'));
+  } else {
+    const total = g.whTotal - g.parTotal;
+    $('#card').replaceChildren(
+      el('table', {},
+        el('thead', {}, el('tr', {}, el('th', {}, '#'), el('th', { class: 'r' }, 'Par'), el('th', { class: 'r' }, 'You'), el('th', { class: 'r' }, '±'))),
+        el('tbody', {}, g.card.map(c => el('tr', { title: c.activity }, el('td', {}, String(c.n)), el('td', { class: 'r' }, (c.parWh * 1000).toFixed(0)),
+          el('td', { class: 'r' }, (c.wh * 1000).toFixed(0)),
+          el('td', { class: 'r ' + (c.result === 'over' ? 'bad' : c.result === 'under' ? 'good' : '') }, c.result === 'on' ? 'par' : signed(c.diff))))),
+        el('tfoot', {}, el('tr', {}, el('td', {}, 'All'), el('td', { class: 'r' }, (g.parTotal * 1000).toFixed(0)), el('td', { class: 'r' }, (g.whTotal * 1000).toFixed(0)),
+          el('td', { class: 'r ' + (total > 0 ? 'bad' : 'good') }, signed(total))))),
+      el('p', { class: 'small', style: 'margin-top:6px' }, 'In mWh. Lower is better. ',
+        g.streak ? `${g.streak} in a row at or under par. ` : 'The last answer was over par. ',
+        g.classMedianWh != null ? `Your mean answer: ${fmtWh(g.meanWh)}. Other learners on this lab: ${fmtWh(g.classMedianWh)} (median of ${g.classSessions}).` : ''));
+  }
+  $('#chal').replaceChildren(...g.challenges.flatMap(c => [
+    el('dt', {}, el('b', {}, c.name), ` · ${c.competency}`, c.done ? null : meter(c.have, c.need)),
+    el('dd', { class: c.done ? 'good' : '' }, c.done ? `Done. ${c.goal}.` : `${c.goal}. ${c.have} of ${c.need}.`)]));
+}
+
+function addTurn(i) {
+  const t = el('div', { class: 'turn' }, el('div', { class: 'who' }, 'You'), el('div', { class: 'q' }, i.prompt),
+    i.blocked ? null : el('div', { class: 'who' }, 'Tutor'), el('div', { class: 'a' }, i.blocked ? '' : answerNodes(i.response)), noteFor(i));
+  $('#turns').append(t);
+  return t;
+}
+
+function ledger() {
+  const fp = session.footprints[0], d = session.derived, ci = session.usingIntensity;
+  $('#totWh').textContent = fmtWh(fp.totalEnergyWh);
+  $('#totG').textContent = `${fmtG(fp.totalCO2g)}, with the hourly carbon intensity of the ${ci.name || ci.region} grid (Electricity Maps)`;
+  const passed = d.constraints.filter(c => !c.holds).length;
+  $('#limtab').replaceChildren('Limits', passed ? el('span', { class: 'flag' }, ` (${passed} passed)`) : '');
+  $('#counts').textContent = session.interactions.length
+    ? `${fp.measuredCount} figures measured, ${fp.estimatedCount} estimated. Recognising your activities: ${fmtWh(d.agentWh)}.` : 'Nothing spent yet.';
+  $('#limits').replaceChildren(...(d.constraints.length ? d.constraints.flatMap(c => [
+    el('dt', {}, c.text, meter(c.value, c.threshold)),
+    el('dd', { class: c.holds ? '' : 'bad' }, `${fmtUnit(c.value, c.unit)} of ${fmtUnit(c.threshold, c.unit)}${c.scope === 'INTERACTION' ? ' (last answer)' : ''} · ${c.policy.toLowerCase()}`)])
+    : [el('dd', {}, 'None.')]));
+  $('#comps').replaceChildren(...d.competencies.flatMap(c => [
+    el('dt', {}, `${c.id} ${c.name}`),
+    el('dd', {}, c.positive + c.negative === 0 ? 'no evidence yet'
+      : `${c.positive} in favour, ${c.negative} to work on`),
+    el('dd', { class: 'small', title: (c.greenComp || []).flatMap(g => g.statements.map(s => `${g.competence} ${s.id}: ${s.text}`)).join('\n') },
+      'GreenComp: ' + gcShort(c.greenComp))]));
+  scoreboard();
+  const max = Math.max(0, ...Object.values(d.perActivity).map(p => p.wh)) || 1;
+  $('#acts').replaceChildren(...scenario.activities.map(id => {
+    const a = meta.catalogue.activities.find(x => x.id === id), p = d.perActivity[id];
+    return el('tr', {}, el('td', {}, a.name, p ? meter(p.wh, max) : null),
+      el('td', { class: 'r' }, p ? String(p.n) : '–'), el('td', { class: 'r' }, p ? fmtWh(p.wh) : ''));
+  }));
+}
+
+async function send() {
+  const prompt = $('#prompt').value.trim();
+  if (!prompt || busy) return;
+  busy = true; $('#send').disabled = true; $('#story').hidden = true;
+  $('#first').hidden = true; $('#hint').hidden = true;
+  if (!$('#guide').hidden) $('#helpbtn').click();
+  const turn = el('div', { class: 'turn' }, el('div', { class: 'who' }, 'You'), el('div', { class: 'q' }, prompt), el('div', { class: 'who' }, 'Tutor'));
+  const ans = el('div', { class: 'a' });
+  turn.append(ans); $('#turns').append(turn); toBottom();
+  $('#status').textContent = 'recognising the activity…';
+  let text = '', choosing = false;
+  try {
+    const res = await fetch('/api/interact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: session.id, prompt, model: $('#model').value, activity: $('#activity').value || null }) });
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let k;
+      while ((k = buf.indexOf('\n')) >= 0) {
+        const ev = JSON.parse(buf.slice(0, k)); buf = buf.slice(k + 1);
+        if (ev.type === 'choose') { choosing = true; turn.append(chooser(turn, prompt, ev)); toBottom(); }
+        else if (ev.type === 'intent') $('#status').textContent = `read as “${ev.activityName}”, answering and measuring…`;
+        else if (ev.type === 'token') { text += ev.text; ans.textContent = text; toBottom(); }
+        else if (ev.type === 'done') { session = ev.session; turn.replaceWith(addTurn(ev.interaction)); ledger(); }
+        else if (ev.type === 'error') ans.append(el('p', { class: 'bad' }, 'The model could not be reached: ' + ev.error));
+      }
+    }
+    if (!choosing) { $('#prompt').value = ''; $('#activity').value = ''; }
+  } catch (e) {
+    ans.append(el('p', { class: 'bad' }, 'Something went wrong: ' + e.message));
+  }
+  $('#status').textContent = ''; busy = false; $('#send').disabled = false;
+  toBottom();
+}
+
+// Two activities matched almost equally: the learner says which one it is, then the question is sent again with it.
+function chooser(turn, prompt, ev) {
+  const pick = id => { turn.remove(); $('#prompt').value = prompt; $('#activity').value = id; send(); };
+  return el('div', { class: 'note' },
+    el('p', { class: 'line', style: 'color:var(--ink)' }, `This question fits “${ev.options[0].name}” and “${ev.options[1].name}” almost equally. Which one is it? Nothing has been sent to the model yet.`),
+    el('p', { class: 'line', style: 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px' },
+      ev.options.map(o => el('button', { onclick: () => pick(o.id) }, o.name)),
+      el('button', { class: 'link', onclick: () => { turn.remove(); $('#prompt').value = prompt; $('#activity').focus(); } }, 'another activity')));
+}
+
+// Assessment: the learner submits a reflection; an agent proposes, the educator decides, then a credential may be issued.
+async function assessment() {
+  const box = $('#assess'), spec = (scenario.assessmentSpecs || []).length ? byKey(meta, scenario.assessmentSpecs[0]) : null;
+  if (!spec) {
+    box.replaceChildren(el('h3', {}, 'Assessment'), el('p', { class: 'small' }, 'This scenario has no assessment: the feedback above is formative only.'));
+    return;
+  }
+  const bp = blueprintOf(meta, spec), cls = bp.clusterReference.map(n => byKey(meta, n));
+  const [mine, done] = await Promise.all([api(`/api/attempts?scenario=${scenario.id}&learner=${encodeURIComponent(session.learner)}`),
+    api('/api/achievements?learner=' + encodeURIComponent(session.learner))]);
+  const last = mine[0] && mine[0]._meta;
+  const reflAd = byKey(meta, spec.activities.find(a => a.endsWith('-REFLECT')));
+  const kids = [el('h3', {}, 'Assessment'),
+    el('p', { class: 'small' }, `For “${cls.map(c => c.title).join('”, “')}”. An agent proposes a result from your answers in this scenario and from a short reflection; your educator decides.`)];
+  if (last && last.status === 'PROPOSED')
+    kids.push(el('p', {}, `Submitted on ${new Date(last.submittedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}. Waiting for your educator's review.`));
+  if (last && last.status === 'REVIEWED') {
+    kids.push(el('p', {}, el('b', {}, 'Result: ' + lower(last.outcome)), ` (reviewed by ${last.decidedBy})`),
+      el('dl', {}, last.results.map(r => [el('dt', {}, `${r.competency} ${r.name}${r.required ? '' : ' (optional)'}`), el('dd', {}, lower(r.final))])),
+      last.reason ? el('p', { class: 'small' }, 'Reason: ' + last.reason) : null);
+    (last.certification?.report || []).filter(x => !x.recorded && !x.already).forEach(x =>
+      kids.push(el('p', { class: 'small' }, `Not recorded for ${x.cluster}: ${x.reasons.join(' ')}`)));
+  }
+  if (last && last.status === 'RETURNED')
+    kids.push(el('p', {}, el('b', {}, 'Sent back by ' + last.decidedBy + '. '), last.reason));
+  if (done.length) kids.push(el('h3', {}, 'Achieved'), el('ul', { class: 'small', style: 'padding-left:1.1em;margin:0' },
+    done.map(d => { const m = d.change.match(/CompetencyCluster (\S+) v(\S+), (\w+)/); const c = m && byKey(meta, m[1]);
+      return el('li', {}, `${c ? c.title : d.change}, ${m ? m[3].toLowerCase() + ', version ' + m[2] : ''}. Recorded ${new Date(d.recordedAt).toLocaleDateString('en-GB')}.`); })),
+    el('p', { class: 'small' }, 'A record of verified learning states, not a badge or certificate: the project models have no class for those yet.'));
+  kids.push(el('p', { class: 'small' }, el('a', { href: 'learner.html?learner=' + encodeURIComponent(session.learner) }, 'Your record'),
+    ': every cluster, what is still needed, and all your assessments and sessions.'));
+  if (!last || last.status !== 'PROPOSED') {
+    const ta = el('textarea', { rows: 5, id: 'reflection', placeholder: reflAd ? reflAd.instruction : '' });
+    const msg = el('p', { class: 'small' });
+    const btn = el('button', { class: 'primary', onclick: async () => {
+      if (!session.interactions.length) { msg.textContent = 'Ask at least one question first.'; return; }
+      btn.disabled = true; msg.textContent = 'The assessment agent is reading your answers and your reflection…';
+      const r = await fetch('/api/assess', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId: session.id, reflection: ta.value }) }).then(x => x.json());
+      if (r.error) { msg.textContent = r.error; btn.disabled = false; return; }
+      session = (await api('/api/sessions/' + session.id)).session; ledger(); assessment();
+    } }, last ? 'Submit again' : 'Submit for assessment');
+    kids.push(el('label', { for: 'reflection', style: 'display:block;margin:10px 0 4px' }, 'Your reflection'), ta,
+      el('div', { style: 'margin-top:8px' }, btn), msg);
+  }
+  box.replaceChildren(...kids);
+}
+
+function toBottom() { const c = $('#chat'); c.scrollTop = c.scrollHeight; }
+
+async function tell() {
+  const s = await api(`/api/sessions/${session.id}/story`);
+  const box = $('#story');
+  box.hidden = false;
+  box.replaceChildren(el('h2', {}, 'This session, told'), ...s.paragraphs.map(p => el('p', {}, p)));
+  if (s.bars.length) {
+    const W = 620, H = 170, base = 130, max = Math.max(...s.bars.map(b => b.wh)) || 1, step = Math.min(70, (W - 40) / s.bars.length), bw = Math.min(34, step * .6);
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Energy of each interaction');
+    const add = (tag, a, txt) => { const n = document.createElementNS(ns, tag); for (const k in a) n.setAttribute(k, a[k]); if (txt) n.textContent = txt; svg.append(n); };
+    add('line', { x1: 20, x2: W - 10, y1: base, y2: base, stroke: '#1d1f21' });
+    s.bars.forEach((b, k) => {
+      const h = Math.max(1, 100 * b.wh / max), x = 30 + k * step;
+      add('rect', { x, y: base - h, width: bw, height: h, fill: b.confidence === 'MEASURED' ? '#1d1f21' : '#ffffff', stroke: '#1d1f21' });
+      add('text', { x: x + bw / 2, y: base - h - 5, 'text-anchor': 'middle' }, (b.wh * 1000).toFixed(0));
+      add('text', { x: x + bw / 2, y: base + 14, 'text-anchor': 'middle' }, String(b.n));
+    });
+    add('text', { x: 20, y: H - 6 }, 'mWh per interaction, in order. Filled: measured. Outlined: estimated.');
+    box.append(svg, el('table', { style: 'max-width:30em;margin-top:8px' },
+      el('thead', {}, el('tr', {}, el('th', {}, 'Activity'), el('th', { class: 'r' }, 'Interactions'), el('th', { class: 'r' }, 'Energy'))),
+      el('tbody', {}, s.byActivity.map(a => el('tr', {}, el('td', {}, a.activity), el('td', { class: 'r' }, String(a.n)), el('td', { class: 'r' }, fmtWh(a.wh)))))));
+  }
+  session = (await api('/api/sessions/' + session.id)).session; ledger();
+  $('#chat').scrollTo({ top: box.offsetTop - 8, behavior: 'smooth' });
+  if (innerWidth <= 980) box.scrollIntoView({ behavior: 'smooth' });
+}
+
+function open(r) {
+  session = r.session; scenario = r.scenario;
+  history.replaceState(null, '', 'student.html?session=' + session.id);
+  setContext(scenario, 'learner');
+  $('#title').textContent = 'Session of ' + session.learner;
+  $('#sub').textContent = `${new Date(session.startedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · ${(scenario.tutorStyle || 'socratic') === 'socratic' ? 'the tutor answers with questions, to help you reach the answer yourself' : 'the tutor answers directly'}`;
+  $('#start').hidden = true; $('#work').hidden = false; $('#headact').hidden = false;
+  wireTabs($('#side'));
+  $('#model').replaceChildren(...meta.models.filter(m => m.installed).map(m => el('option', { value: m.name }, `${m.name} (${m.sizeClass})`)));
+  $('#activity').replaceChildren(el('option', { value: '' }, 'recognise it for me'),
+    ...scenario.activities.map(id => el('option', { value: id }, meta.catalogue.activities.find(a => a.id === id).name)));
+  $('#modellink').href = 'model.html?session=' + session.id;
+  $('#turns').replaceChildren();
+  session.interactions.forEach(addTurn);
+  $('#guide').replaceChildren(guide());
+  $('#guide').hidden = session.interactions.length > 0;
+  $('#first').hidden = session.interactions.length > 0;
+  $('#hint').hidden = session.interactions.length > 0;
+  $('#helpbtn').textContent = $('#guide').hidden ? 'How this page works' : 'Hide these instructions';
+  $('#helpbtn').onclick = () => {
+    $('#guide').hidden = !$('#guide').hidden;
+    if (!$('#guide').hidden) $('#chat').scrollTop = 0;
+    $('#helpbtn').textContent = $('#guide').hidden ? 'How this page works' : 'Hide these instructions';
+  };
+  $('#examples').replaceChildren(...scenario.activities.slice(0, 4).map(id => {
+    const a = meta.catalogue.activities.find(x => x.id === id);
+    return el('li', {}, el('button', { onclick: () => { $('#prompt').value = a.examples[0]; $('#prompt').focus(); } }, a.examples[0],
+      el('span', {}, a.name)));
+  }));
+  ledger();
+  assessment();
+  if (session.interactions.length) toBottom();
+}
+
+(async () => {
+  meta = await api('/api/meta');
+  $('#send').onclick = send; $('#tell').onclick = tell;
+  $('#prompt').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send(); });
+  if (param('session')) return open(await api('/api/sessions/' + param('session')));
+  const scs = await api('/api/scenarios');
+  const sc = scs.find(s => s.id === param('scenario')) || scs[0];
+  setContext(sc, 'learner');
+  $('#title').textContent = 'Start a learner session';
+  scenario = sc;
+  $('#guide0').replaceChildren(guide());
+  $('#start').hidden = false;
+  $('#go').onclick = async () => open(await api('/api/sessions', { scenarioId: sc.id, learner: $('#who').value.trim() }));
+})();
+</script>
+</body>
+</html>

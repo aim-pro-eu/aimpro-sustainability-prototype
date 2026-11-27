@@ -1,0 +1,258 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "s944b2084",
+   "actor": "learner-1",
+   "startedAt": "2026-11-20T12:12:16",
+   "device": "DeviceContext_0",
+   "objectives": [
+    "G03",
+    "G06",
+    "G23"
+   ],
+   "constraints": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "activities": [
+    {
+     "_class": "Core::Activity",
+     "id": "A1",
+     "startedAt": "2026-11-20T12:12:32",
+     "type": "password_strength",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [],
+     "observations": [
+      {
+       "_class": "Core::Observation",
+       "id": "O1",
+       "positive": true,
+       "text": "A small model was used for “Check password strength”, which is enough for it.",
+       "time": "2026-11-20T12:12:34",
+       "by": "OR-G03-SUFFICIENT",
+       "about": "i1"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O2",
+       "positive": false,
+       "text": "A question of this kind can be answered from a local password-strength checker without calling a model.",
+       "time": "2026-11-20T12:12:34",
+       "by": "OR-G23-ALTERNATIVE",
+       "about": "i1"
+      }
+     ],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i1",
+       "issuedAt": "2026-11-20T12:12:32",
+       "input": "Why is 'P@ssw0rd' a weak password?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.r",
+         "issuedAt": "2026-11-20T12:12:31",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 7.970271710100495e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.3 s: GPU 0 J and memory 0 J above idle, CPU 0 J (14% of 2 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-20T12:12:31",
+             "endTime": "2026-11-20T12:12:32",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 1.594054342020099e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 20 gCO2/kWh (FR, Electricity Maps, 2026-11-20 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-20T12:12:31",
+             "endTime": "2026-11-20T12:12:32",
+             "derivedFrom": "i1.r-E",
+             "usingIntensity": "EM-FR-2026-11-20T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"password_strength\", \"score\": 0.812, \"margin\": 0.278, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.a",
+         "issuedAt": "2026-11-20T12:12:32",
+         "purpose": "answer",
+         "model": "gemma3:4b",
+         "promptTokens": 143,
+         "outputTokens": 35,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E",
+             "name": "Interaction i1 energy",
+             "unit": "Wh",
+             "value": 0.007727650549490765,
+             "confidence": "MEASURED",
+             "source": "over 2.3 s: GPU 16 J and memory 3 J above idle, CPU 9 J (30% of 30 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-20T12:12:32",
+             "endTime": "2026-11-20T12:12:34",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.a-C",
+             "name": "Interaction i1 CO2",
+             "unit": "gCO2e",
+             "value": 0.0001545530109898153,
+             "confidence": "MEASURED",
+             "source": "energy x 20 gCO2/kWh (FR, Electricity Maps, 2026-11-20 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-20T12:12:32",
+             "endTime": "2026-11-20T12:12:34",
+             "derivedFrom": "i1.a-E",
+             "usingIntensity": "EM-FR-2026-11-20T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "Let’s think about what makes a password secure. Does the use of special characters like `@` and `0` generally increase or decrease a password’s strength?"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i1-T",
+         "metrics": [
+          {
+           "name": "sum of i1",
+           "unit": "Wh",
+           "value": 0.007807353266591771,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-20T12:12:31",
+           "endTime": "2026-11-20T12:12:34",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i1-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i1-C",
+           "name": "sum of i1",
+           "unit": "gCO2e",
+           "value": 0.00015614706533183538,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-20T12:12:31",
+           "endTime": "2026-11-20T12:12:34",
+           "derivedFrom": "i1-E",
+           "usingIntensity": "EM-FR-2026-11-20T11Z"
+          }
+         ],
+         "parts": [
+          "i1.r-T",
+          "i1.a-T"
+         ]
+        },
+        "result": "Let’s think about what makes a password secure. Does the use of special characters like `@` and `0` generally increase or decrease a password’s strength?"
+       }
+      }
+     ]
+    }
+   ],
+   "violations": [],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "aimpro"
+    }
+   ],
+   "context": "cybersecurity_threats_passwords_and_encr",
+   "zone": "FR"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "_class": "Core::DeviceContext",
+   "instruments": [
+    "MI-IOREPORT"
+   ],
+   "zone": "FR"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "gemma3:4b",
+   "name": "gemma3:4b",
+   "sizeClass": "small",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "nomic-embed-text",
+   "name": "nomic-embed-text",
+   "sizeClass": "embedding",
+   "inferenceMode": "SINGLE",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::CarbonIntensity",
+   "id": "EM-FR-2026-11-20T11Z",
+   "validFrom": "2026-11-20T12:00",
+   "validTo": "2026-11-20T12:59",
+   "gCO2PerKWh": 20.0,
+   "source": "Electricity Maps (API v4), zone FR, lifecycle emission factors, hour 11:00-12:00 UTC, measured; updated 2026-11-25T02:44",
+   "zone": "FR",
+   "estimated": false
+  }
+ ]
+}

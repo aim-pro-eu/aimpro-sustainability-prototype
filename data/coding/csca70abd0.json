@@ -1,0 +1,671 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "csca70abd0",
+   "actor": "developer-1",
+   "startedAt": "2026-11-24T12:10:07",
+   "device": "DeviceContext_0",
+   "objectives": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "constraints": [],
+   "activities": [
+    {
+     "_class": "Core::Activity",
+     "id": "A1",
+     "startedAt": "2026-11-24T12:10:07.637",
+     "type": "fix_problem",
+     "constraints": [],
+     "events": [],
+     "observations": [],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "w1",
+       "issuedAt": "2026-11-24T12:10:07.637",
+       "input": "def total_value(items):\n    total = 0\n    for item in items:\n        total =+ item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ToolCall",
+         "id": "w1.1",
+         "issuedAt": "2026-11-24T12:10:07.639",
+         "input": "inventory.py",
+         "toolName": "listProblems",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w1.1-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.1-E",
+             "name": "tool listProblems energy",
+             "unit": "Wh",
+             "value": 0.0,
+             "confidence": "ESTIMATED",
+             "source": "tool ran 0.000 s, at an assumed 5 W for the editor process; editor process",
+             "startTime": "2026-11-24T12:10:07.639",
+             "endTime": "2026-11-24T12:10:07.639",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "measuredBy": "MI-ESTIMATE-TOOL"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w1.1-C",
+             "name": "tool listProblems CO2",
+             "unit": "gCO2e",
+             "value": 0.0,
+             "confidence": "ESTIMATED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:10:07.639",
+             "endTime": "2026-11-24T12:10:07.639",
+             "derivedFrom": "w1.1-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": ""
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "w1.2",
+         "issuedAt": "2026-11-24T12:10:16.274",
+         "input": "The editor reports these problems:\n(none reported)\n\nFix them in this python code and return only the corrected code:\n\ndef total_value(items):\n    total = 0\n    for item in items:\n        total =+ item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n",
+         "purpose": "propose a fix",
+         "model": "qwen3.8:latest",
+         "promptTokens": 132,
+         "outputTokens": 71,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w1.2-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.2-E",
+             "name": "propose a fix energy",
+             "unit": "Wh",
+             "value": 0.047627553401488616,
+             "confidence": "MEASURED",
+             "source": "over 8.5 s: GPU 127 J and memory 19 J above idle, CPU 25 J (23% of 109 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:10:07.745",
+             "endTime": "2026-11-24T12:10:16.275",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w1.2-C",
+             "name": "propose a fix CO2",
+             "unit": "gCO2e",
+             "value": 0.0027623980972863397,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:10:07.745",
+             "endTime": "2026-11-24T12:10:16.275",
+             "derivedFrom": "w1.2-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.2-E-XS",
+             "name": "propose a fix energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.037423006476031404,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 15.79 W over 2 samples of 2 s covering 47% of the call, times its duration",
+             "startTime": "2026-11-24T12:10:07.745",
+             "endTime": "2026-11-24T12:10:16.275",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w1.2-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.2-E-XP",
+             "name": "propose a fix energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0038742798911271495,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 1.64 W over 2 samples of 2 s covering 47% of the call, times its duration",
+             "startTime": "2026-11-24T12:10:07.745",
+             "endTime": "2026-11-24T12:10:16.275",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w1.2-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "```python\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n```"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "w1.3",
+         "issuedAt": "2026-11-24T12:10:18.474",
+         "input": "Does this corrected code still have any of these problems? Answer \"ok\" or name the remaining problem in one line.\nProblems:\n\n\nCode:\n```python\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n```",
+         "purpose": "check the fix",
+         "model": "gemma3:4b",
+         "promptTokens": 144,
+         "outputTokens": 3,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w1.3-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.3-E",
+             "name": "check the fix energy",
+             "unit": "Wh",
+             "value": 0.0017822833195634746,
+             "confidence": "MEASURED",
+             "source": "over 2.1 s: GPU 5 J and memory 1 J above idle, CPU 0 J (0% of 23 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:10:16.380",
+             "endTime": "2026-11-24T12:10:18.474",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w1.3-C",
+             "name": "check the fix CO2",
+             "unit": "gCO2e",
+             "value": 0.00010337243253468152,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:10:16.380",
+             "endTime": "2026-11-24T12:10:18.474",
+             "derivedFrom": "w1.3-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.3-E-XS",
+             "name": "check the fix energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.004529438036282857,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 7.79 W over 1 sample of 2 s covering 44% of the call, times its duration",
+             "startTime": "2026-11-24T12:10:16.380",
+             "endTime": "2026-11-24T12:10:18.474",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w1.3-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.3-E-XP",
+             "name": "check the fix energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0003641605361175537,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 0.63 W over 1 sample of 2 s covering 44% of the call, times its duration",
+             "startTime": "2026-11-24T12:10:16.380",
+             "endTime": "2026-11-24T12:10:18.474",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w1.3-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "ok\n"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "result": "```python\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n```\n\n// Check: ok",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "w1-T",
+         "metrics": [
+          {
+           "name": "sum of w1",
+           "unit": "Wh",
+           "value": 0.04940983672105209,
+           "confidence": "HYBRID",
+           "source": "sum of 3 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-24T12:10:07.639",
+           "endTime": "2026-11-24T12:10:18.474",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "w1-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": false,
+           "measuredOn": "DeviceContext_0"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "w1-C",
+           "name": "sum of w1",
+           "unit": "gCO2e",
+           "value": 0.0028657705298210214,
+           "confidence": "HYBRID",
+           "source": "sum of 3 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-24T12:10:07.639",
+           "endTime": "2026-11-24T12:10:18.474",
+           "derivedFrom": "w1-E",
+           "usingIntensity": "EM-FR-2026-11-24T11Z"
+          }
+         ],
+         "parts": [
+          "w1.1-T",
+          "w1.2-T",
+          "w1.3-T"
+         ]
+        }
+       }
+      }
+     ],
+     "annotations": [
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "command",
+       "value": "fix"
+      },
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "file",
+       "value": "inventory.py"
+      },
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "language",
+       "value": "python"
+      }
+     ]
+    },
+    {
+     "_class": "Core::Activity",
+     "id": "A2",
+     "startedAt": "2026-11-24T12:11:27.878",
+     "type": "fix_problem",
+     "constraints": [],
+     "events": [],
+     "observations": [],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "w2",
+       "issuedAt": "2026-11-24T12:11:27.878",
+       "input": "import unittest\n\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n\nclass TestInventory(unittest.TestCase):\n\n    def test_total_value_empty_list(self):\n        self.assertEqdadal(total_value([]), 0)\n\n    def test_total_value_single_item(self):\n        items = [{\"price\": 10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), 50)\n\n    def test_total_value_multiple_items(self):\n        items = [\n            {\"price\": 10, \"quantity\": 5},\n            {\"price\": 20, \"quantity\": 3},\n        ]\n        self.assertEqual(total_value(items), 130)\n\n    def test_total_value_zero_quantity(self):\n        items = [{\"price\": 10, \"quantity\": 0}]\n        self.assertEqual(total_value(items), 0)\n\n    def test_total_value_negative_price_quantity(self):\n        items = [{\"price\": -10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), -50)\n\n    def test_low_stock(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 3},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 7},\n            {\"name\": \"orange\", \"price\": 3, \"quantity\": 2},\n        ]\n        self.assertEqual(low_stock(items), [\"banana\"])\n\n    def test_low_stock_empty(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 10},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 10},\n        ]\n        self.assertEqual(low_stock(items), [])\n```",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ToolCall",
+         "id": "w2.1",
+         "issuedAt": "2026-11-24T12:11:27.881",
+         "input": "unittest.py",
+         "toolName": "listProblems",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w2.1-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.1-E",
+             "name": "tool listProblems energy",
+             "unit": "Wh",
+             "value": 0.0,
+             "confidence": "ESTIMATED",
+             "source": "tool ran 0.000 s, at an assumed 5 W for the editor process; editor process",
+             "startTime": "2026-11-24T12:11:27.881",
+             "endTime": "2026-11-24T12:11:27.881",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "measuredBy": "MI-ESTIMATE-TOOL"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w2.1-C",
+             "name": "tool listProblems CO2",
+             "unit": "gCO2e",
+             "value": 0.0,
+             "confidence": "ESTIMATED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:11:27.881",
+             "endTime": "2026-11-24T12:11:27.881",
+             "derivedFrom": "w2.1-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": ""
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "w2.2",
+         "issuedAt": "2026-11-24T12:11:42.018",
+         "input": "The editor reports these problems:\n(none reported)\n\nFix them in this python code and return only the corrected code:\n\nimport unittest\n\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n\nclass TestInventory(unittest.TestCase):\n\n    def test_total_value_empty_list(self):\n        self.assertEqdadal(total_value([]), 0)\n\n    def test_total_value_single_item(self):\n        items = [{\"price\": 10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), 50)\n\n    def test_total_value_multiple_items(self):\n        items = [\n            {\"price\": 10, \"quantity\": 5},\n            {\"price\": 20, \"quantity\": 3},\n        ]\n        self.assertEqual(total_value(items), 130)\n\n    def test_total_value_zero_quantity(self):\n        items = [{\"price\": 10, \"quantity\": 0}]\n        self.assertEqual(total_value(items), 0)\n\n    def test_total_value_negative_price_quantity(self):\n        items = [{\"price\": -10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), -50)\n\n    def test_low_stock(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 3},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 7},\n            {\"name\": \"orange\", \"price\": 3, \"quantity\": 2},\n        ]\n        self.assertEqual(low_stock(items), [\"banana\"])\n\n    def test_low_stock_empty(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 10},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 10},\n        ]\n        self.assertEqual(low_stock(items), [])\n```",
+         "purpose": "propose a fix",
+         "model": "qwen3.8:latest",
+         "promptTokens": 500,
+         "outputTokens": 400,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w2.2-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.2-E",
+             "name": "propose a fix energy",
+             "unit": "Wh",
+             "value": 0.17466199493986662,
+             "confidence": "MEASURED",
+             "source": "over 14.1 s: GPU 539 J and memory 66 J above idle, CPU 24 J (19% of 126 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:11:27.933",
+             "endTime": "2026-11-24T12:11:42.018",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w2.2-C",
+             "name": "propose a fix CO2",
+             "unit": "gCO2e",
+             "value": 0.010130395706512262,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:11:27.933",
+             "endTime": "2026-11-24T12:11:42.018",
+             "derivedFrom": "w2.2-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.2-E-XS",
+             "name": "propose a fix energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.18310938606811056,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 46.80 W over 4 samples of 2 s covering 44% of the call, times its duration",
+             "startTime": "2026-11-24T12:11:27.933",
+             "endTime": "2026-11-24T12:11:42.018",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w2.2-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.2-E-XP",
+             "name": "propose a fix energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.005721183590368307,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 1.46 W over 4 samples of 2 s covering 44% of the call, times its duration",
+             "startTime": "2026-11-24T12:11:27.933",
+             "endTime": "2026-11-24T12:11:42.018",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w2.2-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "```python\nimport unittest\n\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n\nclass TestInventory(unittest.TestCase):\n\n    def test_total_value_empty_list(self):\n        self.assertEqual(total_value([]), 0)\n\n    def test_total_value_single_item(self):\n        items = [{\"price\": 10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), 50)\n\n    def test_total_value_multiple_items(self):\n        items = [\n            {\"price\": 10, \"quantity\": 5},\n            {\"price\": 20, \"quantity\": 3},\n        ]\n        self.assertEqual(total_value(items), 130)\n\n    def test_total_value_zero_quantity(self):\n        items = [{\"price\": 10, \"quantity\": 0}]\n        self.assertEqual(total_value(items), 0)\n\n    def test_total_value_negative_price_quantity(self):\n        items = [{\"price\": -10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), -50)\n\n    def test_low_stock(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 3},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 7},\n            {\"name\": \"orange\", \"price\": 3, \"quantity\": 2},\n        ]\n        self.assertEqual(low_stock(items), [\"apple\", \"orange\"])\n\n    def test_low_stock_empty(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 1"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "w2.3",
+         "issuedAt": "2026-11-24T12:11:44.134",
+         "input": "Does this corrected code still have any of these problems? Answer \"ok\" or name the remaining problem in one line.\nProblems:\n\n\nCode:\n```python\nimport unittest\n\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n\nclass TestInventory(unittest.TestCase):\n\n    def test_total_value_empty_list(self):\n        self.assertEqual(total_value([]), 0)\n\n    def test_total_value_single_item(self):\n        items = [{\"price\": 10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), 50)\n\n    def test_total_value_multiple_items(self):\n        items = [\n            {\"price\": 10, \"quantity\": 5},\n            {\"price\": 20, \"quantity\": 3},\n        ]\n        self.assertEqual(total_value(items), 130)\n\n    def test_total_value_zero_quantity(self):\n        items = [{\"price\": 10, \"quantity\": 0}]\n        self.assertEqual(total_value(items), 0)\n\n    def test_total_value_negative_price_quantity(self):\n        items = [{\"price\": -10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), -50)\n\n    def test_low_stock(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 3},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 7},\n            {\"name\": \"orange\", \"price\": 3, \"quantity\": 2},\n        ]\n        self.assertEqual(low_stock(items), [\"apple\", \"orange\"])\n\n    def test_low_stock_empty(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 1",
+         "purpose": "check the fix",
+         "model": "gemma3:4b",
+         "promptTokens": 532,
+         "outputTokens": 3,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w2.3-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.3-E",
+             "name": "check the fix energy",
+             "unit": "Wh",
+             "value": 0.003439916353198599,
+             "confidence": "MEASURED",
+             "source": "over 2.1 s: GPU 11 J and memory 1 J above idle, CPU 0 J (0% of 16 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:11:42.074",
+             "endTime": "2026-11-24T12:11:44.134",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w2.3-C",
+             "name": "check the fix CO2",
+             "unit": "gCO2e",
+             "value": 0.00019951514848551874,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:11:42.074",
+             "endTime": "2026-11-24T12:11:44.134",
+             "derivedFrom": "w2.3-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.3-E-XS",
+             "name": "check the fix energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.006170844987233481,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 10.78 W over 1 sample of 2 s covering 85% of the call, times its duration",
+             "startTime": "2026-11-24T12:11:42.074",
+             "endTime": "2026-11-24T12:11:44.134",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w2.3-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.3-E-XP",
+             "name": "check the fix energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.000906740551979343,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 1.58 W over 1 sample of 2 s covering 85% of the call, times its duration",
+             "startTime": "2026-11-24T12:11:42.074",
+             "endTime": "2026-11-24T12:11:44.134",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w2.3-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "ok\n"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "result": "```python\nimport unittest\n\ndef total_value(items):\n    total = 0\n    for item in items:\n        total += item[\"price\"] * item[\"quantity\"]\n    return total\n\n\ndef low_stock(items, threshold=5):\n    return [i[\"name\"] for i in items if i[\"quantity\"] < threshold]\n\nclass TestInventory(unittest.TestCase):\n\n    def test_total_value_empty_list(self):\n        self.assertEqual(total_value([]), 0)\n\n    def test_total_value_single_item(self):\n        items = [{\"price\": 10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), 50)\n\n    def test_total_value_multiple_items(self):\n        items = [\n            {\"price\": 10, \"quantity\": 5},\n            {\"price\": 20, \"quantity\": 3},\n        ]\n        self.assertEqual(total_value(items), 130)\n\n    def test_total_value_zero_quantity(self):\n        items = [{\"price\": 10, \"quantity\": 0}]\n        self.assertEqual(total_value(items), 0)\n\n    def test_total_value_negative_price_quantity(self):\n        items = [{\"price\": -10, \"quantity\": 5}]\n        self.assertEqual(total_value(items), -50)\n\n    def test_low_stock(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 3},\n            {\"name\": \"banana\", \"price\": 2, \"quantity\": 7},\n            {\"name\": \"orange\", \"price\": 3, \"quantity\": 2},\n        ]\n        self.assertEqual(low_stock(items), [\"apple\", \"orange\"])\n\n    def test_low_stock_empty(self):\n        items = [\n            {\"name\": \"apple\", \"price\": 1, \"quantity\": 1\n\n// Check: ok",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "w2-T",
+         "metrics": [
+          {
+           "name": "sum of w2",
+           "unit": "Wh",
+           "value": 0.1781019112930652,
+           "confidence": "HYBRID",
+           "source": "sum of 3 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-24T12:11:27.881",
+           "endTime": "2026-11-24T12:11:44.134",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "w2-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": false,
+           "measuredOn": "DeviceContext_0"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "w2-C",
+           "name": "sum of w2",
+           "unit": "gCO2e",
+           "value": 0.01032991085499778,
+           "confidence": "HYBRID",
+           "source": "sum of 3 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-24T12:11:27.881",
+           "endTime": "2026-11-24T12:11:44.134",
+           "derivedFrom": "w2-E",
+           "usingIntensity": "EM-FR-2026-11-24T11Z"
+          }
+         ],
+         "parts": [
+          "w2.1-T",
+          "w2.2-T",
+          "w2.3-T"
+         ]
+        }
+       }
+      }
+     ],
+     "annotations": [
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "command",
+       "value": "fix"
+      },
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "file",
+       "value": "unittest.py"
+      },
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "language",
+       "value": "python"
+      }
+     ]
+    }
+   ],
+   "violations": [],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "coding"
+    }
+   ],
+   "context": "sample",
+   "zone": "FR"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "_class": "Core::DeviceContext",
+   "instruments": [
+    "MI-ESTIMATE-MODEL",
+    "MI-ESTIMATE-TOOL",
+    "MI-IOREPORT",
+    "MI-POWERMETRICS"
+   ],
+   "zone": "FR"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "gemma3:4b",
+   "name": "gemma3:4b",
+   "sizeClass": "small",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0",
+   "parameterSize": "3.9B",
+   "baselineEnergyWhPerToken": 0.00015411354975574946
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "qwen3.8:latest",
+   "name": "qwen3.8:latest",
+   "sizeClass": "large",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0",
+   "parameterSize": "27.3B",
+   "baselineEnergyWhPerToken": 0.00047781847818942824
+  },
+  {
+   "_class": "Core::CarbonIntensity",
+   "id": "EM-FR-2026-11-24T11Z",
+   "validFrom": "2026-11-24T12:00",
+   "validTo": "2026-11-24T12:59",
+   "gCO2PerKWh": 58.0,
+   "source": "Electricity Maps (API v4), zone FR, lifecycle emission factors, hour 11:00-12:00 UTC, measured; updated 2026-11-27T10:34",
+   "zone": "FR",
+   "estimated": false
+  }
+ ]
+}

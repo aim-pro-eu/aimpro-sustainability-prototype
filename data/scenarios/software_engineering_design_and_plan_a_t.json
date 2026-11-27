@@ -1,0 +1,45 @@
+{
+ "name": "Software engineering: design and plan a team project",
+ "audience": "Second-year computer science",
+ "durationMin": 120,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "subject": "Software Engineering",
+ "activities": [
+  "test_writing",
+  "software_design",
+  "project_development",
+  "create_flowchart"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 2.3,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  }
+ ],
+ "id": "software_engineering_design_and_plan_a_t"
+}

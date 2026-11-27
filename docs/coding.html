@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1>Coding agent</h1>
+  <p class="lede">The second domain on the same metamodel: a coding agent in VS Code. Each task the developer runs is an activity
+  calling a workflow of model calls and tool calls; each call returns its result and its consumption, and the workflow's total is
+  composed from its steps.</p></div>
+</div>
+<div class="review">
+  <aside>
+    <table class="attempts">
+      <thead><tr><th>Session</th><th class="r">Tasks</th><th class="r">Energy</th></tr></thead>
+      <tbody id="list"><tr class="empty"><td colspan="3">Loading…</td></tr></tbody>
+    </table>
+    <p class="small" style="margin-top:16px">Sessions are created by the VS Code extension in <code>vscode-extension/</code>, or by
+    <code>node test/run_workflows.js</code> there.</p>
+  </aside>
+  <main id="detail"></main>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar('coding.html'));
+const when = t => new Date(t).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const energyOf = c => (c?.metrics || []).find(m => m._class === 'Core::EnergyConsumptionMetric' && !m.corroborates);
+const alsoOf = c => (c?.metrics || []).filter(m => m.corroborates && m._class === 'Core::EnergyConsumptionMetric');
+const co2Of = c => (c?.metrics || []).find(m => m._class === 'Core::CO2EmissionMetric' && !m.corroborates);
+let list = [];
+
+async function show(id) {
+  history.replaceState(null, '', '?session=' + id);
+  [...$('#list').children].forEach((tr, k) => tr.className = list[k]?.id === id ? 'on' : '');
+  const r = await api('/api/coding/sessions/' + id);
+  const doc = r.doc, s = doc.objects[0], find = x => doc.objects.find(o => o.id === x);
+  const note = (o, k) => (o.annotations || []).find(n => n.key === k && n.source === 'coding')?.value;
+  const acts = s.activities || [];
+  const rows = acts.map(a => {
+    const wf = a.calls[0], tot = wf?.returns?.consumption, e = energyOf(tot), c = co2Of(tot);
+    return el('div', { class: 'wf' },
+      el('div', { class: 'verdict' },
+        el('div', {}, el('div', { class: 'small' }, `${a.id} · ${note(a, 'command') || ''} · ${note(a, 'file') || ''} · ${when(a.startedAt)}`),
+          el('h2', { style: 'margin:4px 0 0' }, r.types[a.type] || a.type)),
+        el('div', { style: 'text-align:right' }, el('div', { class: 'num', style: 'font-size:20px' }, e ? fmtWh(e.value) : 'not finished'),
+          e ? el('div', { class: 'small' }, `${lower(e.confidence)} · ${c ? fmtG(c.value) : ''}`) : null)),
+      el('table', { style: 'margin-top:8px' },
+        el('thead', {}, el('tr', {}, el('th', {}, 'Step'), el('th', {}, 'Kind'), el('th', {}, 'Purpose or tool'), el('th', {}, 'Model'),
+          el('th', { class: 'r' }, 'Tokens out'), el('th', { class: 'r' }, 'Energy'), el('th', {}, 'How obtained'),
+          el('th', { class: 'r', title: 'A second measurement of the same step, from the power meter that writes to the local InfluxDB. Not added to the totals.' }, 'Machine / runner'))),
+        el('tbody', {}, (wf?.steps || []).map(st => { const se = energyOf(st.returns?.consumption);
+          return el('tr', {}, el('td', {}, st.id), el('td', {}, st._class.split('::')[1]), el('td', {}, st.purpose || st.toolName),
+            el('td', {}, st.model || ''), el('td', { class: 'r' }, st.outputTokens != null ? String(st.outputTokens) : ''),
+            el('td', { class: 'r' }, se ? fmtWh(se.value) : ''), el('td', { class: 'small' }, se ? `${lower(se.confidence)}: ${se.source}` : ''),
+            (() => { const x = alsoOf(st.returns?.consumption), sy = x.find(m => m.scope === 'SYSTEM'), pr = x.find(m => m.scope === 'PROCESS');
+              return el('td', { class: 'r small', title: x.map(m => m.name + ': ' + m.source).join('\n') },
+                x.length ? `${sy ? fmtWh(sy.value) : '–'} / ${pr ? fmtWh(pr.value) : '–'}` : ''); })()); })),
+        tot ? el('tfoot', {}, el('tr', {}, el('td', { colspan: 5 }, `Workflow ${wf.id}: ${e?.source || ''}`), el('td', { class: 'r' }, e ? fmtWh(e.value) : ''),
+          el('td', { class: 'small' }, e ? lower(e.confidence) : ''), el('td', {}))) : null),
+      a.observations.length ? el('ul', { class: 'obslist' }, a.observations.map(o => el('li', { class: o.positive ? 'good' : 'bad' },
+        el('span', { class: 'small' }, `${r.objectives[r.rules[o.by]?.objective] || ''} · ${o.by} · `), o.text))) : null);
+  });
+  const total = acts.reduce((t, a) => t + (energyOf(a.calls[0]?.returns?.consumption)?.value || 0), 0);
+  $('#detail').replaceChildren(
+    el('div', { class: 'small' }, `${s.actor} · ${s.context || 'no workspace'} · started ${when(s.startedAt)} · device ${find(s.device)?.cpuClass || ''} · grid zone ${s.zone} (hourly carbon intensity from Electricity Maps)`),
+    el('div', { class: 'big', style: 'margin:6px 0 2px' }, fmtWh(total)),
+    el('p', { class: 'small ' + (r.conformance.length ? 'bad' : '') }, r.conformance.length
+      ? `${r.conformance.length} object(s) do not conform: ${r.conformance.slice(0, 3).join('; ')}`
+      : `All ${doc.objects.length} top-level objects, and the objects they contain, conform to the metamodel.`),
+    ...rows,
+    el('details', { style: 'margin-top:20px' }, el('summary', { class: 'small' }, 'Model records of this session'), tree({ _class: 'session model', objects: doc.objects })));
+}
+
+(async () => {
+  list = await api('/api/coding/sessions');
+  $('#list').replaceChildren(...list.map(x => el('tr', { onclick: () => show(x.id) },
+    el('td', {}, el('a', { href: '?session=' + x.id, onclick: e => { e.preventDefault(); show(x.id); } }, x.developer), el('div', { class: 'small' }, when(x.startedAt))),
+    el('td', { class: 'r' }, String(x.workflows)), el('td', { class: 'r' }, fmtWh(x.energyWh)))));
+  if (!list.length) { $('#list').replaceChildren(el('tr', { class: 'empty' }, el('td', { colspan: 3 }, 'No coding session yet.'))); return; }
+  show(param('session') && list.some(x => x.id === param('session')) ? param('session') : list[0].id);
+})();
+</script>
+</body>
+</html>

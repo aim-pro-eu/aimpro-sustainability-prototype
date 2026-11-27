@@ -1,0 +1,77 @@
+{
+  "package": "sustainability",
+  "note": "Mirror of the Sustainability metamodel in the Jjodel project. Elements marked proposed come from the partner meeting notes and are not in Jjodel yet.",
+  "enums": {
+    "EAssessmentMode": ["MEASURED", "ESTIMATED"],
+    "EMetricKind": ["ENERGY", "CO2", "HARDWARE_EFFICIENCY"],
+    "EConstraintOp": ["LT", "LE", "EQ", "GE", "GT"],
+    "EConstraintScope": ["INTERACTION", "ACTIVITY", "SCENARIO"],
+    "EViolationPolicy": ["WARN", "BLOCK", "SUBSTITUTE", "DEGRADE"],
+    "EInferenceMode": ["SINGLE", "BATCH", "STREAMING"],
+    "EConsumerKind": ["LEARNER", "EDUCATOR", "AGENT", "ANY"],
+    "EAggregation": ["SUM", "AVG"]
+  },
+  "proposedEnums": ["EConsumerKind", "EAggregation"],
+  "classes": [
+    {
+      "name": "SustainabilityMetric", "abstract": true,
+      "attributes": ["name", "unit", "value: EDouble", "confidence: EAssessmentMode", "source", "startTime", "endTime"],
+      "references": ["activity: Activities::Activity [0..1]", "consumer: Consumer [0..1] (proposed)"]
+    },
+    {
+      "name": "EnergyConsumptionMetric", "extends": "SustainabilityMetric",
+      "attributes": ["scope", "measurementSource", "baselineSubtracted", "allocationRule (proposed)"],
+      "references": ["measuredOn: DeviceContext [1]"]
+    },
+    {
+      "name": "HardwareEfficiencyMetric", "extends": "SustainabilityMetric",
+      "attributes": ["cpuUtilPct", "memoryMb", "gpuUtilPct", "networkMb"],
+      "references": []
+    },
+    {
+      "name": "CO2EmissionMetric", "extends": "SustainabilityMetric",
+      "attributes": [],
+      "references": ["derivedFrom: EnergyConsumptionMetric [1]", "usingIntensity: CarbonIntensity [1]"]
+    },
+    {
+      "name": "CarbonIntensity",
+      "attributes": ["carbonIntensityId", "region", "validFrom", "validTo", "gCO2PerKWh", "source"],
+      "references": []
+    },
+    {
+      "name": "DeviceContext",
+      "attributes": ["deviceType", "cpuClass", "gpuClass", "ramGb", "locationRegion", "supportsRAPL", "supportsGPUEnergy"],
+      "references": []
+    },
+    {
+      "name": "SustainabilityProfile",
+      "attributes": [],
+      "references": ["<> metrics: SustainabilityMetric [0..*]", "<> constraints: SustainabilityConstraint [0..*]", "<> footprints: SessionFootprint [0..*]", "refSPDevice: DeviceContext", "scenario: Scenario::Scenario [1]", "greenCompetencies: Competencies::Competency [0..*]"]
+    },
+    {
+      "name": "SustainabilityConstraint",
+      "attributes": ["metricType: EMetricKind", "operator: EConstraintOp", "threshold", "scope: EConstraintScope", "violationPolicy: EViolationPolicy", "role: EConsumerKind (proposed)", "aggregation: EAggregation (proposed)"],
+      "references": ["targetPhase: Scenario::APhase [0..1]", "targetActivity: Activities::Activity [0..1]", "targetResource: Resources::Resource [0..1]"]
+    },
+    {
+      "name": "SessionFootprint",
+      "attributes": ["totalEnergyWh", "totalCO2g", "measuredCount", "estimatedCount"],
+      "references": ["scenario: Scenario::Scenario [1]"]
+    },
+    {
+      "name": "AIModelProfile",
+      "attributes": ["name", "parameterSize", "sizeClass", "inferenceMode: EInferenceMode", "baselineWhPerToken"],
+      "references": ["refAMPDevice: DeviceContext [0..1]", "generatedResources: Resources::GeneratedOER [0..*]"]
+    },
+    {
+      "name": "Consumer", "abstract": true, "proposed": true,
+      "attributes": ["kind: EConsumerKind"],
+      "references": ["Learner -> Users::iSQD_Profile", "Educator -> Educators::Educator", "Agent -> AIModelProfile"]
+    },
+    {
+      "name": "AIInteraction", "proposed": true,
+      "attributes": ["promptTokens", "outputTokens", "durationS"],
+      "references": ["consumer: Consumer [1]", "activity: Activities::Activity [0..1]", "model: AIModelProfile [1]", "energy: EnergyConsumptionMetric [1]"]
+    }
+  ]
+}

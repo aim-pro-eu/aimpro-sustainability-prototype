@@ -1,0 +1,45 @@
+{
+ "name": "Algorithms: sorting, searching and design",
+ "audience": "First-year computer science",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "subject": "Algorithms and Data Structures",
+ "activities": [
+  "logic_problem",
+  "sorting_exercise",
+  "search_algorithm",
+  "algorithm_design"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 1.9,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  }
+ ],
+ "id": "algorithms_sorting_searching_and_design"
+}

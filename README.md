@@ -1,0 +1,80 @@
+# Sustainability-aware AI calls: a prototype
+
+A model-driven approach to recording what AI calls cost. Every request an activity makes (a model call, a tool call, a
+workflow of several) returns its result **and** its consumption: energy measured on the machine, CO2 from the
+carbon intensity of the grid at the hour of the call, and how each figure was obtained. One metamodel serves every
+domain; a domain adds instances (activity types, objectives, observation rules, measurement instruments) and
+annotations, not classes.
+
+Two domains run on it here:
+
+- **AIM-PRO learning scenarios.** A learner works with a Socratic tutor on a local model. The pages show what each
+  answer cost, give feedback tied to green competencies, and an assessment agent and an educator turn the
+  sessions into assessment and certification records (AIM-PRO aIm, Attempt and Certification Design metamodels).
+- **A coding agent in VS Code.** An offline chat and task agent (local models only) that knows the open file,
+  proposes changes as a diff, and records each command as a workflow of tool calls and model calls.
+
+**Read-only demo:** https://ricksonsimioni.github.io/aimpro-sustainability-prototype/ shows the recorded sessions,
+class results, assessments, coding sessions and the metamodel. Asking the tutor, assessing and reviewing need the
+local server and models.
+
+## The metamodel
+
+`models/core_metamodel.txt` (the same metamodel was built in Jjodel). Main classes:
+
+- `Session` (actor, context, grid `zone`) contains `Activity`s; an `Activity` has an `ActivityType` and contains its
+  requests, events and observations.
+- `Request` is a `ModelCall`, a `ToolCall` (which can point to the model calls it `invokes`) or a `Workflow` of steps
+  composed by `CompositionRule`s. Each returns a `Response` with a `Consumption`.
+- `EnergyConsumptionMetric` names its `MeasurementInstrument` (IOReport counters, powermetrics, an estimate);
+  `CO2EmissionMetric` uses a `CarbonIntensity` record of a `GridZone` for one hour. A second measurement of the same
+  quantity `corroborates` the first and is not added to totals.
+- `Objective` (linked to external frameworks through `ExternalRef`), `ObservationRule` (conditions as model elements),
+  `SustainabilityConstraint`, `Annotation` for what only one domain records.
+
+`models/instances/` holds one recorded session of each domain as a self-contained instance model.
+
+## Running it
+
+Requirements: macOS on Apple silicon (energy is read from the chip's IOReport counters; elsewhere it is estimated),
+Python 3 (standard library only), and [Ollama](https://ollama.com) with `gemma3:4b`, `qwen3.8:latest` and
+`nomic-embed-text`.
+
+```bash
+python3 server.py            # http://127.0.0.1:8770
+```
+
+Optional parts:
+
+- **Carbon intensity** comes only from [Electricity Maps](https://www.electricitymaps.com), hour by hour, lifecycle
+  emission factors. Put an API token in `~/.config/aimpro/electricitymaps_token` (see `grid.json`). Calls are priced
+  offline from a local cache (`data/grid_hourly`); `grid_hourly.py` is the only part that goes online, with zone codes
+  and times. Without a token, calls get no CO2.
+- **A second energy source**: a local InfluxDB fed by `powermetrics` through
+  [powerapi-configurator](https://gitlab.inria.fr/qperez/powerapi-configurator) (macOS adaptation). See
+  `measurement.json`; each call is also written back to InfluxDB and `grafana/aimpro_ai_calls.json` is a dashboard.
+- **The VS Code agent**: `vscode-extension/run_offline.sh [folder]` starts VS Code with the extension in an isolated,
+  offline profile, talking to the server above.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `server.py` | HTTP server, learner sessions, class views, the learning domain |
+| `coremodel.py`, `conformance.py` | Instances of the metamodel and the conformance check run on every stored record |
+| `gateway.py` | The coding domain: the gateway the VS Code extension calls |
+| `agents.py` | Assessment and certification agents (aIm, Attempt, Certification Design records) |
+| `grid_hourly.py` | Hourly carbon intensity from Electricity Maps |
+| `external_meter.py` | The second energy source (InfluxDB) and the write-back |
+| `static/` | The pages |
+| `models/` | Metamodel, domain models, AIM-PRO definitions, instance models |
+| `data/` | Recorded scenarios, sessions, assessment records and the hourly grid cache |
+| `vscode-extension/` | The VS Code extension |
+| `tools/build_pages.py` | Builds the read-only copy in `docs/` for GitHub Pages |
+
+## Data
+
+The recorded sessions use pseudonyms (`student-demo`, `developer-chat`, …). Carbon intensity data: Electricity Maps,
+used for research; cite Electricity Maps when reusing it.
+
+To refresh the online copy after new sessions: run the server, then `python3 tools/build_pages.py`, and commit `docs/`.

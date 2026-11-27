@@ -1,0 +1,232 @@
+{
+"zone": "FI",
+"hours": {
+"2026-11-26T10:00:00Z": {
+"g": 120,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T12:49:48.637Z"
+},
+"2026-11-26T11:00:00Z": {
+"g": 114,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T13:49:33.372Z"
+},
+"2026-11-26T12:00:00Z": {
+"g": 108,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T14:49:50.670Z"
+},
+"2026-11-26T13:00:00Z": {
+"g": 113,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T15:50:31.225Z"
+},
+"2026-11-26T14:00:00Z": {
+"g": 109,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T16:50:04.171Z"
+},
+"2026-11-26T15:00:00Z": {
+"g": 112,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T17:49:43.132Z"
+},
+"2026-11-26T16:00:00Z": {
+"g": 110,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T18:50:25.390Z"
+},
+"2026-11-26T17:00:00Z": {
+"g": 109,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T20:49:43.664Z"
+},
+"2026-11-26T18:00:00Z": {
+"g": 114,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T21:49:32.605Z"
+},
+"2026-11-26T19:00:00Z": {
+"g": 119,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T21:49:41.238Z"
+},
+"2026-11-26T20:00:00Z": {
+"g": 113,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T22:50:00.387Z"
+},
+"2026-11-26T21:00:00Z": {
+"g": 117,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-26T23:49:20.720Z"
+},
+"2026-11-26T22:00:00Z": {
+"g": 116,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T00:49:48.288Z"
+},
+"2026-11-26T23:00:00Z": {
+"g": 117,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T01:50:07.070Z"
+},
+"2026-11-27T00:00:00Z": {
+"g": 119,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T02:34:35.006Z"
+},
+"2026-11-27T01:00:00Z": {
+"g": 124,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T03:49:43.606Z"
+},
+"2026-11-27T02:00:00Z": {
+"g": 128,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T04:49:44.632Z"
+},
+"2026-11-27T03:00:00Z": {
+"g": 135,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T06:49:27.108Z"
+},
+"2026-11-27T04:00:00Z": {
+"g": 144,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T06:49:19.379Z"
+},
+"2026-11-27T05:00:00Z": {
+"g": 151,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T07:50:36.810Z"
+},
+"2026-11-27T06:00:00Z": {
+"g": 165,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T09:04:39.729Z"
+},
+"2026-11-27T07:00:00Z": {
+"g": 171,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T09:49:32.695Z"
+},
+"2026-11-27T08:00:00Z": {
+"g": 177,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:51:02.371Z"
+},
+"2026-11-27T09:00:00Z": {
+"g": 174,
+"estimated": false,
+"method": null,
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:50:13.709Z"
+},
+"2026-11-27T10:00:00Z": {
+"g": 180,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:50:21.407Z"
+},
+"2026-11-27T11:00:00Z": {
+"g": 181,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T11:20:34.049Z"
+},
+"2026-11-27T12:00:00Z": {
+"g": 184,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:50:21.021Z"
+},
+"2026-11-27T13:00:00Z": {
+"g": 186,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:50:58.530Z"
+},
+"2026-11-27T14:00:00Z": {
+"g": 186,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:51:04.920Z"
+},
+"2026-11-27T15:00:00Z": {
+"g": 186,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:50:58.530Z"
+},
+"2026-11-27T16:00:00Z": {
+"g": 186,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:50:54.869Z"
+},
+"2026-11-27T17:00:00Z": {
+"g": 186,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-11-27T10:51:04.547Z"
+}
+},
+"historyAt": null,
+"absent": [],
+"latestAt": 1795779196.2560608
+}

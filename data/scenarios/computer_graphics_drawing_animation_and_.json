@@ -1,0 +1,61 @@
+{
+ "name": "Computer graphics: drawing, animation and 3D",
+ "audience": "Lower secondary, ages 13 to 14",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "direct",
+ "subject": "Computer Graphics",
+ "activities": [
+  "digital_drawing",
+  "animation_design",
+  "modelling_3d",
+  "image_editing"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.46,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "digital_drawing",
+   "threshold": 0.11,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "computer_graphics_drawing_animation_and_",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

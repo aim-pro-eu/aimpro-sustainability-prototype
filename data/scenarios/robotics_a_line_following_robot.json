@@ -1,0 +1,61 @@
+{
+ "name": "Robotics: a line-following robot",
+ "audience": "Lower secondary, ages 14 to 15",
+ "durationMin": 120,
+ "region": "DE",
+ "tutorStyle": "socratic",
+ "subject": "Robotics",
+ "activities": [
+  "build_robot",
+  "sensor_programming",
+  "robot_motion",
+  "automation_project"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 2.8,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "build_robot",
+   "threshold": 0.17,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "robotics_a_line_following_robot",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

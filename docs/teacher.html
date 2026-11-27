@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educator · scenario sheet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1 id="pagetitle">New scenario</h1>
+  <p class="lede">Choose the activities in which learners may use AI, the green competencies the scenario works on, and the limits
+  you want to hold. The expected footprint is computed before anyone runs anything.</p></div>
+  <div class="actions"><span id="saved" class="small"></span><button class="primary" id="save">Save the scenario</button></div>
+</div>
+
+<div class="teach">
+<main class="panel">
+  <section>
+    <h2><span class="n">1</span>Scenario</h2>
+    <div class="field"><label for="name">Name</label><input type="text" id="name"></div>
+    <div class="field"><label for="audience">Audience</label><input type="text" id="audience"></div>
+    <div class="field"><label for="region">Where it runs</label><select id="region"></select></div>
+    <div class="field"><label for="tutorStyle">The model replies</label><select id="tutorStyle">
+      <option value="socratic">with guiding questions (Socratic)</option>
+      <option value="direct">with direct answers</option></select></div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Activities with AI</h2>
+    <div class="field"><label for="subj">Show activities of</label><select id="subj"></select></div>
+    <table>
+      <thead><tr><th></th><th>Activity</th><th>Small model enough</th><th class="r">Interactions per learner</th><th class="r">Tokens per answer</th></tr></thead>
+      <tbody id="acts"></tbody>
+    </table>
+    <p class="small" style="margin-top:8px">The last three columns are working assumptions of the catalogue. They drive the estimate and the feedback to learners.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Green competencies</h2>
+    <table>
+      <thead><tr><th></th><th>Competency</th><th style="width:42%">GreenComp competence and statements</th><th>What counts as evidence in a session</th></tr></thead>
+      <tbody id="comps"></tbody>
+    </table>
+    <p class="small" style="margin-top:8px">Knowledge (K), skill (S) and attitude (A) statements from GreenComp (Bianchi et al., 2022, Appendix 2).
+    Individual initiative is numbered 4.3 as in its Table 1; Appendix 2 numbers it 4.2.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Limits</h2>
+    <div class="scrollx">
+    <table style="min-width:720px">
+      <thead><tr><th>Metric</th><th>Counted</th><th>Activity</th><th>For</th><th>Aggregated</th><th></th><th>Threshold</th><th>If passed</th><th></th></tr></thead>
+      <tbody id="cons"></tbody>
+    </table>
+    </div>
+    <p style="margin-top:12px"><button id="addc">Add a limit</button></p>
+    <p class="small">“For” and “Aggregated” are <span class="proposed">new (need to check with others about glossary)</span> additions to SustainabilityConstraint, from the partner meeting.
+    Warn tells the learner. Degrade shortens the answers. Substitute switches to a smaller model. Block stops calling the model.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Assessment</h2>
+    <div id="asm"></div>
+  </section>
+</main>
+
+<aside class="panel side" id="side">
+  <div class="tabs"><button data-tab="est">Expected footprint per learner</button><button data-tab="tree">Model instance</button></div>
+  <div class="panebody">
+    <div data-pane="est">
+      <div id="errors"></div>
+      <div id="est"></div>
+    </div>
+    <div data-pane="tree">
+      <p class="small">What this sheet saves: an instance of the metamodel. Nothing else is stored.</p>
+      <div id="tree"></div>
+    </div>
+  </div>
+</aside>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar(param('scenario') ? '' : 'teacher.html'));
+wireTabs($('#side'));
+const EVIDENCE = {
+  G01: 'The learner reads the account of the session footprint.',
+  G03: 'The size of the model used, against what the activity needs.',
+  G06: 'The learner opens how a figure was obtained.',
+  G23: 'Repeated prompts, questions the documentation answers, long answers.'
+};
+let meta, sc = { name: '', audience: '', region: 'FR', tutorStyle: 'socratic', activities: [], greenCompetencies: [], constraints: [] };
+const unitOf = m => m === 'CO2' ? 'gCO2e' : m === 'ENERGY' ? 'Wh' : '';
+
+function select(options, value, onchange, labels) {
+  return el('select', { onchange: e => onchange(e.target.value) },
+    options.map(o => el('option', { value: o ?? '', selected: o === value }, labels ? labels(o) : o)));
+}
+
+function draw() {
+  const subjects = meta.catalogue.subjects, chosen = s => meta.catalogue.activities.filter(a => a.subject === s && sc.activities.includes(a.id)).length;
+  const show = $('#subj').value || meta.catalogue.activities.find(a => sc.activities.includes(a.id))?.subject || subjects[0];
+  $('#subj').replaceChildren(el('option', { value: '*chosen' }, `Chosen activities (${sc.activities.length})`), el('option', { value: '*all' }, 'All subjects'),
+    ...subjects.map(s => el('option', { value: s }, chosen(s) ? `${s} (${chosen(s)} chosen)` : s)));
+  $('#subj').value = show;
+  $('#subj').onchange = draw;
+  const visible = meta.catalogue.activities.filter(a => show === '*all' || (show === '*chosen' ? sc.activities.includes(a.id) : a.subject === show));
+  const heads = show === '*chosen' || show === '*all';
+  $('#acts').replaceChildren(...visible.flatMap((a, k) => [
+    heads && (k === 0 || visible[k - 1].subject !== a.subject) ? el('tr', {}, el('td', { colspan: 5, style: 'padding-top:14px;font-weight:600' }, a.subject)) : null,
+    el('tr', {},
+    el('td', {}, el('input', { type: 'checkbox', id: 'a_' + a.id, checked: sc.activities.includes(a.id), onchange: e => {
+      sc.activities = meta.catalogue.activities.map(x => x.id).filter(id => id === a.id ? e.target.checked : sc.activities.includes(id));
+      sc.constraints.forEach(c => { if (c.targetActivity && !sc.activities.includes(c.targetActivity)) c.targetActivity = null; });
+      draw();
+    } })),
+    el('td', {}, el('label', { for: 'a_' + a.id, style: 'font-size:14px;color:var(--ink)' }, a.name), el('div', { class: 'small' }, a.description)),
+    el('td', {}, a.sufficientModelClass === 'small' ? 'yes' : 'no'),
+    el('td', { class: 'r' }, String(a.typicalInteractions)),
+    el('td', { class: 'r' }, String(a.typicalOutputTokens)))]).filter(Boolean));
+  if (!visible.length) $('#acts').append(el('tr', { class: 'empty' }, el('td', { colspan: 5 }, 'No activity chosen yet. Pick a subject above.')));
+
+  $('#comps').replaceChildren(...meta.catalogue.competencies.map(c => el('tr', {},
+    el('td', {}, el('input', { type: 'checkbox', id: 'c_' + c.id, checked: sc.greenCompetencies.includes(c.id), onchange: e => {
+      sc.greenCompetencies = meta.catalogue.competencies.map(x => x.id).filter(id => id === c.id ? e.target.checked : sc.greenCompetencies.includes(id));
+      refresh();
+    } })),
+    el('td', {}, el('label', { for: 'c_' + c.id, style: 'font-size:14px;color:var(--ink)' }, c.id + ' ' + c.name)),
+    el('td', {}, c.greenComp.map(g => el('div', { style: 'margin-bottom:6px' },
+      el('div', {}, g.competence, g.role === 'primary' ? '' : el('span', { class: 'small' }, ' · secondary')),
+      g.statements.map(s => el('div', { class: 'small' }, el('b', {}, s.id), ' ', s.text)))),
+      el('span', { class: 'proposed' }, c.mappingStatus)),
+    el('td', {}, EVIDENCE[c.id] || ''))));
+
+  const E = meta.metamodel.enums;
+  const actName = id => id ? meta.catalogue.activities.find(a => a.id === id).name : 'any';
+  $('#cons').replaceChildren(...sc.constraints.map((c, k) => el('tr', {},
+    el('td', {}, select(E.EMetricKind.filter(m => m !== 'HARDWARE_EFFICIENCY'), c.metricType, v => { c.metricType = v; c.unit = unitOf(v); draw(); })),
+    el('td', {}, select(E.EConstraintScope, c.scope, v => { c.scope = v; if (v === 'SCENARIO') c.targetActivity = null; draw(); },
+      o => ({ SCENARIO: 'over the scenario', ACTIVITY: 'per activity', INTERACTION: 'per interaction' }[o]))),
+    el('td', {}, c.scope === 'SCENARIO' ? '' : select([null, ...sc.activities], c.targetActivity, v => { c.targetActivity = v || null; refresh(); }, actName)),
+    el('td', {}, select(E.EConsumerKind, c.role, v => { c.role = v; refresh(); }, o => o.toLowerCase())),
+    el('td', {}, c.scope === 'INTERACTION' ? '' : select(E.EAggregation, c.aggregation, v => { c.aggregation = v; refresh(); }, o => o.toLowerCase())),
+    el('td', {}, select(E.EConstraintOp, c.operator, v => { c.operator = v; refresh(); }, o => ({ LT: '<', LE: '≤', EQ: '=', GE: '≥', GT: '>' }[o]))),
+    el('td', {}, el('input', { type: 'number', step: 'any', min: '0', value: c.threshold, oninput: e => { c.threshold = parseFloat(e.target.value); refresh(); } }), ' ', c.unit),
+    el('td', {}, select(E.EViolationPolicy, c.violationPolicy, v => { c.violationPolicy = v; refresh(); }, o => o.toLowerCase())),
+    el('td', {}, el('button', { class: 'link', onclick: () => { sc.constraints.splice(k, 1); draw(); } }, 'remove')))));
+  if (!sc.constraints.length) $('#cons').append(el('tr', {}, el('td', { colspan: 9, class: 'small' }, 'No limit set.')));
+  refresh();
+}
+
+let timer;
+function drawAssessment() {
+  const specs = defs(meta).filter(o => o._class === 'aIm::AssessmentSpecification');
+  const cur = (sc.assessmentSpecs || [])[0], spec = cur ? byKey(meta, cur) : null, bp = spec ? blueprintOf(meta, spec) : null;
+  const sel = el('select', { id: 'spec', onchange: e => {
+      if (e.target.value) sc.assessmentSpecs = [e.target.value]; else delete sc.assessmentSpecs;
+      refresh();
+    } },
+    el('option', { value: '' }, 'None: formative feedback only'),
+    specs.map(x => { const b = blueprintOf(meta, x); return el('option', { value: x.id, selected: x.id === cur }, `${x.id}, from ${b.name} “${b.title}”`); }));
+  const cls = bp ? bp.clusterReference.map(n => byKey(meta, n)) : [];
+  $('#asm').replaceChildren(
+    el('div', { class: 'field' }, el('label', { for: 'spec' }, 'Assessment specification'), sel),
+    bp ? el('div', { class: 'field', style: 'align-items:start' }, el('label', {}, 'Assesses'),
+      el('div', {}, cls.map(c => el('div', { style: 'margin-bottom:6px' }, `${c.name} ${c.title}`,
+        el('div', { class: 'small' }, `${c.proficiency.toLowerCase()}; mandatory ${c.mandatoryCompetencies.join(', ')}`
+          + (c.prerequisites.length ? '; prerequisite ' + c.prerequisites.map(p => `${p.target} (${p.type.toLowerCase()})`).join(', ') : '')))))) : null,
+    el('p', { class: 'small', style: 'margin-top:8px' }, bp
+      ? `An aIm AssessmentSpecification made from the Certification Design blueprint ${bp.name} (version ${bp.version}). Evidence: ${spec.allowedEvidence.map(lower).join(', ')}. Its consistency with the scenario's competencies is checked with the estimate; messages appear beside the form.`
+      : 'Without an assessment specification, learners get the formative feedback of each answer and no assessment.'));
+}
+
+function refresh() {
+  drawAssessment();
+  $('#tree').replaceChildren(tree({ type: 'Scenario', ...sc,
+    constraints: sc.constraints.map(c => ({ type: 'SustainabilityConstraint', ...c })) }));
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const r = await api('/api/estimate', sc);
+    $('#errors').replaceChildren();
+    if (r.errors) {
+      $('#errors').append(el('div', { class: 'errors' }, r.errors.map(e => el('div', {}, e))));
+      $('#est').replaceChildren();
+      return;
+    }
+    const less = r.totalWh ? Math.round(100 * (1 - r.soberWh / r.totalWh)) : 0;
+    $('#est').replaceChildren(
+      el('table', {},
+        el('thead', {}, el('tr', {}, el('th', {}, 'Activity'), el('th', { class: 'r' }, 'Asked'), el('th', { class: 'r', title: 'All on ' + r.model }, 'All large'),
+          el('th', { class: 'r' }, 'Small if enough'))),
+        el('tbody', {}, r.rows.map(x => el('tr', {}, el('td', {}, x.activity), el('td', { class: 'r' }, String(x.interactions)),
+          el('td', { class: 'r' }, fmtWh(x.wh)), el('td', { class: 'r' }, fmtWh(x.soberWh))))),
+        el('tfoot', {}, el('tr', {}, el('td', {}, 'Per learner'), el('td', {}), el('td', { class: 'r' }, fmtWh(r.totalWh), el('div', { class: 'small' }, fmtG(r.totalG))),
+          el('td', { class: 'r' }, fmtWh(r.soberWh), el('div', { class: 'small' }, fmtG(r.soberG)))))),
+      el('p', { class: 'small', style: 'margin-top:8px' },
+        `Estimated. “All large” means every answer on ${r.model}. Energy per token of ${r.model}: ${r.baselineSource}. ` + (r.intensity.gCO2PerKWh != null ? `Carbon at ${r.intensity.gCO2PerKWh} g/kWh, the ${r.intensity.name} grid (${r.intensity.source}); sessions use the value of each hour. ` : `No carbon intensity for the ${r.intensity.name} grid yet, so no CO2 estimate; sessions get the value of each hour from Electricity Maps. `) +
+        (less > 0 ? `Using a small model where it is enough would lower the total by about ${less}%.` : '')),
+      r.outlook.length ? el('h3', { style: 'margin-top:20px' }, 'Limits') : null,
+      r.outlook.length ? el('table', {},
+        el('thead', {}, el('tr', {}, el('th', {}, 'Limit'), el('th', { class: 'r' }, 'Expected'), el('th', { class: 'r' }, 'Threshold'), el('th', {}, 'Outlook'))),
+        el('tbody', {}, r.outlook.map(o => el('tr', {}, el('td', {}, o.text), el('td', { class: 'r' }, fmtUnit(o.expected, o.unit)),
+          el('td', { class: 'r' }, fmtUnit(o.threshold, o.unit)),
+          el('td', { class: o.holds ? 'good' : 'bad' }, o.holds ? 'should hold' : `likely passed, then ${o.policy.toLowerCase()}`))))) : null);
+  }, 250);
+}
+
+(async () => {
+  meta = await api('/api/meta');
+  $('#region').append(...[...meta.catalogue.gridZones].sort((a, b) => a.name.localeCompare(b.name))
+    .map(z => el('option', { value: z.code }, `${z.name} · ${z.code}`)));
+  if (param('scenario')) sc = (await api('/api/scenarios')).find(s => s.id === param('scenario')) || sc;
+  sc.tutorStyle = sc.tutorStyle || 'socratic';
+  if (sc.id) { $('#pagetitle').textContent = 'Scenario sheet'; setContext(sc, 'sheet'); }
+  for (const k of ['name', 'audience', 'region', 'tutorStyle']) {
+    $('#' + k).value = sc[k] || '';
+    $('#' + k).addEventListener('input', e => { sc[k] = e.target.value; refresh(); });
+  }
+  $('#addc').onclick = () => {
+    sc.constraints.push({ metricType: 'CO2', operator: 'LE', threshold: 0.1, unit: 'gCO2e', scope: 'SCENARIO', targetActivity: null,
+      role: 'LEARNER', aggregation: 'SUM', violationPolicy: 'WARN' });
+    draw();
+  };
+  $('#save').onclick = async () => {
+    const r = await api('/api/scenarios', sc);
+    if (r.errors) { $('#saved').textContent = 'Not saved: see the messages above.'; return; }
+    sc = r;
+    history.replaceState(null, '', 'teacher.html?scenario=' + r.id);
+    $('#pagetitle').textContent = 'Scenario sheet';
+    setContext(r, 'sheet');
+    $('#saved').textContent = 'Saved.';
+    draw();
+  };
+  draw();
+})();
+</script>
+</body>
+</html>

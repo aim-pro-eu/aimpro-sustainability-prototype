@@ -1,0 +1,475 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "cs7b506af5",
+   "actor": "developer-1",
+   "startedAt": "2026-11-24T12:16:22",
+   "device": "DeviceContext_0",
+   "objectives": [
+    "OBJ-RIGHT-SIZE",
+    "OBJ-FRUGAL"
+   ],
+   "constraints": [],
+   "activities": [
+    {
+     "_class": "Core::Activity",
+     "id": "A1",
+     "startedAt": "2026-11-24T12:16:22.202",
+     "type": "ask_question",
+     "constraints": [],
+     "events": [],
+     "observations": [
+      {
+       "_class": "Core::Observation",
+       "id": "O1",
+       "positive": true,
+       "text": "answer: a small model was used for “Ask a programming question”, which is enough for it.",
+       "time": "2026-11-24T12:16:22.626",
+       "by": "OR-C-SUFFICIENT",
+       "about": "w1.2"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O2",
+       "positive": false,
+       "text": "This task can be done with the language documentation, without calling a model.",
+       "time": "2026-11-24T12:16:22.626",
+       "by": "OR-C-ALTERNATIVE",
+       "about": "w1"
+      }
+     ],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "w1",
+       "issuedAt": "2026-11-24T12:16:22.202",
+       "input": "What is the difference between a list and a tuple?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "w1.1",
+         "issuedAt": "2026-11-24T12:16:22.202",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w1.1-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.1-E",
+             "name": "task recognition energy",
+             "unit": "Wh",
+             "value": 0.00010779935755131312,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (32% of 1 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:16:22.141",
+             "endTime": "2026-11-24T12:16:22.202",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w1.1-C",
+             "name": "task recognition CO2",
+             "unit": "gCO2e",
+             "value": 6.252362737976161e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:16:22.141",
+             "endTime": "2026-11-24T12:16:22.202",
+             "derivedFrom": "w1.1-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"ask_question\", \"score\": 0.696, \"margin\": 0.096, \"continued\": false, \"uncertain\": false, \"method\": \"embedding similarity (nomic-embed-text)\"}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "w1.2",
+         "issuedAt": "2026-11-24T12:16:22.626",
+         "input": "What is the difference between a list and a tuple?",
+         "purpose": "answer",
+         "model": "gemma3:4b",
+         "promptTokens": 63,
+         "outputTokens": 30,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w1.2-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w1.2-E",
+             "name": "answer energy",
+             "unit": "Wh",
+             "value": 0.004747946968923415,
+             "confidence": "MEASURED",
+             "source": "over 0.4 s: GPU 11 J and memory 2 J above idle, CPU 4 J (50% of 7 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:16:22.240",
+             "endTime": "2026-11-24T12:16:22.626",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w1.2-C",
+             "name": "answer CO2",
+             "unit": "gCO2e",
+             "value": 0.0002753809241975581,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:16:22.240",
+             "endTime": "2026-11-24T12:16:22.626",
+             "derivedFrom": "w1.2-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "Lists are mutable (changeable), while tuples are immutable (cannot be changed after creation). Lists use `[]`, tuples use `()`.\n"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "result": "Lists are mutable (changeable), while tuples are immutable (cannot be changed after creation). Lists use `[]`, tuples use `()`.\n",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "w1-T",
+         "metrics": [
+          {
+           "name": "sum of w1",
+           "unit": "Wh",
+           "value": 0.004855746326474728,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-24T12:16:22.141",
+           "endTime": "2026-11-24T12:16:22.626",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "w1-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "w1-C",
+           "name": "sum of w1",
+           "unit": "gCO2e",
+           "value": 0.00028163328693553424,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-24T12:16:22.141",
+           "endTime": "2026-11-24T12:16:22.626",
+           "derivedFrom": "w1-E",
+           "usingIntensity": "EM-FR-2026-11-24T11Z"
+          }
+         ],
+         "parts": [
+          "w1.1-T",
+          "w1.2-T"
+         ]
+        }
+       }
+      }
+     ],
+     "annotations": [
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "command",
+       "value": "chat"
+      }
+     ]
+    },
+    {
+     "_class": "Core::Activity",
+     "id": "A2",
+     "startedAt": "2026-11-24T12:18:21.382",
+     "type": "fix_problem",
+     "constraints": [],
+     "events": [],
+     "observations": [],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "w2",
+       "issuedAt": "2026-11-24T12:18:21.382",
+       "input": "fix the syntax problems of this code",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "w2.1",
+         "issuedAt": "2026-11-24T12:18:21.382",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w2.1-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.1-E",
+             "name": "task recognition energy",
+             "unit": "Wh",
+             "value": 6.606243767031612e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (22% of 1 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:18:21.317",
+             "endTime": "2026-11-24T12:18:21.382",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w2.1-C",
+             "name": "task recognition CO2",
+             "unit": "gCO2e",
+             "value": 3.8316213848783346e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:18:21.317",
+             "endTime": "2026-11-24T12:18:21.382",
+             "derivedFrom": "w2.1-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"fix_problem\", \"score\": 0.776, \"margin\": 0.102, \"continued\": false, \"uncertain\": false, \"method\": \"embedding similarity (nomic-embed-text)\"}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "w2.2",
+         "issuedAt": "2026-11-24T12:18:29.236",
+         "input": "fix the syntax problems of this code",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 112,
+         "outputTokens": 16,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "w2.2-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.2-E",
+             "name": "answer energy",
+             "unit": "Wh",
+             "value": 0.024097790809423914,
+             "confidence": "MEASURED",
+             "source": "over 7.8 s: GPU 73 J and memory 14 J above idle, CPU 0 J (0% of 96 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-24T12:18:21.453",
+             "endTime": "2026-11-24T12:18:29.236",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "w2.2-C",
+             "name": "answer CO2",
+             "unit": "gCO2e",
+             "value": 0.0013976718669465869,
+             "confidence": "MEASURED",
+             "source": "energy x 58 gCO2/kWh (FR, Electricity Maps, 2026-11-24 11:00-12:00 UTC, measured hour)",
+             "startTime": "2026-11-24T12:18:21.453",
+             "endTime": "2026-11-24T12:18:29.236",
+             "derivedFrom": "w2.2-E",
+             "usingIntensity": "EM-FR-2026-11-24T11Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.2-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.038069679684903886,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 17.61 W over 2 samples of 2 s covering 51% of the call, times its duration",
+             "startTime": "2026-11-24T12:18:21.453",
+             "endTime": "2026-11-24T12:18:29.236",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w2.2-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "w2.2-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.003099200325711965,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 1.43 W over 2 samples of 2 s covering 51% of the call, times its duration",
+             "startTime": "2026-11-24T12:18:21.453",
+             "endTime": "2026-11-24T12:18:29.236",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "w2.2-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "To help fix syntax problems, please share the code you're referring to."
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "result": "To help fix syntax problems, please share the code you're referring to.",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "w2-T",
+         "metrics": [
+          {
+           "name": "sum of w2",
+           "unit": "Wh",
+           "value": 0.02416385324709423,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-24T12:18:21.317",
+           "endTime": "2026-11-24T12:18:29.236",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "w2-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "w2-C",
+           "name": "sum of w2",
+           "unit": "gCO2e",
+           "value": 0.0014015034883314652,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-24T12:18:21.317",
+           "endTime": "2026-11-24T12:18:29.236",
+           "derivedFrom": "w2-E",
+           "usingIntensity": "EM-FR-2026-11-24T11Z"
+          }
+         ],
+         "parts": [
+          "w2.1-T",
+          "w2.2-T"
+         ]
+        }
+       }
+      }
+     ],
+     "annotations": [
+      {
+       "_class": "Core::Annotation",
+       "source": "coding",
+       "key": "command",
+       "value": "chat"
+      }
+     ]
+    }
+   ],
+   "violations": [],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "coding"
+    }
+   ],
+   "context": "sample",
+   "zone": "FR"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "_class": "Core::DeviceContext",
+   "instruments": [
+    "MI-IOREPORT",
+    "MI-POWERMETRICS"
+   ],
+   "zone": "FR"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "qwen3.8:latest",
+   "name": "qwen3.8:latest",
+   "sizeClass": "large",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0",
+   "parameterSize": "27.3B",
+   "baselineEnergyWhPerToken": 0.00047781847818942824
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "gemma3:4b",
+   "name": "gemma3:4b",
+   "sizeClass": "small",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0",
+   "parameterSize": "3.9B",
+   "baselineEnergyWhPerToken": 0.00015411354975574946
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "nomic-embed-text",
+   "name": "nomic-embed-text",
+   "sizeClass": "embedding",
+   "inferenceMode": "SINGLE",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::CarbonIntensity",
+   "id": "EM-FR-2026-11-24T11Z",
+   "validFrom": "2026-11-24T12:00",
+   "validTo": "2026-11-24T12:59",
+   "gCO2PerKWh": 58.0,
+   "source": "Electricity Maps (API v4), zone FR, lifecycle emission factors, hour 11:00-12:00 UTC, measured; updated 2026-11-27T10:34",
+   "zone": "FR",
+   "estimated": false
+  }
+ ]
+}

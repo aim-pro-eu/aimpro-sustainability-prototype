@@ -1,0 +1,48 @@
+{
+ "name": "Interaction design: design and test an interface",
+ "audience": "Second-year computer science",
+ "durationMin": 120,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "subject": "Human-Computer Interaction",
+ "activities": [
+  "ui_design",
+  "usability_testing",
+  "accessibility_evaluation"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.9,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  }
+ ],
+ "id": "interaction_design_design_and_test_an_in",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

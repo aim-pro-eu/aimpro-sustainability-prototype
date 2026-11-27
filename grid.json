@@ -1,0 +1,16 @@
+{
+  "_about": "The prototype's only source of carbon intensity: Electricity Maps, hour by hour (grid_hourly.py). Only that module goes online, with zone codes and times; model calls are priced offline from the cache. The token stays outside the project.",
+  "enabled": true,
+  "provider": "Electricity Maps",
+  "api": "https://api.electricitymaps.com/v4",
+  "tokenFile": "~/.config/aimpro/electricitymaps_token",
+  "emissionFactorType": "lifecycle",
+  "lagMinutes": 10,
+  "passMinutes": 5,
+  "pastRangeDays": 7,
+  "keepFresh": [
+    "FR"
+  ],
+  "latestMinutes": 10,
+  "_keepFresh": "Zones whose running hour is always kept in the cache, besides the zones of stored sessions."
+}

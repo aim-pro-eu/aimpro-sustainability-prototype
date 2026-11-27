@@ -1,0 +1,19 @@
+{
+  "_about": "Second energy source for model calls: a local InfluxDB fed by a power meter. This file points to powerapi-configurator's macOS stack (powermetrics_bridge.py). On Linux with HWPC-Sensor + SmartWatts, add a MeasurementInstrument for it in models/core_instances.json and name it in instrument, system to SmartWatts' measurement and tag, and process to the container or cgroup of the model runtime. The token is read from envFile, not copied here.",
+  "enabled": true,
+  "source": "POWERMETRICS",
+  "instrument": "MI-POWERMETRICS",
+  "label": "powermetrics",
+  "store": {
+    "envFile": "~/Documents/AIM-PRO/powerapi-configurator/macbook/.env_influxdb",
+    "url": "http://localhost:8086"
+  },
+  "sampleSeconds": 2.0,
+  "lagSeconds": 6,
+  "system": {"measurement": "power_consumption", "tag": "target", "value": "package", "field": "watts",
+             "describe": "whole machine"},
+  "process": {"measurement": "process_power", "tag": "process", "values": ["llama-server", "ollama"], "field": "watts",
+              "describe": "Ollama runner processes",
+              "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)"},
+  "writeBack": {"enabled": true, "measurement": "ai_call"}
+}

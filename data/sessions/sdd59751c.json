@@ -1,0 +1,239 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "sdd59751c",
+   "actor": "learner-1",
+   "startedAt": "2026-11-12T16:13:16",
+   "device": "DeviceContext_0",
+   "objectives": [
+    "G03",
+    "G23",
+    "G06"
+   ],
+   "constraints": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "activities": [
+    {
+     "_class": "Core::Activity",
+     "id": "A1",
+     "startedAt": "2026-11-12T16:13:19",
+     "type": "code_generation",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [],
+     "observations": [],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i1",
+       "issuedAt": "2026-11-12T16:13:19",
+       "input": "Write a function that returns the n-th Fibonacci number",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.r",
+         "issuedAt": "2026-11-12T16:13:19",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 5.016451662683833e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (35% of 0 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-12T16:13:19",
+             "endTime": "2026-11-12T16:13:19",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 2.5082258313419165e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 50 gCO2/kWh (FR, Electricity Maps, 2026-11-12 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-12T16:13:19",
+             "endTime": "2026-11-12T16:13:19",
+             "derivedFrom": "i1.r-E",
+             "usingIntensity": "EM-FR-2026-11-12T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"code_generation\", \"score\": 0.746, \"margin\": 0.189, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.a",
+         "issuedAt": "2026-11-12T16:13:19",
+         "purpose": "answer",
+         "model": "gemma3:4b",
+         "promptTokens": 140,
+         "outputTokens": 37,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E",
+             "name": "Interaction i1 energy",
+             "unit": "Wh",
+             "value": 0.007444547761941594,
+             "confidence": "MEASURED",
+             "source": "over 2.3 s: GPU 15 J and memory 4 J above idle, CPU 8 J (40% of 20 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-12T16:13:19",
+             "endTime": "2026-11-12T16:13:21",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.a-C",
+             "name": "Interaction i1 CO2",
+             "unit": "gCO2e",
+             "value": 0.00037222738809707974,
+             "confidence": "MEASURED",
+             "source": "energy x 50 gCO2/kWh (FR, Electricity Maps, 2026-11-12 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-12T16:13:19",
+             "endTime": "2026-11-12T16:13:21",
+             "derivedFrom": "i1.a-E",
+             "usingIntensity": "EM-FR-2026-11-12T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "Okay, let's start with a basic approach. Can you describe, in your own words, what a recursive function is and how it might relate to calculating the Fibonacci sequence?"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i1-T",
+         "metrics": [
+          {
+           "name": "sum of i1",
+           "unit": "Wh",
+           "value": 0.007494712278568433,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-12T16:13:19",
+           "endTime": "2026-11-12T16:13:21",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i1-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i1-C",
+           "name": "sum of i1",
+           "unit": "gCO2e",
+           "value": 0.00037473561392842167,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-12T16:13:19",
+           "endTime": "2026-11-12T16:13:21",
+           "derivedFrom": "i1-E",
+           "usingIntensity": "EM-FR-2026-11-12T15Z"
+          }
+         ],
+         "parts": [
+          "i1.r-T",
+          "i1.a-T"
+         ]
+        },
+        "result": "Okay, let's start with a basic approach. Can you describe, in your own words, what a recursive function is and how it might relate to calculating the Fibonacci sequence?"
+       }
+      }
+     ]
+    }
+   ],
+   "violations": [],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "aimpro"
+    }
+   ],
+   "context": "python_debugging_lab",
+   "zone": "FR"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "_class": "Core::DeviceContext",
+   "instruments": [
+    "MI-IOREPORT"
+   ],
+   "zone": "FR"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "gemma3:4b",
+   "name": "gemma3:4b",
+   "sizeClass": "small",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "nomic-embed-text",
+   "name": "nomic-embed-text",
+   "sizeClass": "embedding",
+   "inferenceMode": "SINGLE",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::CarbonIntensity",
+   "id": "EM-FR-2026-11-12T15Z",
+   "validFrom": "2026-11-12T16:00",
+   "validTo": "2026-11-12T16:59",
+   "gCO2PerKWh": 50.0,
+   "source": "Electricity Maps (API v4), zone FR, lifecycle emission factors, hour 15:00-16:00 UTC, measured; updated 2026-11-20T02:40",
+   "zone": "FR",
+   "estimated": false
+  }
+ ]
+}

@@ -1,0 +1,829 @@
+{
+ "_conformsTo": "aIm (Jjodel AIM Pro, Rev 30.8)",
+ "_note": "Definition objects the agents read: outcomes, rules, rubric, assessment specifications, the assessment agent and its policies. Cross-metamodel links use EntityRef and provenance sources, since aIm declares no dependency on the other metamodels.",
+ "objects": [
+  {
+   "_class": "aIm::Topic",
+   "id": "T-GREEN-AI",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "name": "Sustainable use of generative AI",
+   "definition": "Choosing, using and doing without AI models with their energy and carbon footprint in mind."
+  },
+  {
+   "_class": "aIm::RuleDefinition",
+   "id": "R-ACHIEVE",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-1 v0.1 itemCoverageRules, passRules"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "purpose": "Decide from an Evaluation whether a learning outcome is achieved.",
+   "inputs": [
+    "CriterionJudgments of the Evaluation for the outcome",
+    "itemCoverageRules and passRules of the blueprint"
+   ],
+   "condition": "enough judgments (min_evidence_per_competency) on enough distinct evidence (min_distinct_answers), and a share in favour of at least min_positive_share",
+   "outcome": "progress ACQUIRED",
+   "unknownBehavior": "progress IN_PROGRESS, or NOT_OBSERVED when no judgment exists",
+   "approvalRequirement": "none for the proposal; the state is verified only by R-VERIFY"
+  },
+  {
+   "_class": "aIm::RuleDefinition",
+   "id": "R-VERIFY",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint identifyIntegrityRules"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "purpose": "Confirm a learning state proposed by the assessment agent.",
+   "inputs": [
+    "Evaluation",
+    "HumanDecision on that Evaluation"
+   ],
+   "condition": "a HumanDecision APPROVE by a Participant with role ASSESSOR covers the Evaluation that is the basis of the state",
+   "outcome": "verification VERIFIED",
+   "unknownBehavior": "verification PENDING_CONFIRMATION",
+   "approvalRequirement": "ASSESSOR approval (educator_review = required)"
+  },
+  {
+   "_class": "aIm::RuleDefinition",
+   "id": "R-DECIDE-SUS-1",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-1 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "purpose": "Turn the per-outcome results of an Evaluation into its result.",
+   "inputs": [
+    "results of R-ACHIEVE for each outcome",
+    "passRules of BP-SUS-1"
+   ],
+   "condition": "every required outcome (G03, G23) is ACQUIRED; optional outcomes (G06, G01) are reported and not counted",
+   "outcome": "result PASS",
+   "unknownBehavior": "result INSUFFICIENT_EVIDENCE when a required outcome lacks judgments, NOT_YET otherwise",
+   "approvalRequirement": "HumanDecision by an ASSESSOR before any learning state is verified"
+  },
+  {
+   "_class": "aIm::RuleDefinition",
+   "id": "R-DECIDE-SUS-2",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-2 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "purpose": "Turn the per-outcome results of an Evaluation into its result.",
+   "inputs": [
+    "results of R-ACHIEVE for each outcome",
+    "passRules of BP-SUS-2"
+   ],
+   "condition": "every required outcome (G06, G01) is ACQUIRED; optional outcomes (none) are reported and not counted",
+   "outcome": "result PASS",
+   "unknownBehavior": "result INSUFFICIENT_EVIDENCE when a required outcome lacks judgments, NOT_YET otherwise",
+   "approvalRequirement": "HumanDecision by an ASSESSOR before any learning state is verified"
+  },
+  {
+   "_class": "aIm::RuleDefinition",
+   "id": "R-SAT-SUS-1",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::Prerequisite PR-SUS-2-1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "purpose": "Check that the outcome group required before OG-SUS-2 is satisfied.",
+   "inputs": [
+    "LearningStates of the learner for the required outcomes of OG-SUS-1"
+   ],
+   "condition": "each required outcome of OG-SUS-1 has progress ACQUIRED and verification VERIFIED",
+   "outcome": "prerequisite SATISFIED",
+   "unknownBehavior": "prerequisite NOT_SATISFIED; nothing is recorded for OG-SUS-2",
+   "approvalRequirement": "none: rule evaluation"
+  },
+  {
+   "_class": "aIm::RuleDefinition",
+   "id": "R-AGG",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "GreenComp, Bianchi et al. 2022, Appendix 2"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "purpose": "Aggregate rubric levels on the reflection.",
+   "inputs": [
+    "RubricLevel proposed per criterion",
+    "the reflection text"
+   ],
+   "condition": "a level above 0 counts only with a quote found in the reflection; a level resting on an attitude statement is reported, not counted",
+   "outcome": "CriterionJudgment with the level",
+   "unknownBehavior": "no judgment, and a Finding QUOTE_NOT_FOUND or ATTITUDE_NOT_COUNTED",
+   "approvalRequirement": "none for the proposal"
+  },
+  {
+   "_class": "aIm::LearningOutcome",
+   "id": "LO-G03",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Competency::Competency G03",
+     "GreenComp: 4.3 Individual initiative S1; 2.3 Problem framing K4"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "statement": "Sustainable AI Model Selection",
+   "kind": "competency",
+   "targetLevel": "Foundational",
+   "topics": [
+    "T-GREEN-AI"
+   ],
+   "achievementRule": "R-ACHIEVE",
+   "verificationRule": "R-VERIFY"
+  },
+  {
+   "_class": "aIm::LearningOutcome",
+   "id": "LO-G23",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Competency::Competency G23",
+     "GreenComp: 4.3 Individual initiative S1; 1.2 Supporting fairness S2, A1; 3.2 Adaptability A2"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "statement": "Digital Sobriety",
+   "kind": "competency",
+   "targetLevel": "Foundational",
+   "topics": [
+    "T-GREEN-AI"
+   ],
+   "achievementRule": "R-ACHIEVE",
+   "verificationRule": "R-VERIFY"
+  },
+  {
+   "_class": "aIm::LearningOutcome",
+   "id": "LO-G06",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Competency::Competency G06",
+     "GreenComp: 2.2 Critical thinking S3, S5, A5, K4"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "statement": "Carbon Footprint Measurement",
+   "kind": "competency",
+   "targetLevel": "Foundational",
+   "topics": [
+    "T-GREEN-AI"
+   ],
+   "achievementRule": "R-ACHIEVE",
+   "verificationRule": "R-VERIFY"
+  },
+  {
+   "_class": "aIm::LearningOutcome",
+   "id": "LO-G01",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Competency::Competency G01",
+     "GreenComp: 1.3 Promoting nature S1; 2.1 Systems thinking K1, A3"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "statement": "AI Environmental Footprint",
+   "kind": "competency",
+   "targetLevel": "Foundational",
+   "topics": [
+    "T-GREEN-AI"
+   ],
+   "achievementRule": "R-ACHIEVE",
+   "verificationRule": "R-VERIFY"
+  },
+  {
+   "_class": "aIm::OutcomeGroup",
+   "id": "OG-SUS-1",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::CompetencyCluster CL-SUS-1 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "name": "Sustainable everyday use of generative AI",
+   "requiredOutcomes": [
+    "LO-G03",
+    "LO-G23"
+   ],
+   "optionalOutcomes": [
+    "LO-G06",
+    "LO-G01"
+   ]
+  },
+  {
+   "_class": "aIm::OutcomeGroup",
+   "id": "OG-SUS-2",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::CompetencyCluster CL-SUS-2 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "name": "Measuring and explaining the footprint of AI use",
+   "requiredOutcomes": [
+    "LO-G06",
+    "LO-G01"
+   ],
+   "optionalOutcomes": []
+  },
+  {
+   "_class": "aIm::Prerequisite",
+   "id": "PQ-SUS-2",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::Prerequisite PR-SUS-2-1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "kind": "MANDATORY",
+   "dependent": {
+    "_class": "aIm::EntityRef",
+    "type": "OutcomeGroup",
+    "id": "OG-SUS-2",
+    "version": "0.1"
+   },
+   "requiredTarget": {
+    "_class": "aIm::EntityRef",
+    "type": "OutcomeGroup",
+    "id": "OG-SUS-1",
+    "version": "0.1"
+   },
+   "satisfactionRule": "R-SAT-SUS-1"
+  },
+  {
+   "_class": "aIm::Rubric",
+   "id": "RB-GREEN",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "GreenComp, Bianchi et al. 2022, Appendix 2"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "name": "Green AI use: tool trace and reflection",
+   "criteria": [
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "TRACE-G03",
+     "description": "Sustainable AI Model Selection in the tool trace, as judged by the session rules",
+     "weight": 1,
+     "outcomes": [
+      "LO-G03"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "IN_FAVOUR",
+       "descriptor": "the rule found behaviour in line with the outcome",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "AGAINST",
+       "descriptor": "the rule found behaviour to work on",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "REFL-G03",
+     "description": "Sustainable AI Model Selection in the reflection. GreenComp: 4.3 Individual initiative S1: Can apply the following principles: using fewer resources, doing better with fewer resources, and reusing the same resources.; 2.3 Problem framing K4: Knows that sustainability issues range from relatively simple to complex problems and that establishing their type helps find suitable approaches.",
+     "weight": 1,
+     "outcomes": [
+      "LO-G03"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L0",
+       "descriptor": "the reflection does not show it",
+       "score": 0
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L1",
+       "descriptor": "names the idea in general terms",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L2",
+       "descriptor": "applies it to the learner's own choices, with a concrete example",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "TRACE-G23",
+     "description": "Digital Sobriety in the tool trace, as judged by the session rules",
+     "weight": 1,
+     "outcomes": [
+      "LO-G23"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "IN_FAVOUR",
+       "descriptor": "the rule found behaviour in line with the outcome",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "AGAINST",
+       "descriptor": "the rule found behaviour to work on",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "REFL-G23",
+     "description": "Digital Sobriety in the reflection. GreenComp: 4.3 Individual initiative S1: Can apply the following principles: using fewer resources, doing better with fewer resources, and reusing the same resources.; 1.2 Supporting fairness S2: Can assess and question personal needs to carefully manage resources in the pursuit of longer-term goals and common interests.; 1.2 Supporting fairness A1: Is committed to decreasing material consumption.; 3.2 Adaptability A2: Is willing to discontinue unsustainable practices and try alternative solutions.",
+     "weight": 1,
+     "outcomes": [
+      "LO-G23"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L0",
+       "descriptor": "the reflection does not show it",
+       "score": 0
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L1",
+       "descriptor": "names the idea in general terms",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L2",
+       "descriptor": "applies it to the learner's own choices, with a concrete example",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "TRACE-G06",
+     "description": "Carbon Footprint Measurement in the tool trace, as judged by the session rules",
+     "weight": 1,
+     "outcomes": [
+      "LO-G06"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "IN_FAVOUR",
+       "descriptor": "the rule found behaviour in line with the outcome",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "AGAINST",
+       "descriptor": "the rule found behaviour to work on",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "REFL-G06",
+     "description": "Carbon Footprint Measurement in the reflection. GreenComp: 2.2 Critical thinking S3: Can scrutinise information sources and communication channels on sustainability to assess the quality of the information they provide.; 2.2 Critical thinking S5: Can look at various sources of evidence and assess their reliability to form opinions about sustainability.; 2.2 Critical thinking A5: Is sceptical about information on sustainability before verifying its source and investigating potential vested interests.; 2.2 Critical thinking K4: Knows sustainability claims without robust evidence are often mere communication strategies, also known as greenwashing.",
+     "weight": 1,
+     "outcomes": [
+      "LO-G06"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L0",
+       "descriptor": "the reflection does not show it",
+       "score": 0
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L1",
+       "descriptor": "names the idea in general terms",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L2",
+       "descriptor": "applies it to the learner's own choices, with a concrete example",
+       "score": 2
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "TRACE-G01",
+     "description": "AI Environmental Footprint in the tool trace, as judged by the session rules",
+     "weight": 1,
+     "outcomes": [
+      "LO-G01"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "IN_FAVOUR",
+       "descriptor": "the rule found behaviour in line with the outcome",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "AGAINST",
+       "descriptor": "the rule found behaviour to work on",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "_class": "aIm::RubricCriterion",
+     "key": "REFL-G01",
+     "description": "AI Environmental Footprint in the reflection. GreenComp: 1.3 Promoting nature S1: Can assess own impact on nature and consider the protection of nature an essential task for every individual.; 2.1 Systems thinking K1: Knows that every human action has environmental, social, cultural and economic impacts.; 2.1 Systems thinking A3: Is concerned about the short- and long-term impacts of personal actions on others and the planet.",
+     "weight": 1,
+     "outcomes": [
+      "LO-G01"
+     ],
+     "levels": [
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L0",
+       "descriptor": "the reflection does not show it",
+       "score": 0
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L1",
+       "descriptor": "names the idea in general terms",
+       "score": 1
+      },
+      {
+       "_class": "aIm::RubricLevel",
+       "key": "L2",
+       "descriptor": "applies it to the learner's own choices, with a concrete example",
+       "score": 2
+      }
+     ]
+    }
+   ],
+   "aggregationRule": "R-AGG"
+  },
+  {
+   "_class": "aIm::ActivityDefinition",
+   "id": "AD-SUS-1-TRACE",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-1 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "instruction": "Work on the scenario's activities with the AI tutor; each answer is recorded with its model, activity and energy.",
+   "intent": "PRACTICE",
+   "format": "GUIDED_DIALOGUE",
+   "expectedEvidence": [
+    "TOOL_TRACE"
+   ],
+   "outcomes": [
+    "LO-G03",
+    "LO-G23",
+    "LO-G06",
+    "LO-G01"
+   ],
+   "assessmentSpec": "AS-SUS-1"
+  },
+  {
+   "_class": "aIm::ActivityDefinition",
+   "id": "AD-SUS-1-REFLECT",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-1 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "instruction": "Which model did you choose for each question, and why? Could any question have been answered without AI?",
+   "intent": "ASSESS",
+   "format": "SHORT_STRUCTURED",
+   "expectedEvidence": [
+    "REFLECTIVE_RECORD"
+   ],
+   "outcomes": [
+    "LO-G03",
+    "LO-G23",
+    "LO-G06",
+    "LO-G01"
+   ],
+   "assessmentSpec": "AS-SUS-1"
+  },
+  {
+   "_class": "aIm::AssessmentSpecification",
+   "id": "AS-SUS-1",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-1 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype",
+    "rationale": "The runtime form of the blueprint. Evidence kinds map TOOL_TRACE, REFLECTIVE_LOG and PEER_TEACHER_REVIEW to TOOL_TRACE, REFLECTIVE_RECORD and PEER_REVIEW."
+   },
+   "allowedEvidence": [
+    "TOOL_TRACE",
+    "REFLECTIVE_RECORD",
+    "PEER_REVIEW"
+   ],
+   "administrationConstraints": [
+    "evidence_window_days = 30",
+    "same_learner = yes",
+    "educator_review = required"
+   ],
+   "outcomes": [
+    "LO-G03",
+    "LO-G23",
+    "LO-G06",
+    "LO-G01"
+   ],
+   "activities": [
+    "AD-SUS-1-TRACE",
+    "AD-SUS-1-REFLECT"
+   ],
+   "rubric": "RB-GREEN",
+   "decisionRule": "R-DECIDE-SUS-1"
+  },
+  {
+   "_class": "aIm::ActivityDefinition",
+   "id": "AD-SUS-2-TRACE",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-2 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "instruction": "Work on the scenario's activities with the AI tutor; each answer is recorded with its model, activity and energy.",
+   "intent": "PRACTICE",
+   "format": "GUIDED_DIALOGUE",
+   "expectedEvidence": [
+    "TOOL_TRACE"
+   ],
+   "outcomes": [
+    "LO-G06",
+    "LO-G01"
+   ],
+   "assessmentSpec": "AS-SUS-2"
+  },
+  {
+   "_class": "aIm::ActivityDefinition",
+   "id": "AD-SUS-2-REFLECT",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-2 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "instruction": "Explain where the energy of your session went and how sure the figures are.",
+   "intent": "ASSESS",
+   "format": "SHORT_STRUCTURED",
+   "expectedEvidence": [
+    "REFLECTIVE_RECORD"
+   ],
+   "outcomes": [
+    "LO-G06",
+    "LO-G01"
+   ],
+   "assessmentSpec": "AS-SUS-2"
+  },
+  {
+   "_class": "aIm::AssessmentSpecification",
+   "id": "AS-SUS-2",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "Certification Design::AssessmentBlueprint BP-SUS-2 v0.1"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype",
+    "rationale": "The runtime form of the blueprint. Evidence kinds map TOOL_TRACE, REFLECTIVE_LOG and PEER_TEACHER_REVIEW to TOOL_TRACE, REFLECTIVE_RECORD and PEER_REVIEW."
+   },
+   "allowedEvidence": [
+    "TOOL_TRACE",
+    "REFLECTIVE_RECORD",
+    "PEER_REVIEW"
+   ],
+   "administrationConstraints": [
+    "evidence_window_days = 30",
+    "same_learner = yes",
+    "educator_review = required"
+   ],
+   "outcomes": [
+    "LO-G06",
+    "LO-G01"
+   ],
+   "activities": [
+    "AD-SUS-2-TRACE",
+    "AD-SUS-2-REFLECT"
+   ],
+   "rubric": "RB-GREEN",
+   "decisionRule": "R-DECIDE-SUS-2"
+  },
+  {
+   "_class": "aIm::AgentSpecialization",
+   "id": "AG-ASSESS",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [],
+    "responsible": "IRISA, AIM-PRO prototype",
+    "rationale": "The assessment agent. The certification step is not a worker: aIm has no certifying WorkerCategory, so it is rule evaluation recorded as StateChange."
+   },
+   "registryName": "assessment-agent",
+   "category": "EVALUATOR",
+   "role": "EVALUATOR",
+   "competenceScope": "Proposes FORMAL Evaluations of green AI use from tool traces and reflections; never decides.",
+   "skills": [
+    "rule-evidence",
+    "rubric-scoring"
+   ],
+   "constraints": [
+    "proposals only: a HumanDecision is required before any learning state is verified",
+    "rubric scoring on a small local model; a level counts only with a quote from the reflection",
+    "evidence from answers with an uncertain activity is not judged"
+   ],
+   "topics": [
+    "T-GREEN-AI"
+   ],
+   "capabilities": [
+    {
+     "_class": "aIm::CapabilityGrant",
+     "capability": "read-session-trace",
+     "accessPath": "ORCHESTRATOR_RETRIEVAL",
+     "operations": [
+      "read"
+     ],
+     "scope": "the learner's sessions in the scenario, within the timing window",
+     "purpose": "derive tool-trace evidence"
+    },
+    {
+     "_class": "aIm::CapabilityGrant",
+     "capability": "local-small-model",
+     "accessPath": "WORKER_TOOL",
+     "operations": [
+      "generate"
+     ],
+     "scope": "the submitted reflection only",
+     "purpose": "propose rubric levels"
+    }
+   ]
+  },
+  {
+   "_class": "aIm::PolicySet",
+   "id": "PS-ASSESS",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "sourceScopes": [
+    "the learner's sessions in the scenario",
+    "the reflection the learner submitted"
+   ],
+   "approvalConditions": [
+    "a FORMAL Evaluation changes a learning state to VERIFIED only after a HumanDecision APPROVE by an ASSESSOR"
+   ],
+   "permissions": [
+    "the assessment agent reads tool traces and the reflection and writes Evaluation proposals",
+    "the certification step writes LearningState and StateChange after an approval"
+   ],
+   "operatingLimits": [
+    "agent energy is measured and recorded as a Sustainability EnergyConsumptionMetric with consumer AGENT"
+   ]
+  },
+  {
+   "_class": "aIm::DomainModel",
+   "id": "DM-GREEN-AI",
+   "version": "0.1",
+   "provenance": {
+    "_class": "aIm::Provenance",
+    "origin": "CONFIGURATION",
+    "sources": [
+     "AIM-PRO catalogue, green competencies"
+    ],
+    "responsible": "IRISA, AIM-PRO prototype"
+   },
+   "name": "Green AI use in AI literacy scenarios",
+   "scope": "Learning outcomes and assessments for the sustainability view of the prototype",
+   "classifications": [
+    "Green"
+   ],
+   "topics": [
+    "T-GREEN-AI"
+   ],
+   "outcomes": [
+    "LO-G03",
+    "LO-G23",
+    "LO-G06",
+    "LO-G01"
+   ],
+   "definitions": [
+    {
+     "_class": "aIm::EntityRef",
+     "type": "Certification Design::CompetencyCluster",
+     "id": "CL-SUS-1",
+     "version": "0.1"
+    },
+    {
+     "_class": "aIm::EntityRef",
+     "type": "Certification Design::CompetencyCluster",
+     "id": "CL-SUS-2",
+     "version": "0.1"
+    },
+    {
+     "_class": "aIm::EntityRef",
+     "type": "Certification Design::AssessmentBlueprint",
+     "id": "BP-SUS-1",
+     "version": "0.1"
+    },
+    {
+     "_class": "aIm::EntityRef",
+     "type": "Certification Design::AssessmentBlueprint",
+     "id": "BP-SUS-2",
+     "version": "0.1"
+    }
+   ]
+  }
+ ]
+}

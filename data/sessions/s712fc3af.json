@@ -1,0 +1,1462 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "s712fc3af",
+   "actor": "learner-2",
+   "startedAt": "2026-11-11T16:09:13",
+   "device": "DeviceContext_0",
+   "objectives": [
+    "G03",
+    "G23",
+    "G06"
+   ],
+   "constraints": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "activities": [
+    {
+     "_class": "Core::Activity",
+     "id": "A1",
+     "startedAt": "2026-11-11T16:09:13",
+     "type": "concept_explanation",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [],
+     "observations": [
+      {
+       "_class": "Core::Observation",
+       "id": "O1",
+       "positive": false,
+       "text": "“Understand a concept” is usually within reach of a small model. This answer came from qwen3.8:latest (27.3B). A small model would have used about 15 mWh (scaled by parameter count (4B vs 27.3B); estimate).",
+       "time": "2026-11-11T16:09:40",
+       "by": "OR-G03-OVERSIZED",
+       "about": "i1"
+      }
+     ],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i1",
+       "issuedAt": "2026-11-11T16:09:13",
+       "input": "What is the difference between a list and a tuple?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.r",
+         "issuedAt": "2026-11-11T16:09:13",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 0.00011583987993566685,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (23% of 2 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:09:13",
+             "endTime": "2026-11-11T16:09:13",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 8.340471355368014e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:09:13",
+             "endTime": "2026-11-11T16:09:13",
+             "derivedFrom": "i1.r-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"concept_explanation\", \"score\": 0.675, \"margin\": 0.089, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.a",
+         "issuedAt": "2026-11-11T16:09:13",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 57,
+         "outputTokens": 424,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E",
+             "name": "Interaction i1 energy",
+             "unit": "Wh",
+             "value": 0.10116037001244048,
+             "confidence": "MEASURED",
+             "source": "over 26.4 s: GPU 266 J and memory 88 J above idle, CPU 11 J (4% of 268 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:09:13",
+             "endTime": "2026-11-11T16:09:40",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.a-C",
+             "name": "Interaction i1 CO2",
+             "unit": "gCO2e",
+             "value": 0.007283546640895714,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:09:13",
+             "endTime": "2026-11-11T16:09:40",
+             "derivedFrom": "i1.a-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.14756573872619141,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 19.68 W over 11 samples of 2 s covering 71% of the call, times its duration",
+             "startTime": "2026-11-11T16:09:13",
+             "endTime": "2026-11-11T16:09:40",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i1.a-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0024884556787321942,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 0.33 W over 11 samples of 2 s covering 71% of the call, times its duration",
+             "startTime": "2026-11-11T16:09:13",
+             "endTime": "2026-11-11T16:09:40",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i1.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "## List vs. Tuple\n\n| Feature | List | Tuple |\n|---|---|---|\n| **Mutability** | Mutable (can change after creation) | Immutable (cannot change) |\n| **Syntax** | `[1, 2, 3]` | `(1, 2, 3)` |\n| **Performance** | Slightly slower | Slightly faster |\n| **Hashable** | No (can't be a dict key/set member) | Yes (if all elements are hashable) |\n| **Intended use** | Collections of similar items that may change | Fixed collections of heterogeneous data |\n\n### Key Example\n\n```python\n# List: you can modify it\nmy_list = [1, 2, 3]\nmy_list[0] = 99       # ✅ Works\nmy_list.append(4)     # ✅ Works\n\n# Tuple: you cannot modify it\nmy_tuple = (1, 2, 3)\nmy_tuple[0] = 99      # ❌ TypeError: 'tuple' object does not support item assignment\n```\n\n### When to Use Which?\n\n- **Use a list** when the data is a collection of items that may grow/shrink or change (e.g., a shopping cart).\n- **Use a tuple** when the data is a fixed record or set of related values (e.g., a coordinate `(x, y)` or a database row `(\"Alice\", 30, \"NYC\")`). Tuples signal intent: *\"this data shouldn't change.\"*\n\n### Bonus: Hashability\n\n```python\n# Tuples can be dict keys; lists cannot\nmy_dict = {}\n\nmy_dict[(1, 2)] = \"point\"   # ✅ Works\nmy_dict[[1, 2]] = \"point\"   # ❌ TypeError: unhashable type: 'list'\n```\n\n**Rule of thumb:** If you don't expect the data to change, prefer a tuple."
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i1-T",
+         "metrics": [
+          {
+           "name": "sum of i1",
+           "unit": "Wh",
+           "value": 0.10127620989237615,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-11T16:09:13",
+           "endTime": "2026-11-11T16:09:40",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i1-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i1-C",
+           "name": "sum of i1",
+           "unit": "gCO2e",
+           "value": 0.007291887112251082,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-11T16:09:13",
+           "endTime": "2026-11-11T16:09:40",
+           "derivedFrom": "i1-E",
+           "usingIntensity": "EM-FR-2026-11-11T15Z"
+          }
+         ],
+         "parts": [
+          "i1.r-T",
+          "i1.a-T"
+         ]
+        },
+        "result": "## List vs. Tuple\n\n| Feature | List | Tuple |\n|---|---|---|\n| **Mutability** | Mutable (can change after creation) | Immutable (cannot change) |\n| **Syntax** | `[1, 2, 3]` | `(1, 2, 3)` |\n| **Performance** | Slightly slower | Slightly faster |\n| **Hashable** | No (can't be a dict key/set member) | Yes (if all elements are hashable) |\n| **Intended use** | Collections of similar items that may change | Fixed collections of heterogeneous data |\n\n### Key Example\n\n```python\n# List: you can modify it\nmy_list = [1, 2, 3]\nmy_list[0] = 99       # ✅ Works\nmy_list.append(4)     # ✅ Works\n\n# Tuple: you cannot modify it\nmy_tuple = (1, 2, 3)\nmy_tuple[0] = 99      # ❌ TypeError: 'tuple' object does not support item assignment\n```\n\n### When to Use Which?\n\n- **Use a list** when the data is a collection of items that may grow/shrink or change (e.g., a shopping cart).\n- **Use a tuple** when the data is a fixed record or set of related values (e.g., a coordinate `(x, y)` or a database row `(\"Alice\", 30, \"NYC\")`). Tuples signal intent: *\"this data shouldn't change.\"*\n\n### Bonus: Hashability\n\n```python\n# Tuples can be dict keys; lists cannot\nmy_dict = {}\n\nmy_dict[(1, 2)] = \"point\"   # ✅ Works\nmy_dict[[1, 2]] = \"point\"   # ❌ TypeError: unhashable type: 'list'\n```\n\n**Rule of thumb:** If you don't expect the data to change, prefer a tuple."
+       }
+      }
+     ]
+    },
+    {
+     "_class": "Core::Activity",
+     "id": "A2",
+     "startedAt": "2026-11-11T16:09:40",
+     "type": "debugging",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [],
+     "observations": [],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i2",
+       "issuedAt": "2026-11-11T16:09:40",
+       "input": "Why does this raise IndexError? xs=[1,2,3]\nfor i in range(len(xs)+1): print(xs[i])",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i2.r",
+         "issuedAt": "2026-11-11T16:09:40",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i2.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i2.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 4.781244043717368e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (12% of 1 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:09:40",
+             "endTime": "2026-11-11T16:09:40",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i2.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 3.442495711476505e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:09:40",
+             "endTime": "2026-11-11T16:09:40",
+             "derivedFrom": "i2.r-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"debugging\", \"score\": 0.656, \"margin\": 0.047, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i2.a",
+         "issuedAt": "2026-11-11T16:09:40",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 522,
+         "outputTokens": 284,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i2.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i2.a-E",
+             "name": "Interaction i2 energy",
+             "unit": "Wh",
+             "value": 0.0705540532246408,
+             "confidence": "MEASURED",
+             "source": "over 18.0 s: GPU 187 J and memory 60 J above idle, CPU 7 J (4% of 173 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:09:40",
+             "endTime": "2026-11-11T16:09:58",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i2.a-C",
+             "name": "Interaction i2 CO2",
+             "unit": "gCO2e",
+             "value": 0.005079891832174138,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:09:40",
+             "endTime": "2026-11-11T16:09:58",
+             "derivedFrom": "i2.a-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i2.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.10210642410351141,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 20.42 W over 7 samples of 2 s covering 77% of the call, times its duration",
+             "startTime": "2026-11-11T16:09:40",
+             "endTime": "2026-11-11T16:09:58",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i2.a-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i2.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0019195236829893606,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 0.38 W over 7 samples of 2 s covering 77% of the call, times its duration",
+             "startTime": "2026-11-11T16:09:40",
+             "endTime": "2026-11-11T16:09:58",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i2.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "## Off-by-One Error\n\n`range(len(xs)+1)` produces indices `0, 1, 2, 3`, but `xs` only has valid indices `0, 1, 2`.\n\n```python\nxs = [1, 2, 3]        # len(xs) == 3\n\nfor i in range(len(xs)+1):   # range(4) → i = 0, 1, 2, 3\n    print(xs[i])\n```\n\nWhen `i == 3`, you try `xs[3]`, which is **out of bounds** → `IndexError: list index out of range`.\n\n## Fix\n\nUse `range(len(xs))` so the indices go from `0` to `len(xs) - 1`:\n\n```python\nfor i in range(len(xs)):     # range(3) → i = 0, 1, 2\n    print(xs[i])\n```\n\n## Even Better: Iterate Directly\n\nYou rarely need the index unless you specifically require it:\n\n```python\nfor x in xs:\n    print(x)\n```\n\n## General Rule\n\nFor a sequence of length `n`, valid indices are `0` through `n-1`. So always iterate with `range(n)`, **not** `range(n+1)`."
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i2-T",
+         "metrics": [
+          {
+           "name": "sum of i2",
+           "unit": "Wh",
+           "value": 0.07060186566507796,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-11T16:09:40",
+           "endTime": "2026-11-11T16:09:58",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i2-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i2-C",
+           "name": "sum of i2",
+           "unit": "gCO2e",
+           "value": 0.005083334327885615,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-11T16:09:40",
+           "endTime": "2026-11-11T16:09:58",
+           "derivedFrom": "i2-E",
+           "usingIntensity": "EM-FR-2026-11-11T15Z"
+          }
+         ],
+         "parts": [
+          "i2.r-T",
+          "i2.a-T"
+         ]
+        },
+        "result": "## Off-by-One Error\n\n`range(len(xs)+1)` produces indices `0, 1, 2, 3`, but `xs` only has valid indices `0, 1, 2`.\n\n```python\nxs = [1, 2, 3]        # len(xs) == 3\n\nfor i in range(len(xs)+1):   # range(4) → i = 0, 1, 2, 3\n    print(xs[i])\n```\n\nWhen `i == 3`, you try `xs[3]`, which is **out of bounds** → `IndexError: list index out of range`.\n\n## Fix\n\nUse `range(len(xs))` so the indices go from `0` to `len(xs) - 1`:\n\n```python\nfor i in range(len(xs)):     # range(3) → i = 0, 1, 2\n    print(xs[i])\n```\n\n## Even Better: Iterate Directly\n\nYou rarely need the index unless you specifically require it:\n\n```python\nfor x in xs:\n    print(x)\n```\n\n## General Rule\n\nFor a sequence of length `n`, valid indices are `0` through `n-1`. So always iterate with `range(n)`, **not** `range(n+1)`."
+       }
+      }
+     ]
+    },
+    {
+     "_class": "Core::Activity",
+     "id": "A3",
+     "startedAt": "2026-11-11T16:09:58",
+     "type": "syntax_lookup",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [],
+     "observations": [
+      {
+       "_class": "Core::Observation",
+       "id": "O2",
+       "positive": false,
+       "text": "“Look up syntax or an API” is usually within reach of a small model. This answer came from qwen3.8:latest (27.3B). A small model would have used about 9 mWh (scaled by parameter count (4B vs 27.3B); estimate).",
+       "time": "2026-11-11T16:10:14",
+       "by": "OR-G03-OVERSIZED",
+       "about": "i3"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O3",
+       "positive": false,
+       "text": "A question of this kind can be answered from the language documentation without calling a model.",
+       "time": "2026-11-11T16:10:14",
+       "by": "OR-G23-ALTERNATIVE",
+       "about": "i3"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O4",
+       "positive": false,
+       "text": "The answer was long (267 tokens, against about 120 for this activity). Asking for a shorter answer reduces the cost in proportion.",
+       "time": "2026-11-11T16:10:14",
+       "by": "OR-G23-LONG",
+       "about": "i3"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O5",
+       "positive": false,
+       "text": "“Look up syntax or an API” is usually within reach of a small model. This answer came from qwen3.8:latest (27.3B). A small model would have used about 5 mWh (scaled by parameter count (4B vs 27.3B); estimate).",
+       "time": "2026-11-11T16:10:24",
+       "by": "OR-G03-OVERSIZED",
+       "about": "i4"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O6",
+       "positive": false,
+       "text": "This prompt is very close to an earlier one (i3, similarity 0.94). Asking again cost another 37 mWh.",
+       "time": "2026-11-11T16:10:24",
+       "by": "OR-G23-REPEATED",
+       "about": "i4"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O7",
+       "positive": false,
+       "text": "A question of this kind can be answered from the language documentation without calling a model.",
+       "time": "2026-11-11T16:10:24",
+       "by": "OR-G23-ALTERNATIVE",
+       "about": "i4"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O8",
+       "positive": false,
+       "text": "“Look up syntax or an API” is usually within reach of a small model. This answer came from qwen3.8:latest (27.3B). A small model would have used about 4 mWh (scaled by parameter count (4B vs 27.3B); estimate).",
+       "time": "2026-11-11T16:10:32",
+       "by": "OR-G03-OVERSIZED",
+       "about": "i5"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O9",
+       "positive": false,
+       "text": "A question of this kind can be answered from the language documentation without calling a model.",
+       "time": "2026-11-11T16:10:32",
+       "by": "OR-G23-ALTERNATIVE",
+       "about": "i5"
+      }
+     ],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i3",
+       "issuedAt": "2026-11-11T16:09:58",
+       "input": "How do I append an item to a list in Python?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i3.r",
+         "issuedAt": "2026-11-11T16:09:58",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i3.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i3.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 5.132121011950979e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (11% of 1 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:09:58",
+             "endTime": "2026-11-11T16:09:58",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i3.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 3.695127128604705e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:09:58",
+             "endTime": "2026-11-11T16:09:58",
+             "derivedFrom": "i3.r-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"syntax_lookup\", \"score\": 0.597, \"margin\": 0.034, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i3.a",
+         "issuedAt": "2026-11-11T16:09:58",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 831,
+         "outputTokens": 267,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i3.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i3.a-E",
+             "name": "Interaction i3 energy",
+             "unit": "Wh",
+             "value": 0.06186315032494067,
+             "confidence": "MEASURED",
+             "source": "over 15.8 s: GPU 163 J and memory 53 J above idle, CPU 6 J (4% of 158 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:09:58",
+             "endTime": "2026-11-11T16:10:14",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i3.a-C",
+             "name": "Interaction i3 CO2",
+             "unit": "gCO2e",
+             "value": 0.004454146823395728,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:09:58",
+             "endTime": "2026-11-11T16:10:14",
+             "derivedFrom": "i3.a-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i3.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.09204962962962963,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 20.71 W over 6 samples of 2 s covering 75% of the call, times its duration",
+             "startTime": "2026-11-11T16:09:58",
+             "endTime": "2026-11-11T16:10:14",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i3.a-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i3.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.001707105185185185,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 0.38 W over 6 samples of 2 s covering 75% of the call, times its duration",
+             "startTime": "2026-11-11T16:09:58",
+             "endTime": "2026-11-11T16:10:14",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i3.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "Use the `.append()` method:\n\n```python\nxs = [1, 2, 3]\nxs.append(4)\nprint(xs)  # [1, 2, 3, 4]\n```\n\n### Other ways to add items\n\n```python\nxs = [1, 2, 3]\n\nxs.append(4)       # Add one item at the end\nxs.extend([5, 6])  # Add multiple items from an iterable\nxs.insert(0, 0)    # Insert at a specific index\n```\n\n### Key difference\n\n- **`append(item)`**: Adds the argument as a **single element**.\n- **`extend(iterable)`**: Adds each element of the iterable **individually**.\n\n```python\na = [1, 2]\na.append([3, 4])   # → [1, 2, [3, 4]]  (nested list)\n\nb = [1, 2]\nb.extend([3, 4])   # → [1, 2, 3, 4]    (flat list)\n```\n\nUse `append` when adding one item; use `extend` when merging another list/iterable into the current one."
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i3-T",
+         "metrics": [
+          {
+           "name": "sum of i3",
+           "unit": "Wh",
+           "value": 0.06191447153506018,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-11T16:09:58",
+           "endTime": "2026-11-11T16:10:14",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i3-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i3-C",
+           "name": "sum of i3",
+           "unit": "gCO2e",
+           "value": 0.0044578419505243334,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-11T16:09:58",
+           "endTime": "2026-11-11T16:10:14",
+           "derivedFrom": "i3-E",
+           "usingIntensity": "EM-FR-2026-11-11T15Z"
+          }
+         ],
+         "parts": [
+          "i3.r-T",
+          "i3.a-T"
+         ]
+        },
+        "result": "Use the `.append()` method:\n\n```python\nxs = [1, 2, 3]\nxs.append(4)\nprint(xs)  # [1, 2, 3, 4]\n```\n\n### Other ways to add items\n\n```python\nxs = [1, 2, 3]\n\nxs.append(4)       # Add one item at the end\nxs.extend([5, 6])  # Add multiple items from an iterable\nxs.insert(0, 0)    # Insert at a specific index\n```\n\n### Key difference\n\n- **`append(item)`**: Adds the argument as a **single element**.\n- **`extend(iterable)`**: Adds each element of the iterable **individually**.\n\n```python\na = [1, 2]\na.append([3, 4])   # → [1, 2, [3, 4]]  (nested list)\n\nb = [1, 2]\nb.extend([3, 4])   # → [1, 2, 3, 4]    (flat list)\n```\n\nUse `append` when adding one item; use `extend` when merging another list/iterable into the current one."
+       }
+      },
+      {
+       "_class": "Core::Workflow",
+       "id": "i4",
+       "issuedAt": "2026-11-11T16:10:14",
+       "input": "How do I append an element to a list in Python?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i4.r",
+         "issuedAt": "2026-11-11T16:10:14",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i4.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i4.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 8.022943059489139e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (12% of 2 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:10:14",
+             "endTime": "2026-11-11T16:10:14",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i4.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 5.77651900283218e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:10:14",
+             "endTime": "2026-11-11T16:10:14",
+             "derivedFrom": "i4.r-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"syntax_lookup\", \"score\": 0.581, \"margin\": 0.012, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i4.a",
+         "issuedAt": "2026-11-11T16:10:14",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 1130,
+         "outputTokens": 86,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i4.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i4.a-E",
+             "name": "Interaction i4 energy",
+             "unit": "Wh",
+             "value": 0.036965904971354144,
+             "confidence": "MEASURED",
+             "source": "over 10.1 s: GPU 110 J and memory 23 J above idle, CPU 0 J (0% of 105 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:10:14",
+             "endTime": "2026-11-11T16:10:24",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i4.a-C",
+             "name": "Interaction i4 CO2",
+             "unit": "gCO2e",
+             "value": 0.0026615451579374986,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:10:14",
+             "endTime": "2026-11-11T16:10:24",
+             "derivedFrom": "i4.a-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i4.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.061929142967115214,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 22.29 W over 4 samples of 2 s covering 74% of the call, times its duration",
+             "startTime": "2026-11-11T16:10:14",
+             "endTime": "2026-11-11T16:10:24",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i4.a-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i4.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0008794274117777689,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 0.32 W over 4 samples of 2 s covering 74% of the call, times its duration",
+             "startTime": "2026-11-11T16:10:14",
+             "endTime": "2026-11-11T16:10:24",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i4.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "Use the `.append()` method, which adds a single element to the end of the list in place.\n\n```python\nxs = [1, 2]\nxs.append(3)\n# xs is now [1, 2, 3]\n```\n\nIf you need to add multiple elements at once, use `.extend()` instead, which iterates over an iterable and appends each item individually."
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i4-T",
+         "metrics": [
+          {
+           "name": "sum of i4",
+           "unit": "Wh",
+           "value": 0.03704613440194904,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-11T16:10:14",
+           "endTime": "2026-11-11T16:10:24",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i4-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i4-C",
+           "name": "sum of i4",
+           "unit": "gCO2e",
+           "value": 0.002667321676940331,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-11T16:10:14",
+           "endTime": "2026-11-11T16:10:24",
+           "derivedFrom": "i4-E",
+           "usingIntensity": "EM-FR-2026-11-11T15Z"
+          }
+         ],
+         "parts": [
+          "i4.r-T",
+          "i4.a-T"
+         ]
+        },
+        "result": "Use the `.append()` method, which adds a single element to the end of the list in place.\n\n```python\nxs = [1, 2]\nxs.append(3)\n# xs is now [1, 2, 3]\n```\n\nIf you need to add multiple elements at once, use `.extend()` instead, which iterates over an iterable and appends each item individually."
+       }
+      },
+      {
+       "_class": "Core::Workflow",
+       "id": "i5",
+       "issuedAt": "2026-11-11T16:10:24",
+       "input": "What are the arguments of the range function?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i5.r",
+         "issuedAt": "2026-11-11T16:10:24",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i5.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i5.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 0.00015679954670780698,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (17% of 3 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:10:24",
+             "endTime": "2026-11-11T16:10:24",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i5.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 1.1289567362962103e-05,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:10:24",
+             "endTime": "2026-11-11T16:10:24",
+             "derivedFrom": "i5.r-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"syntax_lookup\", \"score\": 0.669, \"margin\": 0.059, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i5.a",
+         "issuedAt": "2026-11-11T16:10:24",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 1238,
+         "outputTokens": 120,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i5.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i5.a-E",
+             "name": "Interaction i5 energy",
+             "unit": "Wh",
+             "value": 0.02952645253570291,
+             "confidence": "MEASURED",
+             "source": "over 7.4 s: GPU 78 J and memory 24 J above idle, CPU 4 J (5% of 74 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:10:24",
+             "endTime": "2026-11-11T16:10:32",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i5.a-C",
+             "name": "Interaction i5 CO2",
+             "unit": "gCO2e",
+             "value": 0.00212590458257061,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:10:24",
+             "endTime": "2026-11-11T16:10:32",
+             "derivedFrom": "i5.a-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i5.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.04445118344330019,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 20.00 W over 4 samples of 2 s covering 83% of the call, times its duration",
+             "startTime": "2026-11-11T16:10:24",
+             "endTime": "2026-11-11T16:10:32",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i5.a-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i5.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0008586695763348143,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 0.39 W over 4 samples of 2 s covering 83% of the call, times its duration",
+             "startTime": "2026-11-11T16:10:24",
+             "endTime": "2026-11-11T16:10:32",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i5.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "The `range` function accepts one, two, or three arguments: `range(stop)`, `range(start, stop)`, or `range(start, stop, step)`.\n\n- `stop` is required and is the exclusive upper limit.\n- `start` defaults to 0.\n- `step` defaults to 1 and can be positive or negative.\n\n```python\nlist(range(5))         # [0, 1, 2, 3, 4]\nlist(range(2, 5))      # [2, 3,"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i5-T",
+         "metrics": [
+          {
+           "name": "sum of i5",
+           "unit": "Wh",
+           "value": 0.029683252082410717,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-11T16:10:24",
+           "endTime": "2026-11-11T16:10:32",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i5-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i5-C",
+           "name": "sum of i5",
+           "unit": "gCO2e",
+           "value": 0.002137194149933572,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-11T16:10:24",
+           "endTime": "2026-11-11T16:10:32",
+           "derivedFrom": "i5-E",
+           "usingIntensity": "EM-FR-2026-11-11T15Z"
+          }
+         ],
+         "parts": [
+          "i5.r-T",
+          "i5.a-T"
+         ]
+        },
+        "result": "The `range` function accepts one, two, or three arguments: `range(stop)`, `range(start, stop)`, or `range(start, stop, step)`.\n\n- `stop` is required and is the exclusive upper limit.\n- `start` defaults to 0.\n- `step` defaults to 1 and can be positive or negative.\n\n```python\nlist(range(5))         # [0, 1, 2, 3, 4]\nlist(range(2, 5))      # [2, 3,"
+       }
+      }
+     ]
+    },
+    {
+     "_class": "Core::Activity",
+     "id": "A4",
+     "startedAt": "2026-11-11T16:10:32",
+     "type": "test_writing",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [],
+     "observations": [
+      {
+       "_class": "Core::Observation",
+       "id": "O10",
+       "positive": false,
+       "text": "“Write tests” is usually within reach of a small model. This answer came from qwen3.8:latest (27.3B). A small model would have used about 15 mWh (scaled by parameter count (4B vs 27.3B); estimate).",
+       "time": "2026-11-11T16:10:59",
+       "by": "OR-G03-OVERSIZED",
+       "about": "i6"
+      }
+     ],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i6",
+       "issuedAt": "2026-11-11T16:10:32",
+       "input": "Write unit tests for a function that returns the largest element of a list",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i6.r",
+         "issuedAt": "2026-11-11T16:10:32",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i6.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i6.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 8.337195043036787e-05,
+             "confidence": "MEASURED",
+             "source": "over 0.1 s: GPU 0 J and memory 0 J above idle, CPU 0 J (17% of 1 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:10:32",
+             "endTime": "2026-11-11T16:10:32",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i6.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 6.0027804309864875e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:10:32",
+             "endTime": "2026-11-11T16:10:32",
+             "derivedFrom": "i6.r-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"test_writing\", \"score\": 0.701, \"margin\": 0.088, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i6.a",
+         "issuedAt": "2026-11-11T16:10:32",
+         "purpose": "answer",
+         "model": "qwen3.8:latest",
+         "promptTokens": 930,
+         "outputTokens": 405,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i6.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i6.a-E",
+             "name": "Interaction i6 energy",
+             "unit": "Wh",
+             "value": 0.10509512905297416,
+             "confidence": "MEASURED",
+             "source": "over 27.5 s: GPU 289 J and memory 90 J above idle, CPU 0 J (0% of 268 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-11-11T16:10:32",
+             "endTime": "2026-11-11T16:10:59",
+             "scope": "PROCESS",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time",
+             "measuredBy": "MI-IOREPORT"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i6.a-C",
+             "name": "Interaction i6 CO2",
+             "unit": "gCO2e",
+             "value": 0.00756684929181414,
+             "confidence": "MEASURED",
+             "source": "energy x 72 gCO2/kWh (FR, Electricity Maps, 2026-11-11 15:00-16:00 UTC, measured hour)",
+             "startTime": "2026-11-11T16:10:32",
+             "endTime": "2026-11-11T16:10:59",
+             "derivedFrom": "i6.a-E",
+             "usingIntensity": "EM-FR-2026-11-11T15Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i6.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.17036708770556758,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 22.72 W over 4 samples of 2 s covering 22% of the call, times its duration",
+             "startTime": "2026-11-11T16:10:32",
+             "endTime": "2026-11-11T16:10:59",
+             "scope": "SYSTEM",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i6.a-E",
+             "measuredBy": "MI-POWERMETRICS"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i6.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.001622917898345814,
+             "confidence": "ESTIMATED",
+             "source": "powermetrics: mean 0.22 W over 4 samples of 2 s covering 22% of the call, times its duration",
+             "startTime": "2026-11-11T16:10:32",
+             "endTime": "2026-11-11T16:10:59",
+             "scope": "PROCESS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i6.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)",
+             "measuredBy": "MI-POWERMETRICS"
+            }
+           ],
+           "parts": []
+          },
+          "result": "```python\nimport unittest\n\ndef max_element(lst):\n    \"\"\"Return the largest element of a non-empty list.\"\"\"\n    return max(lst)\n\n\nclass TestMaxElement(unittest.TestCase):\n    def test_single_element(self):\n        self.assertEqual(max_element([5]), 5)\n\n    def test_multiple_elements(self):\n        self.assertEqual(max_element([3, 1, 4, 1, 5]), 5)\n\n    def test_negative_numbers(self):\n        self.assertEqual(max_element([-3, -1, -4]), -1)\n\n    def test_mixed_positive_negative(self):\n        self.assertEqual(max_element([-5, 0, 3]), 3)\n\n    def test_all_same_elements(self):\n        self.assertEqual(max_element([7, 7, 7]), 7)\n\n    def test_floats(self):\n        self.assertEqual(max_element([1.1, 2.2, 3.3]), 3.3)\n\n    def test_two_elements(self):\n        self.assertEqual(max_element([2, 1]), 2)\n        self.assertEqual(max_element([1, 2]), 2)\n\n    def test_empty_list_raises(self):\n        with self.assertRaises(ValueError):\n            max_element([])\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\n**Key test cases covered:**\n\n| Case | Why it matters |\n|---|---|\n| Single element | Edge case: smallest valid input |\n| Multiple elements | Normal operation |\n| Negative numbers | Ensures correct comparison, not just \"biggest positive\" |\n| All same elements | No unique max exists |\n| Two elements | Minimum multi-element case |\n| Empty list | Should raise an error, not return `None` silently |\n| Floats | Works with non-int types |\n\nRun with: `python -m unittest test_max_element.py`"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i6-T",
+         "metrics": [
+          {
+           "name": "sum of i6",
+           "unit": "Wh",
+           "value": 0.10517850100340453,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-11-11T16:10:32",
+           "endTime": "2026-11-11T16:10:59",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i6-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i6-C",
+           "name": "sum of i6",
+           "unit": "gCO2e",
+           "value": 0.007572852072245126,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-11-11T16:10:32",
+           "endTime": "2026-11-11T16:10:59",
+           "derivedFrom": "i6-E",
+           "usingIntensity": "EM-FR-2026-11-11T15Z"
+          }
+         ],
+         "parts": [
+          "i6.r-T",
+          "i6.a-T"
+         ]
+        },
+        "result": "```python\nimport unittest\n\ndef max_element(lst):\n    \"\"\"Return the largest element of a non-empty list.\"\"\"\n    return max(lst)\n\n\nclass TestMaxElement(unittest.TestCase):\n    def test_single_element(self):\n        self.assertEqual(max_element([5]), 5)\n\n    def test_multiple_elements(self):\n        self.assertEqual(max_element([3, 1, 4, 1, 5]), 5)\n\n    def test_negative_numbers(self):\n        self.assertEqual(max_element([-3, -1, -4]), -1)\n\n    def test_mixed_positive_negative(self):\n        self.assertEqual(max_element([-5, 0, 3]), 3)\n\n    def test_all_same_elements(self):\n        self.assertEqual(max_element([7, 7, 7]), 7)\n\n    def test_floats(self):\n        self.assertEqual(max_element([1.1, 2.2, 3.3]), 3.3)\n\n    def test_two_elements(self):\n        self.assertEqual(max_element([2, 1]), 2)\n        self.assertEqual(max_element([1, 2]), 2)\n\n    def test_empty_list_raises(self):\n        with self.assertRaises(ValueError):\n            max_element([])\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\n**Key test cases covered:**\n\n| Case | Why it matters |\n|---|---|\n| Single element | Edge case: smallest valid input |\n| Multiple elements | Normal operation |\n| Negative numbers | Ensures correct comparison, not just \"biggest positive\" |\n| All same elements | No unique max exists |\n| Two elements | Minimum multi-element case |\n| Empty list | Should raise an error, not return `None` silently |\n| Floats | Works with non-int types |\n\nRun with: `python -m unittest test_max_element.py`"
+       }
+      }
+     ]
+    }
+   ],
+   "violations": [
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V1",
+     "phase": "after",
+     "time": "2026-11-11T16:09:40",
+     "policyApplied": "WARN",
+     "constraint": "c3",
+     "request": "i1",
+     "value": 0.10116037001244048
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V2",
+     "phase": "after",
+     "time": "2026-11-11T16:09:58",
+     "policyApplied": "WARN",
+     "constraint": "c3",
+     "request": "i2",
+     "value": 0.0705540532246408
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V3",
+     "phase": "after",
+     "time": "2026-11-11T16:10:14",
+     "policyApplied": "WARN",
+     "constraint": "c1",
+     "request": "i3",
+     "value": 0.010510990810290988
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V4",
+     "phase": "after",
+     "time": "2026-11-11T16:10:14",
+     "policyApplied": "DEGRADE",
+     "constraint": "c2",
+     "request": "i3",
+     "value": 0.06186315032494067
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V5",
+     "phase": "after",
+     "time": "2026-11-11T16:10:14",
+     "policyApplied": "WARN",
+     "constraint": "c3",
+     "request": "i3",
+     "value": 0.06186315032494067
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V6",
+     "phase": "before",
+     "time": "2026-11-11T16:10:14",
+     "policyApplied": "DEGRADE",
+     "constraint": "c2",
+     "request": "i4",
+     "note": "Limit reached (Energy in 'Look up syntax or an API' (sum), learner ≤ 0.06 Wh)."
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V7",
+     "phase": "after",
+     "time": "2026-11-11T16:10:24",
+     "policyApplied": "WARN",
+     "constraint": "c1",
+     "request": "i4",
+     "value": 0.012174456534001924
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V8",
+     "phase": "after",
+     "time": "2026-11-11T16:10:24",
+     "policyApplied": "DEGRADE",
+     "constraint": "c2",
+     "request": "i4",
+     "value": 0.09882905529629482
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V9",
+     "phase": "before",
+     "time": "2026-11-11T16:10:24",
+     "policyApplied": "DEGRADE",
+     "constraint": "c2",
+     "request": "i5",
+     "note": "Limit reached (Energy in 'Look up syntax or an API' (sum), learner ≤ 0.06 Wh)."
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V10",
+     "phase": "after",
+     "time": "2026-11-11T16:10:32",
+     "policyApplied": "WARN",
+     "constraint": "c1",
+     "request": "i5",
+     "value": 0.013503146898108555
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V11",
+     "phase": "after",
+     "time": "2026-11-11T16:10:32",
+     "policyApplied": "DEGRADE",
+     "constraint": "c2",
+     "request": "i5",
+     "value": 0.12835550783199773
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V12",
+     "phase": "after",
+     "time": "2026-11-11T16:10:59",
+     "policyApplied": "WARN",
+     "constraint": "c1",
+     "request": "i6",
+     "value": 0.018232427705492393
+    },
+    {
+     "_class": "Core::ConstraintViolation",
+     "id": "V13",
+     "phase": "after",
+     "time": "2026-11-11T16:10:59",
+     "policyApplied": "WARN",
+     "constraint": "c3",
+     "request": "i6",
+     "value": 0.10509512905297416
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "aimpro"
+    }
+   ],
+   "context": "python_debugging_lab",
+   "zone": "FR"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "_class": "Core::DeviceContext",
+   "instruments": [
+    "MI-IOREPORT",
+    "MI-POWERMETRICS"
+   ],
+   "zone": "FR"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "qwen3.8:latest",
+   "name": "qwen3.8:latest",
+   "sizeClass": "large",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "nomic-embed-text",
+   "name": "nomic-embed-text",
+   "sizeClass": "embedding",
+   "inferenceMode": "SINGLE",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::CarbonIntensity",
+   "id": "EM-FR-2026-11-11T15Z",
+   "validFrom": "2026-11-11T16:00",
+   "validTo": "2026-11-11T16:59",
+   "gCO2PerKWh": 72.0,
+   "source": "Electricity Maps (API v4), zone FR, lifecycle emission factors, hour 15:00-16:00 UTC, measured; updated 2026-11-19T15:09",
+   "zone": "FR",
+   "estimated": false
+  }
+ ]
+}

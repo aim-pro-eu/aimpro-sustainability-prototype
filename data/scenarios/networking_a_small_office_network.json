@@ -1,0 +1,61 @@
+{
+ "name": "Networking: a small office network",
+ "audience": "Vocational IT, second year",
+ "durationMin": 120,
+ "region": "DE",
+ "tutorStyle": "socratic",
+ "subject": "Networking",
+ "activities": [
+  "network_model",
+  "router_configuration",
+  "connect_computers",
+  "network_security"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.96,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "router_configuration",
+   "threshold": 0.19,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "networking_a_small_office_network",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

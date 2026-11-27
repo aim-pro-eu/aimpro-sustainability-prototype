@@ -1,0 +1,200 @@
+# One metamodel for every domain: sustainability-aware AI calls. Built in Jjodel (project AIM-PRO, metamodel
+# "sustainability", package "default") on 2026-11-26; this file is the same metamodel in the format of jjodel_snapshot.txt.
+# No domain package: a learning session and a coding session are both Session instances. What differs between domains
+# is carried by Annotations (source = the domain, key, value), by ActivityType, Objective and ObservationRule instances,
+# and by MeasurementInstrument instances for the tools that measure.
+#   AIM-PRO: Session.actor = learner, Session.context = scenario; Annotation(aimpro, role, LEARNER) on a constraint.
+#   Coding:  Session.actor = developer, Session.context = workspace; Annotation(coding, file | language | command) on an activity.
+
+== Core
+class Annotation
+  source: EString [0..1]
+  key: EString [1..1]
+  value: EString [1..1]
+abstract class AnnotatedElement
+  <> annotations: Annotation [0..*]
+class Session extends AnnotatedElement
+  id: EString [1..1]
+  actor: EString [1..1]
+  context: EString [0..1]
+  startedAt: EDate [1..1]
+  -> device: DeviceContext [1..1]
+  -> zone: GridZone [1..1]
+  -> objectives: Objective [0..*]
+  -> constraints: SustainabilityConstraint [0..*]
+  <> activities: Activity [0..*]
+  <> violations: ConstraintViolation [0..*]
+class Activity extends AnnotatedElement
+  id: EString [1..1]
+  startedAt: EDate [1..1]
+  -> type: ActivityType [1..1]
+  -> constraints: SustainabilityConstraint [0..*]
+  <> events: ActivityEvent [0..*]
+  <> observations: Observation [0..*]
+  <> calls: Request [0..*]
+class ActivityType extends AnnotatedElement
+  id: EString [1..1]
+  name: EString [1..1]
+  description: EString [0..1]
+  examples: EString [0..*]
+  expectedRequests: EInt [0..1]
+  expectedOutputTokens: EInt [0..1]
+  nonAIAlternative: EString [0..1]
+  -> sufficientModel: AIModelProfile [0..1]
+  -> serves: Objective [0..*]
+class ActivityEvent
+  id: EString [1..1]
+  kind: EString [1..1]
+  time: EDate [1..1]
+  -> about: Request [0..1]
+class Objective extends AnnotatedElement
+  id: EString [1..1]
+  name: EString [1..1]
+  category: EString [0..1]
+  <> definedBy: ExternalRef [0..*]
+class ExternalRef
+  metamodel: EString [1..1]
+  type: EString [1..1]
+  id: EString [1..1]
+  version: EString [0..1]
+class ObservationRule
+  id: EString [1..1]
+  condition: EString [1..1]
+  positive: EBoolean [1..1]
+  message: EString [1..1]
+  -> evidences: Objective [1..1]
+  -> appliesTo: ActivityType [0..*]
+class Observation
+  id: EString [1..1]
+  positive: EBoolean [1..1]
+  text: EString [1..1]
+  time: EDate [1..1]
+  -> by: ObservationRule [1..1]
+  -> about: Request [0..1]
+  -> on: ActivityEvent [0..1]
+class SustainabilityConstraint extends AnnotatedElement
+  id: EString [1..1]
+  metricType: EMetricKind [1..1]
+  operator: EConstraintOp [1..1]
+  threshold: EDouble [1..1]
+  scope: EConstraintScope [1..1]
+  violationPolicy: EViolationPolicy [1..1]
+  aggregation: EAggregation [0..1]
+  -> targetType: ActivityType [0..1]
+class ConstraintViolation
+  id: EString [1..1]
+  phase: EString [1..1]
+  value: EDouble [0..1]
+  time: EDate [1..1]
+  policyApplied: EViolationPolicy [1..1]
+  note: EString [0..1]
+  -> constraint: SustainabilityConstraint [1..1]
+  -> request: Request [1..1]
+abstract class Request extends AnnotatedElement
+  id: EString [1..1]
+  issuedAt: EDate [1..1]
+  input: EString [0..1]
+  <> returns: Response [0..1]
+class ModelCall extends Request
+  purpose: EString [0..1]
+  promptTokens: EInt [0..1]
+  outputTokens: EInt [0..1]
+  -> model: AIModelProfile [1..1]
+# A tool may call models (an agent tool, a search that ranks with a model): the tool points to the
+# model calls it made; they stay steps of the workflow, so a composition counts them once.
+class ToolCall extends Request
+  toolName: EString [1..1]
+  -> invokes: ModelCall [0..*]
+class Workflow extends Request
+  mode: EExecutionMode [1..1]
+  <> steps: Request [1..*]
+  -> rules: CompositionRule [0..*]
+class CompositionRule
+  id: EString [1..1]
+  metricType: EMetricKind [1..1]
+  operator: EAggregation [1..1]
+  whenMissing: EMissingPolicy [1..1]
+class AIModelProfile extends AnnotatedElement
+  id: EString [1..1]
+  name: EString [1..1]
+  sizeClass: EString [0..1]
+  parameterSize: EString [0..1]
+  inferenceMode: EInferenceMode [0..1]
+  baselineEnergyWhPerToken: EDouble [0..1]
+  -> runsOn: DeviceContext [0..1]
+class Response
+  result: EString [0..1]
+  <> consumption: Consumption [1..1]
+class Consumption
+  id: EString [1..1]
+  <> metrics: SustainabilityMetric [0..*]
+  -> parts: Consumption [0..*]
+abstract class SustainabilityMetric
+  id: EString [1..1]
+  name: EString [0..1]
+  unit: EString [0..1]
+  value: EDouble [1..1]
+  confidence: EAssessmentMode [1..1]
+  source: EString [0..1]
+  startTime: EDate [0..1]
+  endTime: EDate [0..1]
+# A second figure of the same quantity for the same call (another instrument, or the grid's intensity at the hour of
+# the call) points to the figure it corroborates; compositions and totals use only figures that corroborate nothing.
+  -> corroborates: SustainabilityMetric [0..1]
+class EnergyConsumptionMetric extends SustainabilityMetric
+  scope: EMeasurementScope [0..1]
+  baselineSubtracted: EBoolean [0..1]
+  allocationRule: EString [0..1]
+  -> measuredBy: MeasurementInstrument [0..1]
+  -> measuredOn: DeviceContext [1..1]
+class CO2EmissionMetric extends SustainabilityMetric
+  -> derivedFrom: EnergyConsumptionMetric [1..1]
+  -> usingIntensity: CarbonIntensity [1..1]
+class HardwareEfficiencyMetric extends SustainabilityMetric
+  cpuUtilPct: EDouble [0..1]
+  gpuUtilPct: EDouble [0..1]
+  memoryMb: EDouble [0..1]
+  networkMb: EDouble [0..1]
+class MeasurementInstrument extends AnnotatedElement
+  id: EString [1..1]
+  name: EString [1..1]
+  kind: EInstrumentKind [1..1]
+  scopes: EMeasurementScope [0..*]
+  samplePeriodS: EDouble [0..1]
+  method: EString [0..1]
+  <> documentedBy: ExternalRef [0..*]
+class DeviceContext extends AnnotatedElement
+  id: EString [1..1]
+  deviceType: EDeviceType [0..1]
+  cpuClass: EString [0..1]
+  gpuClass: EString [0..1]
+  ramGb: EDouble [0..1]
+  -> instruments: MeasurementInstrument [0..*]
+  -> zone: GridZone [0..1]
+# The electricity grid a device draws from, as Electricity Maps divides it (a country, or a part of one).
+class GridZone
+  id: EString [1..1]
+  name: EString [0..1]
+  country: EString [0..1]
+  -> parent: GridZone [0..1]
+# The carbon intensity of a zone over a period (an hour, from Electricity Maps); estimated when the provider estimated it.
+class CarbonIntensity
+  id: EString [1..1]
+  validFrom: EDate [0..1]
+  validTo: EDate [0..1]
+  gCO2PerKWh: EDouble [1..1]
+  source: EString [0..1]
+  estimated: EBoolean [0..1]
+  -> zone: GridZone [1..1]
+enum EAssessmentMode {ESTIMATED, MEASURED, HYBRID}
+enum EMetricKind {ENERGY, CO2, HARDWARE_EFFICIENCY}
+enum EConstraintOp {LT, LE, EQ, GE, GT}
+enum EConstraintScope {ACTIVITY, REQUEST, WORKFLOW, SESSION}
+enum EViolationPolicy {WARN, BLOCK, SUBSTITUTE, DEGRADE}
+enum EInferenceMode {SINGLE, BATCH, STREAMING}
+enum EMeasurementScope {SYSTEM, HOST, PROCESS, CONTAINER, SESSION, ACTIVITY}
+enum EInstrumentKind {HARDWARE_COUNTER, OS_TELEMETRY, SOFTWARE_MODEL, EXTERNAL_METER, ESTIMATE}
+enum EDeviceType {LAPTOP, DESKTOP, SERVER, CLOUD_VM, MOBILE, EDGE, CONTAINER_HOST}
+enum EExecutionMode {SEQUENTIAL, PARALLEL}
+enum EAggregation {SUM, MAX, MIN, AVG}
+enum EMissingPolicy {ESTIMATE, FLAG, IGNORE}

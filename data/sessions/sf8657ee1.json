@@ -1,0 +1,44 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "sf8657ee1",
+   "actor": "learner-1",
+   "startedAt": "2026-11-20T12:22:59",
+   "device": "DeviceContext_0",
+   "objectives": [
+    "G03",
+    "G06"
+   ],
+   "constraints": [
+    "c1",
+    "c2"
+   ],
+   "activities": [],
+   "violations": [],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "aimpro"
+    }
+   ],
+   "context": "algorithms_sorting_searching_and_design",
+   "zone": "FR"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "_class": "Core::DeviceContext",
+   "instruments": [
+    "MI-IOREPORT"
+   ],
+   "zone": "FR"
+  }
+ ]
+}

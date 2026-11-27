@@ -1,0 +1,60 @@
+{
+ "name": "Web development: a first website",
+ "audience": "Lower secondary, ages 13 to 14",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "subject": "Web Development",
+ "activities": [
+  "create_website",
+  "web_page_design",
+  "html_css_js"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 1.6,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "html_css_js",
+   "threshold": 0.19,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "web_development_a_first_website",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

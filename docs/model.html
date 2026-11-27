@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metamodel and instances</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1>The model behind the pages</h1>
+  <p class="lede">Every session, of the learner chat and of the coding agent alike, is stored as an instance of one metamodel for
+  sustainability-aware AI calls: a session contains activities, an activity contains its requests (model calls, tool calls, workflows)
+  and each request returns its result and its consumption. A domain adds instances, not classes: activity types, objectives,
+  observation rules, measurement instruments, and annotations for what only it records. The pages are views derived from these instances.</p></div>
+</div>
+<div class="stack">
+<div id="inst" class="panel" hidden><div class="body"></div></div>
+<div class="panel"><div class="body">
+<h2>The metamodel</h2>
+<p class="small">The same for every domain, with no learning or coding concept. Modelled in Jjodel (project AIM-PRO, metamodel
+“sustainability”) and copied to <code>models/core_metamodel.txt</code>, which every stored record is checked against.
+The previous version, with an AIM-PRO and a coding package, is kept in <code>models/core_metamodel_v1.txt</code>.</p>
+<div id="core"></div>
+</div></div>
+<div class="panel"><div class="body">
+<h2>The AIM-PRO model</h2>
+<p class="small">What AI literacy adds, as instances of the metamodel: activity types, green competencies as objectives, observation
+rules with their conditions, reference model profiles, composition rules, carbon intensities and measurement instruments. Learner
+sessions add annotations (source “aimpro”), for example whose consumption a limit counts.</p>
+<table style="margin-top:14px">
+  <thead><tr><th>Object</th><th>Features</th></tr></thead>
+  <tbody id="aimobjs"></tbody>
+</table>
+</div></div>
+<div class="panel"><div class="body">
+<h2>Metamodels used by the assessment and certification agents</h2>
+<p class="small">Read from the AIM Pro Jjodel project (Rev 30.8) on 20 November 2026 and stored in <code>models/jjodel_snapshot.txt</code>.
+Every record the agents write is checked against them before it is saved.</p>
+<div id="jj"></div>
+</div></div>
+<div class="panel"><div class="body">
+<h2>Definition objects read by the agents</h2>
+<p class="small" id="defnote"></p>
+<table>
+  <thead><tr><th>Object</th><th>Features</th></tr></thead>
+  <tbody id="defobjs"></tbody>
+</table>
+</div></div>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar('model.html'));
+(async () => {
+  const meta = await api('/api/meta');
+  const featLine = (mm, f, x) => `${x.kind === 'containment' ? '<> ' : x.kind === 'reference' ? '-> ' : ''}${f}: ${x.type.replace(mm + '::', '')} [${x.lower}..${x.upper === -1 ? '*' : x.upper}]`;
+  const mmTable = (mm, d) => el('table', {}, el('tbody', {},
+    Object.entries(d.classes).map(([n, c]) => el('tr', {},
+      el('td', { style: 'width:220px' }, el('b', {}, n), c.abstract ? ' (abstract)' : '', c.extends.length ? el('div', { class: 'small' }, 'extends ' + c.extends.join(', ')) : null),
+      el('td', {}, Object.entries(c.features).map(([f, x]) => el('div', {}, featLine(mm, f, x)))))),
+    Object.entries(d.enums).map(([n, l]) => el('tr', {}, el('td', {}, el('b', {}, n)), el('td', {}, l.join(', '))))));
+  $('#core').replaceChildren(mmTable('Core', meta.core.Core));
+  const short = o => Object.entries(o).filter(([k]) => !k.startsWith('_') && k !== 'id').map(([k, v]) =>
+    el('div', {}, el('span', { class: 'small' }, k + ' = '), (Array.isArray(v) ? v : [v]).map(x => x && typeof x === 'object' ? `${x.metamodel}::${x.type} ${x.id}` : String(x)).join(', ')));
+  const show = meta.aimproModel.objects.filter(o => o._class !== 'Core::ActivityType' || ['password_strength', 'debugging', 'assessment'].includes(o.id));
+  $('#aimobjs').append(...show.map(o => el('tr', {}, el('td', { style: 'width:240px' }, el('b', {}, o._class.split('::')[1] + ' ' + o.id)), el('td', {}, short(o)))),
+    el('tr', { class: 'empty' }, el('td', { colspan: 2 }, `Three of the ${meta.aimproModel.objects.filter(o => o._class === 'Core::ActivityType').length} activity types are shown.`)));
+  $('#jj').replaceChildren(...Object.entries(meta.jjodel).flatMap(([mm, d]) => [el('h3', {}, mm), mmTable(mm, d)]));
+  $('#defnote').textContent = meta.certification._note + ' ' + meta.aim._note;
+  const feats = o => Object.entries(o).filter(([k]) => !k.startsWith('_') && !['id', 'name', 'version', 'provenance'].includes(k)).map(([k, v]) =>
+    el('div', {}, el('span', { class: 'small' }, k + ' = '), (Array.isArray(v) ? v : [v]).map(x => x && typeof x === 'object' ? (x.name || x.key || x.id || x._class) : String(x)).join(', ')));
+  $('#defobjs').append(...defs(meta).filter(o => o.id || o.name).map(o => el('tr', {},
+    el('td', { style: 'width:280px' }, el('b', {}, o._class.split('::')[1] + ' ' + (o.id || o.name)), o.title ? el('div', {}, o.title) : null,
+      o.provenance?.sources?.length ? el('div', { class: 'small' }, 'from ' + o.provenance.sources.join('; ')) : null),
+    el('td', {}, feats(o)))));
+  if (param('session')) {
+    const r = await api(`/api/sessions/${param('session')}/model`);
+    const sess = r.doc.objects[0];
+    $('#inst').hidden = false;
+    $('#inst .body').append(el('h2', {}, 'Instance: session ' + sess.id),
+      el('p', { class: 'small ' + (r.conformance.length ? 'bad' : '') }, r.conformance.length
+        ? `${r.conformance.length} object(s) do not conform: ${r.conformance.slice(0, 3).join('; ')}`
+        : `All ${r.doc.objects.length} top-level objects, and the objects they contain, conform to the metamodel. `,
+        el('a', { href: 'student.html?session=' + sess.id }, 'Back to the session')),
+      tree({ _class: 'session model', objects: r.doc.objects }));
+  }
+})();
+</script>
+</body>
+</html>

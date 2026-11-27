@@ -1,0 +1,60 @@
+{
+ "id": "python_debugging_lab",
+ "name": "Python lab 3: lists, loops and debugging",
+ "audience": "First-year computer science",
+ "durationMin": 90,
+ "region": "FR",
+ "activities": [
+  "concept_explanation",
+  "syntax_lookup",
+  "code_generation",
+  "debugging",
+  "test_writing"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G23",
+  "G06"
+ ],
+ "constraints": [
+  {
+   "id": "c1",
+   "metricType": "CO2",
+   "operator": "LE",
+   "threshold": 0.01,
+   "unit": "gCO2e",
+   "scope": "SCENARIO",
+   "targetActivity": null,
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "violationPolicy": "WARN"
+  },
+  {
+   "id": "c2",
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "threshold": 0.06,
+   "unit": "Wh",
+   "scope": "ACTIVITY",
+   "targetActivity": "syntax_lookup",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "violationPolicy": "DEGRADE"
+  },
+  {
+   "id": "c3",
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "threshold": 0.05,
+   "unit": "Wh",
+   "scope": "INTERACTION",
+   "targetActivity": null,
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "violationPolicy": "WARN"
+  }
+ ],
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

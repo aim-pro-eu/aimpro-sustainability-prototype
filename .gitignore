@@ -1,0 +1,10 @@
+# machine-specific
+.DS_Store
+__pycache__/
+*.pyc
+*.tmp
+# the isolated VS Code profile run_offline.sh creates (user data, extensions, logs)
+vscode-extension/.offline-profile/
+# local preview flags and editor folders
+.vscode/
+.idea/

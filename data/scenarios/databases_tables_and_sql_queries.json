@@ -1,0 +1,61 @@
+{
+ "name": "Databases: tables and SQL queries",
+ "audience": "First-year information systems",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "subject": "Database Management",
+ "activities": [
+  "create_database",
+  "sql_query",
+  "organise_data",
+  "table_design"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.93,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": "sql_query",
+   "threshold": 0.14,
+   "scope": "ACTIVITY",
+   "violationPolicy": "DEGRADE",
+   "id": "c3"
+  }
+ ],
+ "id": "databases_tables_and_sql_queries",
+ "assessmentSpecs": [
+  "AS-SUS-1"
+ ]
+}

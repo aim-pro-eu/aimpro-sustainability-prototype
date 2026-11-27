@@ -1,0 +1,495 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt)",
+ "_note": "Core instances shared by every domain: reference model profiles, composition rules and carbon intensities.",
+ "objects": [
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "REF-SMALL",
+   "name": "reference small model (about 4B parameters)",
+   "sizeClass": "small",
+   "parameterSize": "4B",
+   "inferenceMode": "STREAMING",
+   "baselineEnergyWhPerToken": 2e-05
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "REF-LARGE",
+   "name": "reference large model (above 9B parameters)",
+   "sizeClass": "large",
+   "inferenceMode": "STREAMING",
+   "baselineEnergyWhPerToken": 0.00015
+  },
+  {
+   "_class": "Core::CompositionRule",
+   "id": "CR-ENERGY-SUM",
+   "metricType": "ENERGY",
+   "operator": "SUM",
+   "whenMissing": "FLAG"
+  },
+  {
+   "_class": "Core::CompositionRule",
+   "id": "CR-CO2-SUM",
+   "metricType": "CO2",
+   "operator": "SUM",
+   "whenMissing": "FLAG"
+  },
+  {
+   "_class": "Core::MeasurementInstrument",
+   "id": "MI-IOREPORT",
+   "name": "IOReport energy counters",
+   "kind": "HARDWARE_COUNTER",
+   "scopes": [
+    "SYSTEM"
+   ],
+   "method": "Energy Model counters of the Apple chip (CPU, GPU, memory) read through IOReport before and after the call, without administrator rights; the GPU and memory energy above the idle level is allocated to the call."
+  },
+  {
+   "_class": "Core::MeasurementInstrument",
+   "id": "MI-POWERMETRICS",
+   "name": "powermetrics",
+   "kind": "OS_TELEMETRY",
+   "scopes": [
+    "SYSTEM",
+    "PROCESS"
+   ],
+   "samplePeriodS": 2.0,
+   "method": "Apple's powermetrics, sampled by powermetrics_bridge.py (powerapi-configurator) into a local InfluxDB: whole-machine power, and each process's share by its CPU and GPU time.",
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "store",
+     "value": "InfluxDB on this machine (measurement.json)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::MeasurementInstrument",
+   "id": "MI-ESTIMATE-MODEL",
+   "name": "estimate from duration",
+   "kind": "ESTIMATE",
+   "scopes": [
+    "PROCESS"
+   ],
+   "method": "Duration of the call times the typical power of the model on this device, when the energy counters are not available."
+  },
+  {
+   "_class": "Core::MeasurementInstrument",
+   "id": "MI-ESTIMATE-TOOL",
+   "name": "estimate for an editor tool",
+   "kind": "ESTIMATE",
+   "scopes": [
+    "PROCESS"
+   ],
+   "method": "Duration of the tool call times an assumed 5 W for the editor process."
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "AT",
+   "name": "Austria",
+   "country": "AT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "BE",
+   "name": "Belgium",
+   "country": "BE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "BG",
+   "name": "Bulgaria",
+   "country": "BG"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "CH",
+   "name": "Switzerland",
+   "country": "CH"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "CY",
+   "name": "Cyprus",
+   "country": "CY"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "CZ",
+   "name": "Czechia",
+   "country": "CZ"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "DE",
+   "name": "Germany",
+   "country": "DE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "DK",
+   "name": "Denmark",
+   "country": "DK"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "DK-DK1",
+   "name": "West Denmark",
+   "country": "DK",
+   "parent": "DK"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "DK-DK2",
+   "name": "East Denmark",
+   "country": "DK",
+   "parent": "DK"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "EE",
+   "name": "Estonia",
+   "country": "EE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES",
+   "name": "Spain",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CE",
+   "name": "Ceuta",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-FV",
+   "name": "Fuerteventura",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-GC",
+   "name": "Gran Canaria",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-HI",
+   "name": "El Hierro",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-IG",
+   "name": "Isla de la Gomera",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-LP",
+   "name": "La Palma",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-LZ",
+   "name": "Lanzarote",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-CN-TE",
+   "name": "Tenerife",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-IB-FO",
+   "name": "Formentera",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-IB-IZ",
+   "name": "Ibiza",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-IB-MA",
+   "name": "Mallorca",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-IB-ME",
+   "name": "Menorca",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "ES-ML",
+   "name": "Melilla",
+   "country": "ES"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "FI",
+   "name": "Finland",
+   "country": "FI"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "FR",
+   "name": "France",
+   "country": "FR"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "FR-COR",
+   "name": "Corsica",
+   "country": "FR"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "GB",
+   "name": "Great Britain",
+   "country": "GB"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "GB-NIR",
+   "name": "Northern Ireland",
+   "country": "GB"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "GR",
+   "name": "Greece",
+   "country": "GR"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "HR",
+   "name": "Croatia",
+   "country": "HR"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "HU",
+   "name": "Hungary",
+   "country": "HU"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IE",
+   "name": "Ireland",
+   "country": "IE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IS",
+   "name": "Iceland",
+   "country": "IS"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT",
+   "name": "Italy",
+   "country": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-CA",
+   "name": "Calabria",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-CNO",
+   "name": "Central North Italy",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-CSO",
+   "name": "Central South Italy",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-NO",
+   "name": "North Italy",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-SAR",
+   "name": "Sardinia",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-SIC",
+   "name": "Sicily",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "IT-SO",
+   "name": "South Italy",
+   "country": "IT",
+   "parent": "IT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "LT",
+   "name": "Lithuania",
+   "country": "LT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "LU",
+   "name": "Luxembourg",
+   "country": "LU"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "LV",
+   "name": "Latvia",
+   "country": "LV"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "MT",
+   "name": "Malta",
+   "country": "MT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NL",
+   "name": "Netherlands",
+   "country": "NL"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NO",
+   "name": "Norway",
+   "country": "NO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NO-NO1",
+   "name": "Eastern Norway",
+   "country": "NO",
+   "parent": "NO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NO-NO2",
+   "name": "Southern Norway",
+   "country": "NO",
+   "parent": "NO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NO-NO3",
+   "name": "Central Norway",
+   "country": "NO",
+   "parent": "NO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NO-NO4",
+   "name": "Northern Norway",
+   "country": "NO",
+   "parent": "NO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "NO-NO5",
+   "name": "Western Norway",
+   "country": "NO",
+   "parent": "NO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "PL",
+   "name": "Poland",
+   "country": "PL"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "PT",
+   "name": "Portugal",
+   "country": "PT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "PT-MA",
+   "name": "Madeira",
+   "country": "PT"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "RO",
+   "name": "Romania",
+   "country": "RO"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SE",
+   "name": "Sweden",
+   "country": "SE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SE-SE1",
+   "name": "North Sweden",
+   "country": "SE",
+   "parent": "SE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SE-SE2",
+   "name": "North Central Sweden",
+   "country": "SE",
+   "parent": "SE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SE-SE3",
+   "name": "South Central Sweden",
+   "country": "SE",
+   "parent": "SE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SE-SE4",
+   "name": "South Sweden",
+   "country": "SE",
+   "parent": "SE"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SI",
+   "name": "Slovenia",
+   "country": "SI"
+  },
+  {
+   "_class": "Core::GridZone",
+   "id": "SK",
+   "name": "Slovakia",
+   "country": "SK"
+  }
+ ]
+}

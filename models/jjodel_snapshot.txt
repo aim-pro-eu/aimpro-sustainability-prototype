@@ -1,0 +1,349 @@
+# Snapshot of metamodels in the Jjodel project "AIM Pro" (v2.23, Rev 30.8), read on 2026-11-20.
+# Only the metamodels the assessment and certification agents use. Format:
+#   == Metamodel
+#   [abstract] class Name [extends A, Other::B]
+#     attribute: Type [lower..upper]
+#     <> containment: Type [lower..upper]      -> reference: Type [lower..upper]
+#   enum Name {LIT, LIT}
+# A type written Other::T belongs to another metamodel. "?" marks a type the project does not resolve.
+
+== Competency
+abstract class NamedElement
+  name: EString [1..1]
+  title: EString [1..1]
+  description: EString [0..1]
+class Competency extends NamedElement
+  category: Category [1..1]
+  ksa: EString [1..1]
+  proficiency: EString [1..1]
+  heRelevance: Relevance [0..1]
+  smeRelevance: Relevance [0..1]
+  vetRelevance: Relevance [0..1]
+  sourceFrameworks: EString [1..*]
+enum Category {Digital, Green, Resilience, Deep_tech}
+enum Relevance {Low, Medium, High}
+enum KSA {Knowledge, Skill, Attitude}
+enum Proficiency {Foundational, Intermediate, Advanced}
+
+== Certification Design
+abstract class VersionableElement extends Competency::NamedElement
+  status: Status [1..1]
+  version: EString [1..1]
+  reviewCycle: EDate [0..1]
+class CompetencyCluster extends VersionableElement
+  primaryKSA: Competency::KSA [1..1]
+  proficiency: Competency::Proficiency [1..1]
+  contextPriority: ? [1..1]
+  evidenceTypes: EvidenceTypes [1..*]
+  <> prerequisites: Prerequisite [0..*]
+  -> mandatoryCompetencies: Competency::Competency [0..*]
+  -> optionalCompetencies: Competency::Competency [0..*]
+class Prerequisite extends VersionableElement
+  type: PrerequisiteType [0..1]
+  -> target: CompetencyCluster [1..1]
+class Domain extends Competency::NamedElement
+  <> ownedClusters: CompetencyCluster [1..*]
+class AssessmentBlueprint extends VersionableElement
+  evidenceTypesAllowed: EvidenceTypes [1..*]
+  itemCoverageRules: EString [0..1]
+  passRules: EString [0..1]
+  timingRules: EString [0..1]
+  identifyIntegrityRules: EString [0..1]
+  -> clusterReference: CompetencyCluster [1..*]
+enum PrerequisiteType {Mandatory, Recommended, Co-requisite, Recommended Sequence}
+enum Status {Draft, Approved, Active, Retired, Superseeded}
+enum EvidenceTypes {OBJECTIVE_ITEM_RESPONSE, SCENARIO_CASE_ITEM, RUBRIC_MICROTASK, TOOL_TRACE, REFLECTIVE_LOG, PEER_TEACHER_REVIEW, IDENTITY_INTEGRITY_CHECK}
+
+== Attempt
+abstract class Attempt
+  feedback: EString [0..1]
+class ActivityAttempt extends Attempt
+  asTeacher: EBoolean [0..1]
+class AssessmentAttempt extends Attempt
+  <> exerciseAttempt: ActivityAttempt [1..*]
+
+== aIm
+abstract class Entity
+  id: Identifier [1..1]
+  version: Version [1..1]
+  <> provenance: Provenance [1..1]
+class DomainModel extends Entity
+  name: Text [1..1]
+  scope: Text [1..1]
+  classifications: Text [0..*]
+  -> topics: Topic [1..*]
+  -> outcomes: LearningOutcome [0..*]
+  <> definitions: EntityRef [0..*]
+class Topic extends Entity
+  name: Text [1..1]
+  definition: Text [1..1]
+  -> parentTopics: Topic [0..*]
+  -> relatedTopics: Topic [0..*]
+class LearningOutcome extends Entity
+  statement: Text [1..1]
+  kind: Text [0..1]
+  targetLevel: Text [0..1]
+  -> topics: Topic [1..*]
+  -> achievementRule: RuleDefinition [0..1]
+  -> verificationRule: RuleDefinition [0..1]
+class OutcomeGroup extends Entity
+  name: Text [1..1]
+  -> requiredOutcomes: LearningOutcome [1..*]
+  -> optionalOutcomes: LearningOutcome [0..*]
+class Prerequisite extends Entity
+  kind: PrerequisiteKind [1..1]
+  <> dependent: EntityRef [1..1]
+  <> requiredTarget: EntityRef [1..1]
+  -> satisfactionRule: RuleDefinition [0..1]
+class Strategy extends Entity
+  name: Text [1..1]
+  family: Text [1..1]
+  rationale: Text [1..1]
+  constraints: Text [0..*]
+class LearningDesign extends Entity
+  name: Text [1..1]
+  -> outcomes: LearningOutcome [1..*]
+  -> root: ProcessNode [1..1]
+  -> strategies: Strategy [0..*]
+  -> assessmentSpecs: AssessmentSpecification [0..*]
+class ProcessNode extends Entity
+  name: Text [1..1]
+  kind: ProcessKind [1..1]
+  composition: Composition [0..1]
+  estimatedDuration: Text [0..1]
+  -> outcomes: LearningOutcome [1..*]
+  -> children: ProcessNode [0..*]
+  -> activities: ActivityDefinition [0..*]
+  -> strategies: Strategy [0..*]
+  -> completionRule: RuleDefinition [0..1]
+class ActivityDefinition extends Entity
+  instruction: Text [1..1]
+  intent: Intent [1..1]
+  format: InteractionFormat [1..1]
+  expectedEvidence: EvidenceKind [0..*]
+  -> outcomes: LearningOutcome [1..*]
+  -> resourceRequirements: ResourceRequirement [0..*]
+  -> assessmentSpec: AssessmentSpecification [0..1]
+  -> strategies: Strategy [0..*]
+class ResourceRequirement extends Entity
+  purpose: Text [1..1]
+  constraints: Text [1..*]
+  mandatory: EBoolean [1..1]
+  -> outcomes: LearningOutcome [1..*]
+class Resource extends Entity
+  title: Text [1..1]
+  contentOrLocator: Text [1..1]
+  language: Text [0..1]
+  usageConditions: Text [1..1]
+  -> topics: Topic [1..*]
+  -> outcomes: LearningOutcome [0..*]
+  -> derivedFrom: Resource [0..*]
+class AssessmentSpecification extends Entity
+  allowedEvidence: EvidenceKind [1..*]
+  administrationConstraints: Text [0..*]
+  answerKey: Text [0..1]
+  -> outcomes: LearningOutcome [1..*]
+  -> activities: ActivityDefinition [1..*]
+  -> rubric: Rubric [0..1]
+  -> decisionRule: RuleDefinition [0..1]
+class Rubric extends Entity
+  name: Text [1..1]
+  <> criteria: RubricCriterion [1..*]
+  -> aggregationRule: RuleDefinition [0..1]
+class RuleDefinition extends Entity
+  purpose: Text [1..1]
+  inputs: Text [1..*]
+  condition: Text [1..1]
+  outcome: Text [1..1]
+  unknownBehavior: Text [1..1]
+  approvalRequirement: Text [1..1]
+class PolicySet extends Entity
+  sourceScopes: Text [1..*]
+  approvalConditions: Text [1..*]
+  permissions: Text [1..*]
+  operatingLimits: Text [0..*]
+class AgentSpecialization extends Entity
+  registryName: Identifier [1..1]
+  category: WorkerCategory [1..1]
+  role: WorkerRole [1..1]
+  competenceScope: Text [1..1]
+  skills: Identifier [0..*]
+  constraints: Text [0..*]
+  -> topics: Topic [1..*]
+  <> capabilities: CapabilityGrant [0..*]
+class ExecutionContext extends Entity
+  metamodelVersion: Version [1..1]
+  mode: ContextMode [1..1]
+  status: ContextStatus [1..1]
+  schedule: Text [0..1]
+  -> models: DomainModel [0..*]
+  -> learningDesign: LearningDesign [0..1]
+  -> participants: Participant [1..*]
+  -> policies: PolicySet [1..1]
+  -> resourceBindings: ResourceBinding [0..*]
+  -> learningStates: LearningState [0..*]
+  -> activityOccurrences: ActivityOccurrence [0..*]
+class Participant extends Entity
+  subjectKey: Identifier [1..1]
+  roles: HumanRole [1..*]
+  learningNeeds: Text [0..*]
+  authorizations: Text [0..*]
+class ResourceBinding extends Entity
+  usageScope: Text [1..1]
+  valid: EBoolean [1..1]
+  reviewPayloadKey: Identifier [1..1]
+  -> context: ExecutionContext [1..1]
+  -> resource: Resource [1..1]
+  -> requirement: ResourceRequirement [0..1]
+  -> approvalDecision: HumanDecision [0..1]
+class LearningState extends Entity
+  progress: ProgressStatus [1..1]
+  verification: VerificationStatus [1..1]
+  -> context: ExecutionContext [1..1]
+  -> learner: Participant [1..1]
+  -> outcome: LearningOutcome [1..1]
+  -> basis: Evaluation [0..*]
+class LearningEvidence extends Entity
+  kind: EvidenceKind [1..1]
+  contentOrLocator: Text [1..1]
+  observedAt: Timestamp [1..1]
+  -> context: ExecutionContext [1..1]
+  -> learner: Participant [1..1]
+  -> activity: ActivityDefinition [1..1]
+  -> occurrence: ActivityOccurrence [1..1]
+  -> outcomes: LearningOutcome [1..*]
+class Evaluation extends Entity
+  mode: EvaluationMode [1..1]
+  result: Text [1..1]
+  reviewPayloadKey: Identifier [1..1]
+  -> context: ExecutionContext [1..1]
+  -> evidence: LearningEvidence [1..*]
+  -> specification: AssessmentSpecification [1..1]
+  <> criterionJudgments: CriterionJudgment [0..*]
+  -> assistedBy: AgentSpecialization [0..1]
+  -> humanDecision: HumanDecision [0..1]
+class ChangeProposal extends Entity
+  proposedChange: Text [1..1]
+  justification: Text [1..1]
+  status: ProposalStatus [1..1]
+  baseContextVersion: Version [1..1]
+  reviewPayloadKey: Identifier [1..1]
+  -> context: ExecutionContext [1..1]
+  <> targets: EntityRef [1..*]
+  <> findings: Finding [0..*]
+  -> decision: HumanDecision [0..1]
+  <> candidateDefinitions: EntityRef [0..*]
+class HumanDecision extends Entity
+  decision: DecisionKind [1..1]
+  reason: Text [1..1]
+  decidedAt: Timestamp [1..1]
+  reviewedPayloadKey: Identifier [1..1]
+  coveredPayloadKeys: Identifier [1..*]
+  -> context: ExecutionContext [1..1]
+  -> decider: Participant [1..1]
+  <> target: EntityRef [1..1]
+class TaskPlan extends Entity
+  request: Text [1..1]
+  -> context: ExecutionContext [1..1]
+  -> tasks: WorkerTask [0..*]
+  -> expectedCoverage: LearningOutcome [0..*]
+  <> findings: Finding [0..*]
+class WorkerTask extends Entity
+  stepKey: Identifier [1..1]
+  intent: Intent [1..1]
+  brief: Text [1..1]
+  retrievalNeed: Text [0..1]
+  expectedOutput: OutputKind [1..1]
+  -> specialization: AgentSpecialization [1..1]
+  -> activities: ActivityDefinition [0..*]
+  -> dependsOn: WorkerTask [0..*]
+  <> requiredCapabilities: CapabilityGrant [0..*]
+class TaskResult extends Entity
+  status: TaskStatus [1..1]
+  content: Text [0..1]
+  -> task: WorkerTask [1..1]
+  <> citations: Citation [0..*]
+  -> proposals: ChangeProposal [0..*]
+  <> findings: Finding [0..*]
+  -> coverage: LearningOutcome [0..*]
+class StateChange extends Entity
+  baseVersion: Version [1..1]
+  newVersion: Version [1..1]
+  authorizationBasis: Text [1..1]
+  change: Text [1..1]
+  recordedAt: Timestamp [1..1]
+  -> context: ExecutionContext [1..1]
+  <> cause: EntityRef [1..1]
+class ActivityOccurrence extends Entity
+  attemptKey: Identifier [1..1]
+  status: ActivityStatus [1..1]
+  -> context: ExecutionContext [1..1]
+  -> learner: Participant [1..1]
+  -> activity: ActivityDefinition [1..1]
+  -> processNode: ProcessNode [0..1]
+  -> completionRule: RuleDefinition [0..1]
+  -> evidence: LearningEvidence [0..*]
+class EntityRef
+  type: Text [1..1]
+  id: Identifier [1..1]
+  version: Version [1..1]
+class Provenance
+  origin: ValueOrigin [1..1]
+  sources: Text [0..*]
+  responsible: Text [1..1]
+  rationale: Text [0..1]
+class CapabilityGrant
+  capability: Identifier [1..1]
+  accessPath: AccessPath [1..1]
+  operations: Text [1..*]
+  scope: Text [1..1]
+  purpose: Text [1..1]
+class RubricCriterion
+  key: Identifier [1..1]
+  description: Text [1..1]
+  weight: Number [0..1]
+  -> outcomes: LearningOutcome [1..*]
+  <> levels: RubricLevel [1..*]
+class RubricLevel
+  key: Identifier [1..1]
+  descriptor: Text [1..1]
+  score: Number [0..1]
+class CriterionJudgment
+  criterionKey: Identifier [1..1]
+  levelKey: Identifier [0..1]
+  reason: Text [1..1]
+  -> evidenceRefs: LearningEvidence [1..*]
+class Finding
+  code: Identifier [1..1]
+  target: Text [1..1]
+  severity: FindingSeverity [1..1]
+  reason: Text [1..1]
+  resolution: Text [1..1]
+class Citation
+  locator: Text [0..1]
+  supportedClaim: Text [1..1]
+  -> source: Resource [1..1]
+enum WorkerCategory {TEACHER_TRAINER, CURATOR, EVALUATOR, SOCRATIC}
+enum WorkerRole {TEACHER, TRAINER, CURATOR, EVALUATOR, SOCRATIC}
+enum Intent {EXPLAIN, PRACTICE, CURATE, ASSESS, SOCRATIC_GUIDANCE}
+enum ValueOrigin {CONFIGURATION, GENERATED_PROPOSAL, INITIAL_CONTEXT, HUMAN_DECISION, OBSERVED_EVENT, UNRESOLVED_GAP}
+enum PrerequisiteKind {MANDATORY, RECOMMENDED, CO_REQUISITE, RECOMMENDED_SEQUENCE}
+enum TruthStatus {SATISFIED, NOT_SATISFIED, UNKNOWN}
+enum ProcessKind {PHASE, UNIT}
+enum Composition {SEQUENTIAL, INDEPENDENT}
+enum InteractionFormat {EXPOSITION, GUIDED_DIALOGUE, CHOICE, BINARY_DECISION, MATCHING, SHORT_STRUCTURED, CASE_ANALYSIS, CRITERIA_BASED_PRODUCT}
+enum EvidenceKind {OBJECTIVE_RESPONSE, CASE_RESULT, CRITERIA_BASED_PRODUCT, TOOL_TRACE, REFLECTIVE_RECORD, PEER_REVIEW, INTEGRITY_CHECK}
+enum HumanRole {LEARNER, CONTENT_RESPONSIBLE, ASSESSOR, OBSERVER, ADMINISTRATOR}
+enum ContextMode {PREPARATION, LEARNING}
+enum ContextStatus {DRAFT, ACTIVE, PAUSED, CLOSED}
+enum AccessPath {ORCHESTRATOR_RETRIEVAL, WORKER_TOOL}
+enum ProposalStatus {DRAFT, VALIDATED, AWAITING_DECISION, APPROVED, REJECTED, APPLIED, STALE}
+enum DecisionKind {APPROVE, REJECT, REQUEST_REVISION}
+enum ProgressStatus {NOT_OBSERVED, IN_PROGRESS, ACQUIRED}
+enum VerificationStatus {UNVERIFIED, PENDING_CONFIRMATION, VERIFIED}
+enum EvaluationMode {FORMATIVE, FORMAL}
+enum TaskStatus {PENDING, SUCCEEDED, FAILED, SKIPPED}
+enum OutputKind {EXPLANATION, GUIDED_PRACTICE, SUPPORT_MATERIAL, ASSESSMENT, SOCRATIC_TURN, CHANGE_PROPOSAL}
+enum FindingSeverity {BLOCKING, WARNING, INFORMATION}
+enum ResponseKind {ANSWER, PROPOSAL, CLARIFICATION, PARTIAL_RESULT, FAILURE}
+enum ActivityStatus {NOT_STARTED, IN_PROGRESS, COMPLETED, SKIPPED}

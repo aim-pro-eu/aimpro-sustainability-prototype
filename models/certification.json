@@ -1,0 +1,90 @@
+{
+  "_conformsTo": "Certification Design (Jjodel AIM Pro, Rev 30.8)",
+  "_note": "Illustrative instances written for the prototype: two example clusters and their blueprints, not the P1-P12 Phase-1 clusters agreed with EITCI. Objects are identified by their name (NamedElement has no id). The blueprint's rule attributes are EString; the prototype writes them as 'key = value; ...'. contextPriority has no resolvable type in the project, so a text is used.",
+  "_ruleSyntax": {
+    "itemCoverageRules": "min_evidence_per_competency = n; min_distinct_answers = n",
+    "passRules": "min_positive_share = 0..1; optional_counted = yes|no",
+    "timingRules": "evidence_window_days = n",
+    "identifyIntegrityRules": "same_learner = yes|no; educator_review = required|optional"
+  },
+  "objects": [
+    {
+      "_class": "Certification Design::Domain",
+      "name": "D8",
+      "title": "AI operating models, sustainability and continuous adaptation",
+      "description": "One of the eight Domains of the certification overlay (D2.1, Section 8.2).",
+      "ownedClusters": [
+        {
+          "_class": "Certification Design::CompetencyCluster",
+          "name": "CL-SUS-1",
+          "title": "Sustainable everyday use of generative AI",
+          "description": "Chooses a model that is sufficient for the task and does without AI where a simpler source answers the question.",
+          "status": "Active",
+          "version": "0.1",
+          "reviewCycle": "2027-06-30",
+          "primaryKSA": "Skill",
+          "proficiency": "Foundational",
+          "contextPriority": "VET high; HE medium; SME medium",
+          "evidenceTypes": ["TOOL_TRACE", "REFLECTIVE_LOG", "PEER_TEACHER_REVIEW"],
+          "prerequisites": [],
+          "mandatoryCompetencies": ["G03", "G23"],
+          "optionalCompetencies": ["G06", "G01"]
+        },
+        {
+          "_class": "Certification Design::CompetencyCluster",
+          "name": "CL-SUS-2",
+          "title": "Measuring and explaining the footprint of AI use",
+          "description": "Reads how a footprint figure was obtained and explains the footprint of a session to others.",
+          "status": "Active",
+          "version": "0.1",
+          "reviewCycle": "2027-06-30",
+          "primaryKSA": "Knowledge",
+          "proficiency": "Intermediate",
+          "contextPriority": "HE high; SME medium; VET medium",
+          "evidenceTypes": ["TOOL_TRACE", "REFLECTIVE_LOG", "PEER_TEACHER_REVIEW"],
+          "prerequisites": [
+            {
+              "_class": "Certification Design::Prerequisite",
+              "name": "PR-SUS-2-1",
+              "title": "CL-SUS-1 before CL-SUS-2",
+              "status": "Active",
+              "version": "0.1",
+              "type": "Mandatory",
+              "target": "CL-SUS-1"
+            }
+          ],
+          "mandatoryCompetencies": ["G06", "G01"],
+          "optionalCompetencies": []
+        }
+      ]
+    },
+    {
+      "_class": "Certification Design::AssessmentBlueprint",
+      "name": "BP-SUS-1",
+      "title": "Model choice and sobriety in a lab session",
+      "description": "Tool trace of the learner's answers and a short written reflection, then an educator's review.",
+      "status": "Active",
+      "version": "0.1",
+      "evidenceTypesAllowed": ["TOOL_TRACE", "REFLECTIVE_LOG", "PEER_TEACHER_REVIEW"],
+      "itemCoverageRules": "min_evidence_per_competency = 2; min_distinct_answers = 2",
+      "passRules": "min_positive_share = 0.6; optional_counted = no",
+      "timingRules": "evidence_window_days = 30",
+      "identifyIntegrityRules": "same_learner = yes; educator_review = required",
+      "clusterReference": ["CL-SUS-1"]
+    },
+    {
+      "_class": "Certification Design::AssessmentBlueprint",
+      "name": "BP-SUS-2",
+      "title": "Explaining a session footprint",
+      "description": "Tool trace of opened provenance and a written explanation of the session footprint, then an educator's review.",
+      "status": "Active",
+      "version": "0.1",
+      "evidenceTypesAllowed": ["TOOL_TRACE", "REFLECTIVE_LOG", "PEER_TEACHER_REVIEW"],
+      "itemCoverageRules": "min_evidence_per_competency = 1; min_distinct_answers = 1",
+      "passRules": "min_positive_share = 0.6; optional_counted = no",
+      "timingRules": "evidence_window_days = 30",
+      "identifyIntegrityRules": "same_learner = yes; educator_review = required",
+      "clusterReference": ["CL-SUS-2"]
+    }
+  ]
+}

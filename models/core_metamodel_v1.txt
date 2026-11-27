@@ -1,0 +1,197 @@
+# Generic core metamodel for sustainability-aware AI calls, and the AIM-PRO extension.
+# Same format as jjodel_snapshot.txt. The core holds no AI literacy concept; AIM-PRO adds them in == AIMPRO.
+# Sustainability classes and literals follow the Jjodel Sustainability metamodel (AIM Pro, Rev 30.8), with
+# the changes marked "core:" below.
+
+== Core
+abstract class Activity
+  id: EString [1..1]
+  startedAt: EDate [1..1]
+  -> type: ActivityType [1..1]
+  <> events: ActivityEvent [0..*]
+  <> observations: Observation [0..*]
+  -> constraints: SustainabilityConstraint [0..*]
+  -> calls: Request [0..*]
+class ActivityType
+  id: EString [1..1]
+  name: EString [1..1]
+  description: EString [0..1]
+  examples: EString [0..*]
+  expectedRequests: EInt [0..1]
+  expectedOutputTokens: EInt [0..1]
+  nonAIAlternative: EString [0..1]
+  -> sufficientModel: AIModelProfile [0..1]
+  -> serves: Objective [0..*]
+class ActivityEvent
+  id: EString [1..1]
+  kind: EString [1..1]
+  time: EDate [1..1]
+  -> about: Request [0..1]
+class Objective
+  id: EString [1..1]
+  name: EString [1..1]
+  category: EString [0..1]
+  <> definedBy: ExternalRef [0..*]
+class ExternalRef
+  metamodel: EString [1..1]
+  type: EString [1..1]
+  id: EString [1..1]
+  version: EString [0..1]
+class ObservationRule
+  id: EString [1..1]
+  condition: EString [1..1]
+  positive: EBoolean [1..1]
+  message: EString [1..1]
+  -> evidences: Objective [1..1]
+  -> appliesTo: ActivityType [0..*]
+class Observation
+  id: EString [1..1]
+  positive: EBoolean [1..1]
+  text: EString [1..1]
+  time: EDate [1..1]
+  -> by: ObservationRule [1..1]
+  -> about: Request [0..1]
+  -> on: ActivityEvent [0..1]
+class SustainabilityConstraint
+  id: EString [1..1]
+  metricType: EMetricKind [1..1]
+  operator: EConstraintOp [1..1]
+  threshold: EDouble [1..1]
+  scope: EConstraintScope [1..1]
+  violationPolicy: EViolationPolicy [1..1]
+  aggregation: Aggregation [0..1]
+  -> targetType: ActivityType [0..1]
+class ConstraintViolation
+  id: EString [1..1]
+  phase: EString [1..1]
+  value: EDouble [0..1]
+  time: EDate [1..1]
+  policyApplied: EViolationPolicy [1..1]
+  note: EString [0..1]
+  -> constraint: SustainabilityConstraint [1..1]
+  -> request: Request [1..1]
+abstract class Request
+  id: EString [1..1]
+  parentId: EString [0..1]
+  issuedAt: EDate [1..1]
+  input: EString [0..1]
+  <> returns: Response [0..1]
+class ModelCall extends Request
+  purpose: EString [0..1]
+  promptTokens: EInt [0..1]
+  outputTokens: EInt [0..1]
+  -> model: AIModelProfile [1..1]
+  -> uses: ToolCall [0..*]
+class ToolCall extends Request
+  toolName: EString [1..1]
+class Workflow extends Request
+  mode: ExecutionMode [1..1]
+  <> steps: Request [1..*]
+  -> rules: CompositionRule [0..*]
+class CompositionRule
+  id: EString [1..1]
+  metricType: EMetricKind [1..1]
+  operator: Aggregation [1..1]
+  whenMissing: MissingPolicy [1..1]
+class AIModelProfile
+  id: EString [1..1]
+  name: EString [1..1]
+  sizeClass: EString [0..1]
+  parameterSize: EString [0..1]
+  inferenceMode: EInferenceMode [0..1]
+  baselineEnergyWhPerToken: EDouble [0..1]
+  -> runsOn: DeviceContext [0..1]
+class Response
+  result: EString [0..1]
+  <> consumption: Consumption [1..1]
+class Consumption
+  id: EString [1..1]
+  <> metrics: SustainabilityMetric [0..*]
+  -> parts: Consumption [0..*]
+abstract class SustainabilityMetric
+  id: EString [1..1]
+  name: EString [0..1]
+  unit: EString [0..1]
+  value: EDouble [1..1]
+  confidence: EAssessmentMode [1..1]
+  source: EString [0..1]
+  startTime: EDate [0..1]
+  endTime: EDate [0..1]
+# core: corroborates added. A second measurement of the same call by another source points to the metric it
+# corroborates; compositions and totals use only the metric that corroborates nothing.
+class EnergyConsumptionMetric extends SustainabilityMetric
+  scope: EMeasurementScope [0..1]
+  measurementSource: EMeasurementSource [0..1]
+  baselineSubtracted: EBoolean [0..1]
+  allocationRule: EString [0..1]
+  -> measuredOn: DeviceContext [1..1]
+  -> corroborates: EnergyConsumptionMetric [0..1]
+class CO2EmissionMetric extends SustainabilityMetric
+  -> derivedFrom: EnergyConsumptionMetric [1..1]
+  -> usingIntensity: CarbonIntensity [1..1]
+class HardwareEfficiencyMetric extends SustainabilityMetric
+  cpuUtilPct: EDouble [0..1]
+  gpuUtilPct: EDouble [0..1]
+  memoryMb: EDouble [0..1]
+  networkMb: EDouble [0..1]
+class DeviceContext
+  id: EString [1..1]
+  deviceType: EDeviceType [0..1]
+  cpuClass: EString [0..1]
+  gpuClass: EString [0..1]
+  ramGb: EDouble [0..1]
+  locationRegion: EString [0..1]
+  supportsRAPL: EBoolean [0..1]
+  supportsGPUEnergy: EBoolean [0..1]
+class CarbonIntensity
+  id: EString [1..1]
+  region: EString [1..1]
+  validFrom: EDate [0..1]
+  validTo: EDate [0..1]
+  gCO2PerKWh: EDouble [1..1]
+  source: EString [0..1]
+enum EAssessmentMode {ESTIMATED, MEASURED, HYBRID}
+enum EMetricKind {ENERGY, CO2, HARDWARE_EFFICIENCY}
+enum EConstraintOp {LT, LE, EQ, GE, GT}
+# core: SCENARIO (an AI literacy term) replaced by REQUEST and WORKFLOW
+enum EConstraintScope {ACTIVITY, REQUEST, WORKFLOW, SESSION}
+enum EViolationPolicy {WARN, BLOCK, SUBSTITUTE, DEGRADE}
+enum EInferenceMode {SINGLE, BATCH, STREAMING}
+enum EMeasurementScope {SYSTEM, HOST, PROCESS, CONTAINER, SESSION, ACTIVITY}
+# core: IOREPORT (Apple chip counters), POWERMETRICS (Apple's power tool, read from a time-series store) and ESTIMATE added
+enum EMeasurementSource {RAPL, IOREPORT, POWERMETRICS, PROCESS_LEVEL, EXTERNAL, ESTIMATE}
+enum EDeviceType {LAPTOP, DESKTOP, SERVER, CLOUD_VM, MOBILE, EDGE, CONTAINER_HOST}
+enum ExecutionMode {SEQUENTIAL, PARALLEL}
+enum Aggregation {SUM, MAX, MIN, AVG}
+enum MissingPolicy {ESTIMATE, FLAG, IGNORE}
+
+== AIMPRO
+class LearningSession
+  id: EString [1..1]
+  learner: EString [1..1]
+  scenario: EString [1..1]
+  startedAt: EDate [1..1]
+  -> device: Core::DeviceContext [1..1]
+  -> intensity: Core::CarbonIntensity [1..1]
+  -> objectives: Core::Objective [0..*]
+  -> activities: Core::Activity [0..*]
+class LearningActivity extends Core::Activity
+  learner: EString [1..1]
+class LearningConstraint extends Core::SustainabilityConstraint
+  role: EConsumerRole [0..1]
+enum EConsumerRole {LEARNER, EDUCATOR, AGENT, ANY}
+
+== CODING
+class CodingSession
+  id: EString [1..1]
+  developer: EString [1..1]
+  workspace: EString [0..1]
+  startedAt: EDate [1..1]
+  -> device: Core::DeviceContext [1..1]
+  -> intensity: Core::CarbonIntensity [1..1]
+  -> objectives: Core::Objective [0..*]
+  -> activities: Core::Activity [0..*]
+class CodingActivity extends Core::Activity
+  command: EString [1..1]
+  file: EString [0..1]
+  language: EString [0..1]

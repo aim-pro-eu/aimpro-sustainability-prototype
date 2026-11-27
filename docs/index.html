@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIM-PRO scenarios</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1>Scenarios</h1>
+  <p class="lede">An educator describes a scenario and its limits; learners work in it with a local model. Every interaction is
+  added to an instance of the Sustainability metamodel, and each page is derived from those instances.</p></div>
+  <div class="actions"><a class="button primary" href="teacher.html">New scenario</a></div>
+</div>
+
+<div class="home">
+<div class="scrollx">
+<table class="ledger">
+  <thead><tr><th>Scenario</th><th class="r">Sessions</th><th class="r">Answers</th><th class="r">Energy measured</th>
+    <th class="r">Sessions over a limit</th><th>Last used</th><th>Open</th></tr></thead>
+  <tbody id="rows"><tr class="empty"><td colspan="7">Loading the scenarios…</td></tr></tbody>
+</table>
+</div>
+<aside class="aside">
+  <h2>On this machine</h2>
+  <dl id="env"><dd>Reading the machine setup…</dd></dl>
+</aside>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar('index.html'));
+const day = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+(async () => {
+  let scs, meta;
+  try { [scs, meta] = await Promise.all([api('/api/scenarios'), api('/api/meta')]); }
+  catch (e) { $('#rows').replaceChildren(el('tr', { class: 'empty' }, el('td', { colspan: 7 }, 'The server did not answer. Is server.py running?'))); return; }
+  const views = await Promise.all(scs.map(s => api('/api/class/' + s.id).catch(() => null)));
+  $('#rows').replaceChildren(...scs.map((s, k) => {
+    const v = views[k] || {}, r = v.rows || { interactions: [], violations: [] };
+    const answers = r.interactions.filter(i => !i.blocked);
+    const over = new Set(r.violations.map(x => x.session)).size;
+    const last = answers.map(i => i.time).sort().pop();
+    return el('tr', {},
+      el('td', {}, el('div', { class: 'name' }, s.name), el('div', { class: 'small' },
+        `${s.audience || 'No audience given'} · ${s.activities.length} activities · ${s.constraints.length} limits · region ${s.region}`)),
+      el('td', { class: 'r' }, String(v.sessions || 0)),
+      el('td', { class: 'r' }, String(answers.length)),
+      el('td', { class: 'r' }, answers.length ? fmtWh(v.totalWh) : ''),
+      el('td', { class: 'r' + (over ? ' bad' : '') }, v.sessions ? `${over} of ${v.sessions}` : ''),
+      el('td', {}, day(last)),
+      el('td', { class: 'open' }, el('a', { href: 'teacher.html?scenario=' + s.id }, 'Sheet'),
+        el('a', { href: 'class.html?scenario=' + s.id }, 'Class results'), el('a', { href: 'student.html?scenario=' + s.id }, 'Learner')));
+  }));
+  if (!scs.length) $('#rows').replaceChildren(el('tr', { class: 'empty' }, el('td', { colspan: 7 }, 'No scenario yet. ', el('a', { href: 'teacher.html' }, 'Describe the first one'), '.')));
+
+  const item = (t, d) => [el('dt', {}, t), el('dd', {}, d)];
+  $('#env').replaceChildren(
+    ...item('Language models', meta.models.map(m => `${m.name}, ${m.parameterSize}, ${m.sizeClass}${m.installed ? '' : ', not installed'}`).join('; ') || 'None found. Is Ollama running?'),
+    ...item('Electricity Maps', (() => { const g = meta.hourlyGrid || {};
+      if (!g.configured) return `Not connected${g.reason ? ' (' + g.reason + ')' : ''}: calls get no CO2 until it is.`;
+      return `Cached zones: ${g.zones.join(', ') || 'none yet'}. ${g.priced} figures priced or updated since the server started${g.lastPass ? ', last check ' + g.lastPass.slice(11, 16) : ''}.` + (g.lastError ? ' Last problem: ' + g.lastError : ''); })()),
+    ...item('Second energy source', (() => { const x = meta.secondSource || {};
+      if (!x.configured) return 'None configured (measurement.json).';
+      if (!x.reachable) return `${x.label}: the store does not answer${x.reason ? ' (' + x.reason + ')' : ''}.`;
+      const age = x.lastSampleAgeS, c = x.calls || {};
+      return `${x.label}, read from the local InfluxDB of powerapi-configurator. ` + (age == null ? 'No sample in the last 6 hours: the bridge is not running.' :
+        age < 30 ? `Running, last sample ${Math.round(age)} s ago.` : `Not running: last sample ${Math.round(age / 60)} min ago.`) +
+        ` ${c.added || 0} calls measured twice; ${c['no-samples'] || 0} without samples.`; })()),
+    ...item('Energy measurement', meta.power.available
+      ? `Energy counters of the chip (CPU, GPU, memory), read without administrator rights. Idle level of GPU and memory: ${meta.power.idleW != null ? meta.power.idleW.toFixed(1) + ' W' : 'being sampled'}.`
+      : 'No energy counters here, so energy is estimated from duration.'),
+    ...item('Activity recognition', meta.intent.method),
+    ...item('Carbon intensity', `${meta.catalogue.gridZones.length} European grid zones of Electricity Maps; each call is priced with the intensity of its hour, lifecycle emission factors. Calls are priced offline from a local cache, which a separate step keeps up to date.`));
+})();
+</script>
+</body>
+</html>

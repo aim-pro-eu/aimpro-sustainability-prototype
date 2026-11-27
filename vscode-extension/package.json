@@ -1,0 +1,111 @@
+{
+  "name": "aimpro-sustainable-agent",
+  "displayName": "Sustainability-aware coding agent (AIM-PRO prototype)",
+  "description": "A small coding agent whose model and tool calls go through the AIM-PRO gateway; every call returns its result and its consumption.",
+  "version": "0.1.0",
+  "publisher": "aimpro-prototype",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "aimproAgent.menu",
+        "title": "Coding agent: choose a task",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.explain",
+        "title": "Coding agent: explain the selection",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.writeTests",
+        "title": "Coding agent: write tests for the selection",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.fix",
+        "title": "Coding agent: fix the reported problems",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.refactor",
+        "title": "Coding agent: refactor the selection",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.format",
+        "title": "Coding agent: format the selection",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.openSession",
+        "title": "Coding agent: open this session's model",
+        "category": "AIM-PRO"
+      },
+      {
+        "command": "aimproAgent.openChat",
+        "title": "Coding agent: open the chat",
+        "category": "AIM-PRO"
+      }
+    ],
+    "configuration": {
+      "title": "AIM-PRO coding agent",
+      "properties": {
+        "aimproAgent.gatewayUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8770",
+          "description": "Address of the AIM-PRO gateway."
+        },
+        "aimproAgent.smallModel": {
+          "type": "string",
+          "default": "gemma3:4b",
+          "description": "Local model used where a small model is enough."
+        },
+        "aimproAgent.largeModel": {
+          "type": "string",
+          "default": "qwen3.8:latest",
+          "description": "Local model used where a large model is needed."
+        },
+        "aimproAgent.developer": {
+          "type": "string",
+          "default": "developer-1",
+          "description": "Pseudonym recorded with the session."
+        },
+        "aimproAgent.region": {
+          "type": "string",
+          "default": "FR",
+          "description": "Electricity grid zone the machine draws from, as an Electricity Maps zone code (FR, DE, PL, IT-NO, SE-SE3, ...). CO2 is energy times the zone's carbon intensity for the hour of each call, read by the gateway from its local cache. Changing it starts a new session."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aimproAgent",
+          "title": "AIM-PRO agent",
+          "icon": "media/agent.svg"
+        }
+      ]
+    },
+    "views": {
+      "aimproAgent": [
+        {
+          "type": "webview",
+          "id": "aimproAgent.chat",
+          "name": "Chat (offline)"
+        }
+      ]
+    }
+  }
+}

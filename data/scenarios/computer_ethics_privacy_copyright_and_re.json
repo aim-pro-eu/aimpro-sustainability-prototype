@@ -1,0 +1,46 @@
+{
+ "name": "Computer ethics: privacy, copyright and responsible use",
+ "audience": "Upper secondary, all students",
+ "durationMin": 60,
+ "region": "FR",
+ "tutorStyle": "direct",
+ "subject": "Computer Ethics",
+ "activities": [
+  "privacy_debate",
+  "copyright_discussion",
+  "cyberbullying",
+  "responsible_tech"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G06",
+  "G01"
+ ],
+ "constraints": [
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.69,
+   "scope": "SCENARIO",
+   "violationPolicy": "WARN",
+   "id": "c1"
+  },
+  {
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "unit": "Wh",
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "targetActivity": null,
+   "threshold": 0.05,
+   "scope": "INTERACTION",
+   "violationPolicy": "WARN",
+   "id": "c2"
+  }
+ ],
+ "id": "computer_ethics_privacy_copyright_and_re"
+}
