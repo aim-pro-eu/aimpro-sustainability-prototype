@@ -27,8 +27,495 @@
   ],
   "competencies": [
     {
+      "id": "D01",
+      "name": "AI Concept Understanding",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "OECD",
+        "UNESCO",
+        "L&M"
+      ],
+      "description": "Comprehend what AI is, its types, and how it differs from traditional software",
+      "greenComp": []
+    },
+    {
+      "id": "D02",
+      "name": "Machine Learning Fundamentals",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "OECD",
+        "L&M"
+      ],
+      "description": "Understand supervised, unsupervised, and reinforcement learning paradigms",
+      "greenComp": []
+    },
+    {
+      "id": "D03",
+      "name": "Data Literacy for AI",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "OECD",
+        "UNESCO"
+      ],
+      "description": "Collect, curate, label, and evaluate data quality for AI training",
+      "greenComp": []
+    },
+    {
+      "id": "D04",
+      "name": "AI Interaction & Prompting",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigPromise"
+      ],
+      "description": "Effectively interact with AI systems through prompt engineering",
+      "greenComp": []
+    },
+    {
+      "id": "D05",
+      "name": "AI Output Evaluation",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigComp",
+        "UNESCO"
+      ],
+      "description": "Critically assess AI-generated content for accuracy, bias, and reliability",
+      "greenComp": []
+    },
+    {
+      "id": "D06",
+      "name": "Algorithmic Thinking",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigPromise",
+        "L&M"
+      ],
+      "description": "Decompose problems into steps suitable for AI-assisted solutions",
+      "greenComp": []
+    },
+    {
+      "id": "D07",
+      "name": "AI-Augmented Decision Making",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigComp"
+      ],
+      "description": "Integrate AI insights with human judgment for informed decisions",
+      "greenComp": []
+    },
+    {
+      "id": "D08",
+      "name": "Generative AI Literacy",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "AIM-PRO"
+      ],
+      "description": "Understand capabilities and limitations of generative AI models",
+      "greenComp": []
+    },
+    {
+      "id": "D09",
+      "name": "AI Tools Selection",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigComp"
+      ],
+      "description": "Identify and select appropriate AI tools for specific tasks",
+      "greenComp": []
+    },
+    {
+      "id": "D10",
+      "name": "Human-AI Collaboration",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigPromise"
+      ],
+      "description": "Distribute tasks between humans and AI based on respective strengths",
+      "greenComp": []
+    },
+    {
+      "id": "D11",
+      "name": "Digital Content Co-creation",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigComp"
+      ],
+      "description": "Collaborate with AI to produce and enhance digital content",
+      "greenComp": []
+    },
+    {
+      "id": "D12",
+      "name": "AI System Transparency",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "EU AI Act"
+      ],
+      "description": "Evaluate explainability and transparency of AI systems",
+      "greenComp": []
+    },
+    {
+      "id": "D13",
+      "name": "NLP Awareness",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "L&M",
+        "UNESCO"
+      ],
+      "description": "Understand how AI processes and generates human language",
+      "greenComp": []
+    },
+    {
+      "id": "D14",
+      "name": "Computer Vision Awareness",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "L&M",
+        "UNESCO"
+      ],
+      "description": "Recognize AI applications in image recognition and generation",
+      "greenComp": []
+    },
+    {
+      "id": "D15",
+      "name": "AI & Information Verification",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "OECD"
+      ],
+      "description": "Use AI and critical thinking to detect mis/disinformation",
+      "greenComp": []
+    },
+    {
+      "id": "D16",
+      "name": "Data Privacy in AI Contexts",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "EU AI Act"
+      ],
+      "description": "Apply data protection principles when using AI systems",
+      "greenComp": []
+    },
+    {
+      "id": "D17",
+      "name": "AI Safety & Security",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "EU AI Act"
+      ],
+      "description": "Recognize cybersecurity risks associated with AI deployment",
+      "greenComp": []
+    },
+    {
+      "id": "D18",
+      "name": "AI & Accessibility",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "DigComp"
+      ],
+      "description": "Leverage AI for inclusive and accessible digital experiences",
+      "greenComp": []
+    },
+    {
+      "id": "D19",
+      "name": "AI Regulatory Awareness",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EU AI Act",
+        "AIM-PRO"
+      ],
+      "description": "Understand EU AI Act risk classification and compliance",
+      "greenComp": []
+    },
+    {
+      "id": "D21",
+      "name": "AI-Enhanced Communication",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "OECD"
+      ],
+      "description": "Use AI to improve communication across languages and formats",
+      "greenComp": []
+    },
+    {
+      "id": "D22",
+      "name": "Responsible AI Use Mindset",
+      "category": "Digital",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "OECD",
+        "DigComp"
+      ],
+      "description": "Adopt human-centered approach prioritizing ethics in AI usage",
+      "greenComp": []
+    },
+    {
+      "id": "D23",
+      "name": "AI Workflow Integration",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "AIM-PRO"
+      ],
+      "description": "Embed AI tools into professional and educational workflows",
+      "greenComp": []
+    },
+    {
+      "id": "D24",
+      "name": "AI Impact Assessment",
+      "category": "Digital",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "DigComp",
+        "OECD"
+      ],
+      "description": "Evaluate societal, economic, and personal impact of AI",
+      "greenComp": []
+    },
+    {
+      "id": "D25",
+      "name": "AI & Creative Problem Solving",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "DigPromise"
+      ],
+      "description": "Apply AI as a catalyst for innovative approaches to problems",
+      "greenComp": []
+    },
+    {
+      "id": "D26",
+      "name": "AI-Assisted Coding",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "USAL v3.1 / extended feedback"
+      ],
+      "description": "Use AI coding assistants appropriately to generate, review, explain or adapt code while applying verification and guardrails.",
+      "greenComp": []
+    },
+    {
+      "id": "D27",
+      "name": "Working with AI Agents",
+      "category": "Digital",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "USAL v3.1 / extended feedback"
+      ],
+      "description": "Work with agentic AI systems by understanding goals, tools, handoffs, traces, limitations and human oversight requirements.",
+      "greenComp": []
+    },
+    {
       "id": "G01",
       "name": "AI Environmental Footprint",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "DigComp",
+        "AIM-PRO"
+      ],
+      "description": "Understand energy consumption and carbon emissions of AI",
       "greenComp": [
         {
           "competence": "1.3 Promoting nature",
@@ -60,8 +547,39 @@
       "mappingStatus": "proposed"
     },
     {
+      "id": "G02",
+      "name": "Green Computing Principles",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Apply energy-efficient computing in AI activities",
+      "greenComp": []
+    },
+    {
       "id": "G03",
       "name": "Sustainable AI Model Selection",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO",
+        "GreenComp"
+      ],
+      "description": "Choose AI models that minimize environmental impact",
       "greenComp": [
         {
           "competence": "4.3 Individual initiative",
@@ -89,8 +607,57 @@
       "mappingStatus": "proposed"
     },
     {
+      "id": "G04",
+      "name": "AI Lifecycle Sustainability",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Assess environmental impact across full AI lifecycle",
+      "greenComp": []
+    },
+    {
+      "id": "G05",
+      "name": "Green Software for AI",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "Green SW Foundation",
+        "AIM-PRO"
+      ],
+      "description": "Apply green software development principles to AI apps",
+      "greenComp": []
+    },
+    {
       "id": "G06",
       "name": "Carbon Footprint Measurement",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Measure and report carbon emissions from AI usage",
       "greenComp": [
         {
           "competence": "2.2 Critical thinking",
@@ -119,8 +686,302 @@
       "mappingStatus": "proposed"
     },
     {
+      "id": "G07",
+      "name": "Renewable Energy for AI",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp"
+      ],
+      "description": "Understand role of renewable energy in AI infrastructure",
+      "greenComp": []
+    },
+    {
+      "id": "G08",
+      "name": "Model Compression & Optimization",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Apply pruning, quantization, distillation to reduce resources",
+      "greenComp": []
+    },
+    {
+      "id": "G09",
+      "name": "Eco-friendly Data Management",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "GreenComp"
+      ],
+      "description": "Implement sustainable data storage and processing practices",
+      "greenComp": []
+    },
+    {
+      "id": "G10",
+      "name": "AI for Environmental Monitoring",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Use AI tools to monitor environmental challenges",
+      "greenComp": []
+    },
+    {
+      "id": "G11",
+      "name": "E-waste & Hardware Lifecycle",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "GreenComp"
+      ],
+      "description": "Understand environmental impact of device manufacturing/disposal",
+      "greenComp": []
+    },
+    {
+      "id": "G12",
+      "name": "Sustainable Digital Practices",
+      "category": "Green",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "GreenComp"
+      ],
+      "description": "Adopt daily digital behaviors reducing environmental impact",
+      "greenComp": []
+    },
+    {
+      "id": "G13",
+      "name": "GreenComp Alignment",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Connect AI sustainability to EU GreenComp framework",
+      "greenComp": []
+    },
+    {
+      "id": "G14",
+      "name": "Circular Economy & AI",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Leverage AI to support circular economy principles",
+      "greenComp": []
+    },
+    {
+      "id": "G15",
+      "name": "AI-Driven Energy Optimization",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Use AI for energy management in organizations",
+      "greenComp": []
+    },
+    {
+      "id": "G16",
+      "name": "Sustainability Impact Reporting",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Communicate AI sustainability impact through reports",
+      "greenComp": []
+    },
+    {
+      "id": "G17",
+      "name": "Green AI Advocacy",
+      "category": "Green",
+      "ksa": "Attitude",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp"
+      ],
+      "description": "Promote sustainable AI practices in communities",
+      "greenComp": []
+    },
+    {
+      "id": "G18",
+      "name": "Responsible Cloud Computing",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO",
+        "GreenComp"
+      ],
+      "description": "Select cloud services based on sustainability criteria",
+      "greenComp": []
+    },
+    {
+      "id": "G19",
+      "name": "Environmental Ethics in AI",
+      "category": "Green",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "UNESCO"
+      ],
+      "description": "Integrate environmental considerations into AI ethics",
+      "greenComp": []
+    },
+    {
+      "id": "G20",
+      "name": "AI & Climate Action",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "GreenComp"
+      ],
+      "description": "Understand AI contribution to climate mitigation/adaptation",
+      "greenComp": []
+    },
+    {
+      "id": "G21",
+      "name": "Sustainable AI Procurement",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Low",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Evaluate AI vendors using sustainability criteria",
+      "greenComp": []
+    },
+    {
+      "id": "G22",
+      "name": "Low-Carbon AI Deployment",
+      "category": "Green",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Low",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Design AI deployment strategies minimizing emissions",
+      "greenComp": []
+    },
+    {
       "id": "G23",
       "name": "Digital Sobriety",
+      "category": "Green",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "DigComp"
+      ],
+      "description": "Practice intentional and minimal use of digital resources",
       "greenComp": [
         {
           "competence": "4.3 Individual initiative",
@@ -161,6 +1022,972 @@
         }
       ],
       "mappingStatus": "proposed"
+    },
+    {
+      "id": "G24",
+      "name": "AI & Biodiversity",
+      "category": "Green",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "GreenComp"
+      ],
+      "description": "Explore AI applications for biodiversity conservation",
+      "greenComp": []
+    },
+    {
+      "id": "G25",
+      "name": "Green AI Innovation Mindset",
+      "category": "Green",
+      "ksa": "Attitude",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "GreenComp",
+        "AIM-PRO"
+      ],
+      "description": "Cultivate disposition toward eco-conscious AI solutions",
+      "greenComp": []
+    },
+    {
+      "id": "R01",
+      "name": "AI-Enhanced Opportunity Recognition",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Use AI to identify business and professional opportunities",
+      "greenComp": []
+    },
+    {
+      "id": "R02",
+      "name": "Adaptive AI Strategy",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Adjust professional strategies in response to AI-driven changes",
+      "greenComp": []
+    },
+    {
+      "id": "R03",
+      "name": "AI-Informed Risk Assessment",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Leverage AI for data-driven risk identification",
+      "greenComp": []
+    },
+    {
+      "id": "R04",
+      "name": "Entrepreneurial Mindset with AI",
+      "category": "Resilience",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp"
+      ],
+      "description": "Combine entrepreneurial thinking with AI for innovation",
+      "greenComp": []
+    },
+    {
+      "id": "R05",
+      "name": "AI Change Management",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Lead organizational transitions involving AI adoption",
+      "greenComp": []
+    },
+    {
+      "id": "R06",
+      "name": "Post-Crisis AI Recovery",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Low",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Employ AI insights for recovery after disruptions",
+      "greenComp": []
+    },
+    {
+      "id": "R07",
+      "name": "AI-Powered Business Modeling",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Use AI to create, test, and refine business models",
+      "greenComp": []
+    },
+    {
+      "id": "R08",
+      "name": "Digital Transformation Leadership",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Guide teams through AI-driven digital transformation",
+      "greenComp": []
+    },
+    {
+      "id": "R09",
+      "name": "Growth Mindset for AI Era",
+      "category": "Resilience",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "DigComp",
+        "UNESCO"
+      ],
+      "description": "Embrace continuous learning in evolving AI landscapes",
+      "greenComp": []
+    },
+    {
+      "id": "R10",
+      "name": "AI & Innovation Management",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Low",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Manage innovation processes integrating AI",
+      "greenComp": []
+    },
+    {
+      "id": "R11",
+      "name": "Collaborative AI Problem Solving",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "OECD",
+        "EntreComp"
+      ],
+      "description": "Engage cross-functional teams to solve problems with AI",
+      "greenComp": []
+    },
+    {
+      "id": "R12",
+      "name": "EntreComp-AI Alignment",
+      "category": "Resilience",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Map AI competencies to EU EntreComp framework",
+      "greenComp": []
+    },
+    {
+      "id": "R13",
+      "name": "AI Market Analysis",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Use AI for market research, competitor analysis, trends",
+      "greenComp": []
+    },
+    {
+      "id": "R14",
+      "name": "Resilience Through Automation",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Low",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Identify processes for AI automation to build resilience",
+      "greenComp": []
+    },
+    {
+      "id": "R15",
+      "name": "AI Ethics in Entrepreneurship",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "UNESCO"
+      ],
+      "description": "Apply ethical frameworks in commercial AI deployment",
+      "greenComp": []
+    },
+    {
+      "id": "R16",
+      "name": "AI Value Proposition Design",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Low",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Create value propositions leveraging AI capabilities",
+      "greenComp": []
+    },
+    {
+      "id": "R17",
+      "name": "Psychological Resilience",
+      "category": "Resilience",
+      "ksa": "Attitude",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Develop coping for professional changes caused by AI",
+      "greenComp": []
+    },
+    {
+      "id": "R18",
+      "name": "AI-Supported Decision Agility",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Make rapid decisions using AI analytics",
+      "greenComp": []
+    },
+    {
+      "id": "R19",
+      "name": "Stakeholder Engagement with AI",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp"
+      ],
+      "description": "Communicate AI strategies to diverse stakeholders",
+      "greenComp": []
+    },
+    {
+      "id": "R20",
+      "name": "AI & Social Innovation",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "UNESCO"
+      ],
+      "description": "Apply AI for social good and community challenges",
+      "greenComp": []
+    },
+    {
+      "id": "R21",
+      "name": "Financial Literacy for AI",
+      "category": "Resilience",
+      "ksa": "Knowledge",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EntreComp",
+        "AIM-PRO"
+      ],
+      "description": "Evaluate ROI and cost-benefit of AI implementations",
+      "greenComp": []
+    },
+    {
+      "id": "R22",
+      "name": "AI-Enabled Customer Insights",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Low",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Use AI analytics to understand customer behavior",
+      "greenComp": []
+    },
+    {
+      "id": "R23",
+      "name": "Regulatory Navigation for AI",
+      "category": "Resilience",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "EU AI Act",
+        "EntreComp"
+      ],
+      "description": "Navigate regulatory frameworks affecting AI in business",
+      "greenComp": []
+    },
+    {
+      "id": "R24",
+      "name": "Community of Practice Building",
+      "category": "Resilience",
+      "ksa": "Attitude",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO",
+        "EntreComp"
+      ],
+      "description": "Foster networks for sharing AI best practices",
+      "greenComp": []
+    },
+    {
+      "id": "R25",
+      "name": "Resilient AI Systems Design",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Contribute to robust, fault-tolerant AI systems",
+      "greenComp": []
+    },
+    {
+      "id": "R26",
+      "name": "AI-Powered Process Optimisation",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "USAL v3.1 / extended feedback"
+      ],
+      "description": "Use AI to analyse, redesign and optimise professional or organisational processes with appropriate constraints and guardrails.",
+      "greenComp": []
+    },
+    {
+      "id": "R27",
+      "name": "Human Agency and Oversight",
+      "category": "Resilience",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "Medium",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "USAL v3.1 / EU AI Act Art. 14 anchor"
+      ],
+      "description": "Maintain meaningful human agency and oversight when AI systems support or automate decisions and actions.",
+      "greenComp": []
+    },
+    {
+      "id": "T01",
+      "name": "Neural Network Architecture",
+      "category": "Deep_tech",
+      "ksa": "Knowledge",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "L&M"
+      ],
+      "description": "Understand structure of neural networks and deep learning",
+      "greenComp": []
+    },
+    {
+      "id": "T02",
+      "name": "Deep Learning Frameworks",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Use TensorFlow, PyTorch for AI model development",
+      "greenComp": []
+    },
+    {
+      "id": "T03",
+      "name": "NLP Engineering",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Develop and fine-tune NLP models and applications",
+      "greenComp": []
+    },
+    {
+      "id": "T04",
+      "name": "Computer Vision Development",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Build and deploy computer vision systems",
+      "greenComp": []
+    },
+    {
+      "id": "T05",
+      "name": "Reinforcement Learning",
+      "category": "Deep_tech",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Apply RL principles to decision-making systems",
+      "greenComp": []
+    },
+    {
+      "id": "T06",
+      "name": "AI Algorithm Design",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "AIM-PRO"
+      ],
+      "description": "Design algorithms for classification, regression, clustering",
+      "greenComp": []
+    },
+    {
+      "id": "T07",
+      "name": "Model-Driven Engineering for AI",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (core)"
+      ],
+      "description": "Apply MDE to AI system development and educational tools",
+      "greenComp": []
+    },
+    {
+      "id": "T08",
+      "name": "AI & Software Integration",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Integrate AI into software engineering workflows",
+      "greenComp": []
+    },
+    {
+      "id": "T09",
+      "name": "Data Engineering for AI",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Build data pipelines for AI training and deployment",
+      "greenComp": []
+    },
+    {
+      "id": "T10",
+      "name": "AI Model Evaluation",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "AIM-PRO"
+      ],
+      "description": "Apply evaluation metrics and validation techniques",
+      "greenComp": []
+    },
+    {
+      "id": "T11",
+      "name": "Transfer Learning & Fine-tuning",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Adapt pre-trained models to domain tasks",
+      "greenComp": []
+    },
+    {
+      "id": "T12",
+      "name": "Generative AI Architecture",
+      "category": "Deep_tech",
+      "ksa": "Knowledge",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Understand transformers, diffusion models, generative approaches",
+      "greenComp": []
+    },
+    {
+      "id": "T13",
+      "name": "AI Systems Deployment",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Deploy AI in production with monitoring and maintenance",
+      "greenComp": []
+    },
+    {
+      "id": "T14",
+      "name": "MLOps & Lifecycle Management",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (novel)"
+      ],
+      "description": "Apply DevOps principles to ML lifecycle",
+      "greenComp": []
+    },
+    {
+      "id": "T15",
+      "name": "Digital Twin Engineering",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO (core)"
+      ],
+      "description": "Design digital twins using AI for educational purposes",
+      "greenComp": []
+    },
+    {
+      "id": "T16",
+      "name": "AI Programming Proficiency",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "AIM-PRO"
+      ],
+      "description": "Write Python code with AI/ML libraries",
+      "greenComp": []
+    },
+    {
+      "id": "T17",
+      "name": "Statistical Foundations for AI",
+      "category": "Deep_tech",
+      "ksa": "Knowledge",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "L&M"
+      ],
+      "description": "Apply probability, inference, Bayesian reasoning to AI",
+      "greenComp": []
+    },
+    {
+      "id": "T18",
+      "name": "Explainable AI (XAI)",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "EU AI Act",
+        "AIM-PRO"
+      ],
+      "description": "Implement techniques making AI decisions interpretable",
+      "greenComp": []
+    },
+    {
+      "id": "T19",
+      "name": "Edge AI & IoT Integration",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "DigComp",
+        "AIM-PRO"
+      ],
+      "description": "Deploy AI on edge devices and IoT ecosystems",
+      "greenComp": []
+    },
+    {
+      "id": "T20",
+      "name": "AI Benchmarking",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Compare AI solutions against established standards",
+      "greenComp": []
+    },
+    {
+      "id": "T21",
+      "name": "Bias Detection & Mitigation",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "OECD"
+      ],
+      "description": "Identify and address bias in data and model outputs",
+      "greenComp": []
+    },
+    {
+      "id": "T22",
+      "name": "Responsible AI Development",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Foundation",
+      "relevance": {
+        "HE": "High",
+        "VET": "High",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "OECD",
+        "EU AI Act"
+      ],
+      "description": "Apply fairness, accountability, transparency in AI dev",
+      "greenComp": []
+    },
+    {
+      "id": "T23",
+      "name": "AI Research Methodology",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Low"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Conduct systematic research on AI topics",
+      "greenComp": []
+    },
+    {
+      "id": "T24",
+      "name": "Domain-Specific AI Applications",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "AIM-PRO"
+      ],
+      "description": "Develop AI solutions tailored to specific sectors",
+      "greenComp": []
+    },
+    {
+      "id": "T25",
+      "name": "Advanced AI Problem Formulation",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Advanced",
+      "relevance": {
+        "HE": "High",
+        "VET": "Low",
+        "SME": "Medium"
+      },
+      "sourceFrameworks": [
+        "UNESCO",
+        "AIM-PRO"
+      ],
+      "description": "Formalize complex problems into AI-solvable models",
+      "greenComp": []
+    },
+    {
+      "id": "T26",
+      "name": "End-to-End AI Project Lifecycle",
+      "category": "Deep_tech",
+      "ksa": "Skill",
+      "proficiency": "Intermediate",
+      "relevance": {
+        "HE": "High",
+        "VET": "Medium",
+        "SME": "High"
+      },
+      "sourceFrameworks": [
+        "USAL v3.0 / UPM review / AIM-PRO"
+      ],
+      "description": "Apply the AI project lifecycle from problem framing through data, training/adaptation, evaluation, deployment, monitoring and review.",
+      "greenComp": []
     }
   ],
   "activities": [
@@ -1486,5 +3313,6 @@
       "country": "SK"
     }
   ],
-  "gridSource": "Electricity Maps (hourly carbon intensity, lifecycle emission factors), fetched by grid_hourly.py into data/grid_hourly"
+  "gridSource": "Electricity Maps (hourly carbon intensity, lifecycle emission factors), fetched by grid_hourly.py into data/grid_hourly",
+  "competencySource": "The AIM-PRO competency catalogue: the model 'AIM-PRO Catalogue' (104 Competency instances: 26 Digital, 25 Green, 27 Resilience, 26 Deep_tech) in the Jjodel project 'AIM Pro', read on 2026-12-04. Only G01, G03, G06 and G23 have a GreenComp mapping and observation rules in this prototype."
 }

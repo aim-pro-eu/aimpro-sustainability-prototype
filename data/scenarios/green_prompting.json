@@ -1,0 +1,35 @@
+{
+ "name": "Green Prompting",
+ "audience": "",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "socratic",
+ "activities": [
+  "prompt_design",
+  "responsible_tech"
+ ],
+ "greenCompetencies": [
+  "G01",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "id": "c1",
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "threshold": 1.5,
+   "unit": "Wh",
+   "scope": "SCENARIO",
+   "targetActivity": null,
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "violationPolicy": "WARN"
+  }
+ ],
+ "tasks": {
+  "prompt_design": "Okay, here’s your task:\n\nImagine you’re trying to get an AI to write a short poem about a shimmering dragonfly. Draft a prompt designed to elicit a vivid and imaginative response. Then, briefly explain *why* you chose those specific words – what elements are you hoping the AI will focus on?",
+  "responsible_tech": "Imagine you’re advising a classmate, Leo, who loves streaming nature documentaries on his tablet. Explain to Leo why it’s important to consider the energy used by his tablet and streaming services. Produce a short paragraph outlining three specific ways Leo could reduce the environmental impact of his tech habits."
+ },
+ "designSession": "dsbf65413e",
+ "id": "green_prompting"
+}

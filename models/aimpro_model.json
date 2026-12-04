@@ -1,7 +1,1515 @@
 {
  "_conformsTo": "Core and AIMPRO (models/core_metamodel.txt)",
- "_note": "AIM-PRO instances of the generic core: activity types (from the catalogue), green competencies as objectives with references to the Competency metamodel and GreenComp, observation rules with their conditions; the shared reference profiles, composition rules and carbon intensities are in core_instances.json.",
+ "_note": "AIM-PRO instances of the generic core: activity types (from the catalogue), the 104 competencies of the AIM-PRO catalogue as objectives (Digital, Green, Resilience, Deep_tech), each with a reference to the Competency metamodel and its attributes as annotations; G01, G03, G06 and G23 also refer to GreenComp statements, observation rules with their conditions; the shared reference profiles, composition rules and carbon intensities are in core_instances.json.",
  "objects": [
+  {
+   "_class": "Core::Objective",
+   "id": "D01",
+   "name": "AI Concept Understanding",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D01"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Comprehend what AI is, its types, and how it differs from traditional software"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, OECD, UNESCO, L&M"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D02",
+   "name": "Machine Learning Fundamentals",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D02"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand supervised, unsupervised, and reinforcement learning paradigms"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, OECD, L&M"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D03",
+   "name": "Data Literacy for AI",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D03"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Collect, curate, label, and evaluate data quality for AI training"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, OECD, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D04",
+   "name": "AI Interaction & Prompting",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D04"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Effectively interact with AI systems through prompt engineering"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigPromise"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D05",
+   "name": "AI Output Evaluation",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D05"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Critically assess AI-generated content for accuracy, bias, and reliability"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigComp, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D06",
+   "name": "Algorithmic Thinking",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D06"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Decompose problems into steps suitable for AI-assisted solutions"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigPromise, L&M"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D07",
+   "name": "AI-Augmented Decision Making",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D07"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Integrate AI insights with human judgment for informed decisions"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D08",
+   "name": "Generative AI Literacy",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D08"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand capabilities and limitations of generative AI models"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D09",
+   "name": "AI Tools Selection",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D09"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Identify and select appropriate AI tools for specific tasks"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D10",
+   "name": "Human-AI Collaboration",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D10"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Distribute tasks between humans and AI based on respective strengths"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigPromise"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D11",
+   "name": "Digital Content Co-creation",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D11"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Collaborate with AI to produce and enhance digital content"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D12",
+   "name": "AI System Transparency",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D12"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Evaluate explainability and transparency of AI systems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, EU AI Act"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D13",
+   "name": "NLP Awareness",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D13"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand how AI processes and generates human language"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "L&M, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D14",
+   "name": "Computer Vision Awareness",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D14"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Recognize AI applications in image recognition and generation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "L&M, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D15",
+   "name": "AI & Information Verification",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D15"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI and critical thinking to detect mis/disinformation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, OECD"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D16",
+   "name": "Data Privacy in AI Contexts",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D16"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply data protection principles when using AI systems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, EU AI Act"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D17",
+   "name": "AI Safety & Security",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D17"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Recognize cybersecurity risks associated with AI deployment"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, EU AI Act"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D18",
+   "name": "AI & Accessibility",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D18"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Leverage AI for inclusive and accessible digital experiences"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D19",
+   "name": "AI Regulatory Awareness",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D19"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand EU AI Act risk classification and compliance"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EU AI Act, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D21",
+   "name": "AI-Enhanced Communication",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D21"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI to improve communication across languages and formats"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, OECD"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D22",
+   "name": "Responsible AI Use Mindset",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D22"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Adopt human-centered approach prioritizing ethics in AI usage"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, OECD, DigComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D23",
+   "name": "AI Workflow Integration",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D23"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Embed AI tools into professional and educational workflows"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D24",
+   "name": "AI Impact Assessment",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D24"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Evaluate societal, economic, and personal impact of AI"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, DigComp, OECD"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D25",
+   "name": "AI & Creative Problem Solving",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D25"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply AI as a catalyst for innovative approaches to problems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, DigPromise"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D26",
+   "name": "AI-Assisted Coding",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D26"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI coding assistants appropriately to generate, review, explain or adapt code while applying verification and guardrails."
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "USAL v3.1 / extended feedback"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "D27",
+   "name": "Working with AI Agents",
+   "category": "Digital",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "D27"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Work with agentic AI systems by understanding goals, tools, handoffs, traces, limitations and human oversight requirements."
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "USAL v3.1 / extended feedback"
+    }
+   ]
+  },
   {
    "_class": "Core::Objective",
    "id": "G01",
@@ -35,6 +1543,108 @@
      "id": "2.1 A3",
      "version": "JRC128040 (2022)"
     }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand energy consumption and carbon emissions of AI"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, DigComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G02",
+   "name": "Green Computing Principles",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G02"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply energy-efficient computing in AI activities"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
    ]
   },
   {
@@ -62,6 +1672,166 @@
      "type": "Statement",
      "id": "2.3 K4",
      "version": "JRC128040 (2022)"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Choose AI models that minimize environmental impact"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO, GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G04",
+   "name": "AI Lifecycle Sustainability",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G04"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Assess environmental impact across full AI lifecycle"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G05",
+   "name": "Green Software for AI",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G05"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply green software development principles to AI apps"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "Green SW Foundation, AIM-PRO"
     }
    ]
   },
@@ -105,6 +1875,978 @@
      "id": "2.2 K4",
      "version": "JRC128040 (2022)"
     }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Measure and report carbon emissions from AI usage"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G07",
+   "name": "Renewable Energy for AI",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G07"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand role of renewable energy in AI infrastructure"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G08",
+   "name": "Model Compression & Optimization",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G08"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply pruning, quantization, distillation to reduce resources"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G09",
+   "name": "Eco-friendly Data Management",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G09"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Implement sustainable data storage and processing practices"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G10",
+   "name": "AI for Environmental Monitoring",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G10"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI tools to monitor environmental challenges"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G11",
+   "name": "E-waste & Hardware Lifecycle",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G11"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand environmental impact of device manufacturing/disposal"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G12",
+   "name": "Sustainable Digital Practices",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G12"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Adopt daily digital behaviors reducing environmental impact"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G13",
+   "name": "GreenComp Alignment",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G13"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Connect AI sustainability to EU GreenComp framework"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G14",
+   "name": "Circular Economy & AI",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G14"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Leverage AI to support circular economy principles"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G15",
+   "name": "AI-Driven Energy Optimization",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G15"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI for energy management in organizations"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G16",
+   "name": "Sustainability Impact Reporting",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G16"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Communicate AI sustainability impact through reports"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G17",
+   "name": "Green AI Advocacy",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G17"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Promote sustainable AI practices in communities"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G18",
+   "name": "Responsible Cloud Computing",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G18"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Select cloud services based on sustainability criteria"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO, GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G19",
+   "name": "Environmental Ethics in AI",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G19"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Integrate environmental considerations into AI ethics"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G20",
+   "name": "AI & Climate Action",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G20"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand AI contribution to climate mitigation/adaptation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G21",
+   "name": "Sustainable AI Procurement",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G21"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Evaluate AI vendors using sustainability criteria"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G22",
+   "name": "Low-Carbon AI Deployment",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G22"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Design AI deployment strategies minimizing emissions"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
    ]
   },
   {
@@ -146,6 +2888,3240 @@
      "type": "Statement",
      "id": "3.2 A2",
      "version": "JRC128040 (2022)"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Practice intentional and minimal use of digital resources"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, DigComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G24",
+   "name": "AI & Biodiversity",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G24"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Explore AI applications for biodiversity conservation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "G25",
+   "name": "Green AI Innovation Mindset",
+   "category": "Green",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "G25"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Cultivate disposition toward eco-conscious AI solutions"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "GreenComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R01",
+   "name": "AI-Enhanced Opportunity Recognition",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R01"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI to identify business and professional opportunities"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R02",
+   "name": "Adaptive AI Strategy",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R02"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Adjust professional strategies in response to AI-driven changes"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R03",
+   "name": "AI-Informed Risk Assessment",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R03"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Leverage AI for data-driven risk identification"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R04",
+   "name": "Entrepreneurial Mindset with AI",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R04"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Combine entrepreneurial thinking with AI for innovation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R05",
+   "name": "AI Change Management",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R05"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Lead organizational transitions involving AI adoption"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R06",
+   "name": "Post-Crisis AI Recovery",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R06"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Employ AI insights for recovery after disruptions"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R07",
+   "name": "AI-Powered Business Modeling",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R07"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI to create, test, and refine business models"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R08",
+   "name": "Digital Transformation Leadership",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R08"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Guide teams through AI-driven digital transformation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R09",
+   "name": "Growth Mindset for AI Era",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R09"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Embrace continuous learning in evolving AI landscapes"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, DigComp, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R10",
+   "name": "AI & Innovation Management",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R10"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Manage innovation processes integrating AI"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R11",
+   "name": "Collaborative AI Problem Solving",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R11"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Engage cross-functional teams to solve problems with AI"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "OECD, EntreComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R12",
+   "name": "EntreComp-AI Alignment",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R12"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Map AI competencies to EU EntreComp framework"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R13",
+   "name": "AI Market Analysis",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R13"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI for market research, competitor analysis, trends"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R14",
+   "name": "Resilience Through Automation",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R14"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Identify processes for AI automation to build resilience"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R15",
+   "name": "AI Ethics in Entrepreneurship",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R15"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply ethical frameworks in commercial AI deployment"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R16",
+   "name": "AI Value Proposition Design",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R16"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Create value propositions leveraging AI capabilities"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R17",
+   "name": "Psychological Resilience",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R17"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Develop coping for professional changes caused by AI"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R18",
+   "name": "AI-Supported Decision Agility",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R18"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Make rapid decisions using AI analytics"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R19",
+   "name": "Stakeholder Engagement with AI",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R19"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Communicate AI strategies to diverse stakeholders"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R20",
+   "name": "AI & Social Innovation",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R20"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply AI for social good and community challenges"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, UNESCO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R21",
+   "name": "Financial Literacy for AI",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R21"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Evaluate ROI and cost-benefit of AI implementations"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EntreComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R22",
+   "name": "AI-Enabled Customer Insights",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R22"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI analytics to understand customer behavior"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R23",
+   "name": "Regulatory Navigation for AI",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R23"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Navigate regulatory frameworks affecting AI in business"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EU AI Act, EntreComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R24",
+   "name": "Community of Practice Building",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R24"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Foster networks for sharing AI best practices"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Attitude"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO, EntreComp"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R25",
+   "name": "Resilient AI Systems Design",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R25"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Contribute to robust, fault-tolerant AI systems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R26",
+   "name": "AI-Powered Process Optimisation",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R26"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use AI to analyse, redesign and optimise professional or organisational processes with appropriate constraints and guardrails."
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "USAL v3.1 / extended feedback"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "R27",
+   "name": "Human Agency and Oversight",
+   "category": "Resilience",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "R27"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Maintain meaningful human agency and oversight when AI systems support or automate decisions and actions."
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "USAL v3.1 / EU AI Act Art. 14 anchor"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T01",
+   "name": "Neural Network Architecture",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T01"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand structure of neural networks and deep learning"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, L&M"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T02",
+   "name": "Deep Learning Frameworks",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T02"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Use TensorFlow, PyTorch for AI model development"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T03",
+   "name": "NLP Engineering",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T03"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Develop and fine-tune NLP models and applications"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T04",
+   "name": "Computer Vision Development",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T04"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Build and deploy computer vision systems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T05",
+   "name": "Reinforcement Learning",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T05"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply RL principles to decision-making systems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T06",
+   "name": "AI Algorithm Design",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T06"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Design algorithms for classification, regression, clustering"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T07",
+   "name": "Model-Driven Engineering for AI",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T07"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply MDE to AI system development and educational tools"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (core)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T08",
+   "name": "AI & Software Integration",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T08"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Integrate AI into software engineering workflows"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T09",
+   "name": "Data Engineering for AI",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T09"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Build data pipelines for AI training and deployment"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T10",
+   "name": "AI Model Evaluation",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T10"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply evaluation metrics and validation techniques"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T11",
+   "name": "Transfer Learning & Fine-tuning",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T11"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Adapt pre-trained models to domain tasks"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T12",
+   "name": "Generative AI Architecture",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T12"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Understand transformers, diffusion models, generative approaches"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T13",
+   "name": "AI Systems Deployment",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T13"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Deploy AI in production with monitoring and maintenance"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T14",
+   "name": "MLOps & Lifecycle Management",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T14"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply DevOps principles to ML lifecycle"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (novel)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T15",
+   "name": "Digital Twin Engineering",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T15"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Design digital twins using AI for educational purposes"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO (core)"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T16",
+   "name": "AI Programming Proficiency",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T16"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Write Python code with AI/ML libraries"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T17",
+   "name": "Statistical Foundations for AI",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T17"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply probability, inference, Bayesian reasoning to AI"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Knowledge"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, L&M"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T18",
+   "name": "Explainable AI (XAI)",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T18"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Implement techniques making AI decisions interpretable"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "EU AI Act, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T19",
+   "name": "Edge AI & IoT Integration",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T19"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Deploy AI on edge devices and IoT ecosystems"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "DigComp, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T20",
+   "name": "AI Benchmarking",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T20"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Compare AI solutions against established standards"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T21",
+   "name": "Bias Detection & Mitigation",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T21"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Identify and address bias in data and model outputs"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, OECD"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T22",
+   "name": "Responsible AI Development",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T22"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply fairness, accountability, transparency in AI dev"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Foundation"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, OECD, EU AI Act"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T23",
+   "name": "AI Research Methodology",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T23"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Conduct systematic research on AI topics"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T24",
+   "name": "Domain-Specific AI Applications",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T24"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Develop AI solutions tailored to specific sectors"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T25",
+   "name": "Advanced AI Problem Formulation",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T25"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Formalize complex problems into AI-solvable models"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Advanced"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Low"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "UNESCO, AIM-PRO"
+    }
+   ]
+  },
+  {
+   "_class": "Core::Objective",
+   "id": "T26",
+   "name": "End-to-End AI Project Lifecycle",
+   "category": "Deep_tech",
+   "definedBy": [
+    {
+     "_class": "Core::ExternalRef",
+     "metamodel": "Competency",
+     "type": "Competency",
+     "id": "T26"
+    }
+   ],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "description",
+     "value": "Apply the AI project lifecycle from problem framing through data, training/adaptation, evaluation, deployment, monitoring and review."
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "ksa",
+     "value": "Skill"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "proficiency",
+     "value": "Intermediate"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "heRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "vetRelevance",
+     "value": "Medium"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "smeRelevance",
+     "value": "High"
+    },
+    {
+     "_class": "Core::Annotation",
+     "source": "Competency",
+     "key": "sourceFrameworks",
+     "value": "USAL v3.0 / UPM review / AIM-PRO"
     }
    ]
   },
@@ -1339,6 +7315,24 @@
    "description": "Calls made by the assessment agent while scoring a reflection.",
    "sufficientModel": "REF-SMALL",
    "serves": []
+  },
+  {
+   "_class": "Core::ActivityType",
+   "id": "scenario_design",
+   "name": "Design of a learning scenario by a tutor",
+   "description": "Calls made by the agentic workflow that proposes a scenario from a tutor's brief.",
+   "sufficientModel": "REF-LARGE",
+   "serves": []
+  },
+  {
+   "_class": "Core::MeasurementInstrument",
+   "id": "MI-ESTIMATE-CPU",
+   "name": "estimate for a server tool",
+   "kind": "ESTIMATE",
+   "scopes": [
+    "PROCESS"
+   ],
+   "method": "CPU time of the thread that ran the tool times an assumed 5 W per busy core; model calls the tool invokes are measured on their own."
   },
   {
    "_class": "Core::ObservationRule",

@@ -1150,6 +1150,11 @@ class Handler(BaseHTTPRequestHandler):
             m = re.match(r"/api/coding/sessions/([\w-]+)$", path)
             if m:
                 return self.send_json(gateway.session(m.group(1)))
+            if path == "/api/designs":
+                return self.send_json(designer.listing())
+            m = re.match(r"/api/designs/([\w-]+)$", path)
+            if m:
+                return self.send_json(designer.get(m.group(1)))
             if path == "/api/learners":
                 return self.send_json(agents.learners())
             m = re.match(r"/api/learners/([^/?]+)$", path)
@@ -1197,6 +1202,7 @@ class Handler(BaseHTTPRequestHandler):
                 for k, c in enumerate(body["constraints"], 1):
                     c["id"] = "c%d" % k
                 save(scenario_path(body["id"]), body)
+                designer.decided(body)
                 return self.send_json(body)
             if path == "/api/sessions":
                 sc = load(scenario_path(body["scenarioId"]))
@@ -1248,7 +1254,7 @@ class Handler(BaseHTTPRequestHandler):
             if m:
                 r = agents.decide(m.group(1), body.get("decision"), body.get("educator"), body.get("finals"), body.get("reason"))
                 return self.send_json(r, 400 if "error" in r else 200)
-            if path == "/api/interact":
+            if path in ("/api/interact", "/api/design"):
                 self.send_response(200)
                 self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
                 self.send_header("Cache-Control", "no-store")
@@ -1259,7 +1265,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write((json.dumps(obj, ensure_ascii=False) + "\n").encode())
                     self.wfile.flush()
                 try:
-                    interact(body, emit)
+                    (interact if path == "/api/interact" else designer.design)(body, emit)
                 except Exception as e:
                     emit({"type": "error", "error": str(e)})
                 return
@@ -1289,13 +1295,16 @@ import agents  # noqa: E402  (the agents read the definitions above through this
 agents.ctx = sys.modules[__name__]
 import gateway  # noqa: E402  (second domain: the coding agent in VS Code)
 gateway.ctx = sys.modules[__name__]
+import designer  # noqa: E402  (the tutor's agentic workflow)
+designer.ctx = sys.modules[__name__]
 
 
 if __name__ == "__main__":
     print("AIM-PRO sustainability prototype on http://127.0.0.1:%d" % PORT)
     XM.configure(load, save)
-    XM.scan([(os.path.join(DATA, "sessions"), "aimpro"), (gateway.DIR, "coding")])
-    GH.configure(XM, [(os.path.join(DATA, "sessions"), "aimpro"), (gateway.DIR, "coding")])
+    records = [(os.path.join(DATA, "sessions"), "aimpro"), (designer.DIR, "aimpro"), (gateway.DIR, "coding")]
+    XM.scan(records)
+    GH.configure(XM, records)
     XM.PRICE = lambda d: GH.price(d)
     print("hourly grid intensity: %s" % ("Electricity Maps, token from %s" % GH.CFG["tokenFile"] if GH.TOKEN else GH.REASON))
     print("second energy source: %s" % ("%s, through the store at %s" % (XM.CFG["label"], XM.STORE.url) if XM.STORE else XM.REASON))

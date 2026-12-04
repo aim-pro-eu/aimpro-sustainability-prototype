@@ -218,16 +218,19 @@ def measure(a, b):
 # ------------------------------------------------------------------ the model side
 
 def _calls(doc):
-    """(call, its primary energy metric, the workflow it belongs to) for every model call of a session."""
+    """(call, its primary energy metric, the top workflow it belongs to) for every model call of a session. The calls of
+    a PARALLEL workflow share the machine, so the workflow is measured as one window instead of each call."""
     found = []
+
+    def visit(o, top):
+        if o.get("_class") == "Core::ModelCall" or o.get("_class") == "Core::Workflow" and o.get("mode") == "PARALLEL":
+            found.append((o, top))
+        elif o.get("_class") == "Core::Workflow":
+            for st in o.get("steps", []):
+                visit(st, top or o)
     for a in doc["objects"][0].get("activities", []):
         for o in a.get("calls", []):
-            if o.get("_class") == "Core::Workflow":
-                for st in o.get("steps", []):
-                    if st.get("_class") == "Core::ModelCall":
-                        found.append((st, o))
-            elif o.get("_class") == "Core::ModelCall":
-                found.append((o, None))
+            visit(o, None)
     out = []
     for call, wf in found:
         ms = ((call.get("returns") or {}).get("consumption") or {}).get("metrics", [])
@@ -274,9 +277,10 @@ def call_tags(doc, call, wf, domain):
     sess = doc["objects"][0]
     top = (wf or call)["id"]
     act = next((a for a in sess.get("activities", []) if any(c.get("id") == top for c in a.get("calls", []))), None)
-    prof = objs.get(call.get("model")) or {}
+    # a PARALLEL workflow is one point; its calls use one model here, so the first step's names it
+    prof = objs.get(call.get("model") or next((st.get("model") for st in call.get("steps", [])), None)) or {}
     return {"domain": domain, "session": sess["id"], "activity": (act or {}).get("type", "none"), "model": prof.get("name") or call.get("model") or "?",
-            "size": prof.get("sizeClass", "?"), "purpose": call.get("purpose") or "model call",
+            "size": prof.get("sizeClass", "?"), "purpose": call.get("purpose") or ("parallel calls" if call.get("steps") else "model call"),
             "region": sess.get("zone") or "?", "who": sess.get("actor") or "?"}
 
 

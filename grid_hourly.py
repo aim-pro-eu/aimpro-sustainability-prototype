@@ -181,13 +181,16 @@ def zones_cached():
 # ------------------------------------------------------------------ pricing a session (offline)
 
 def _requests(doc):
-    """(request, its workflow or None) for every request that has a consumption, steps before their workflow."""
+    """(request, its top workflow or None) for every request that has a consumption, steps before their workflow."""
     out = []
+
+    def visit(o, top):
+        for st in o.get("steps", []):
+            visit(st, top or o)
+        out.append((o, top))
     for a in doc["objects"][0].get("activities", []):
         for c in a.get("calls", []):
-            for st in c.get("steps", []):
-                out.append((st, c))
-            out.append((c, None))
+            visit(c, None)
     return [(r, w) for r, w in out if (r.get("returns") or {}).get("consumption")]
 
 

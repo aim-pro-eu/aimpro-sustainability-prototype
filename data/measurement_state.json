@@ -841,5 +841,339 @@
 "process": 0.000648,
 "status": "added",
 "at": "2026-11-27T12:25:23"
+},
+"s6e0cf411/i1.r": {
+"system": 0.00065,
+"process": 0.000121,
+"status": "added",
+"at": "2026-12-03T09:57:40"
+},
+"s6e0cf411/i1.a": {
+"system": 0.012879,
+"process": 0.001661,
+"status": "added",
+"at": "2026-12-03T09:57:43"
+},
+"s744b6486/i1.r": {
+"system": 0.00375,
+"process": 0.000109,
+"status": "added",
+"at": "2026-12-03T10:01:01"
+},
+"s744b6486/i1.a": {
+"system": 0.002456,
+"process": 7.1e-05,
+"status": "added",
+"at": "2026-12-03T10:01:01"
+},
+"dseb402b26/d1.2": {
+"system": 0.000136,
+"process": 5.1e-05,
+"status": "added",
+"at": "2026-12-03T11:10:53"
+},
+"dseb402b26/d1.3": {
+"system": 0.120571,
+"process": 0.004008,
+"status": "added",
+"at": "2026-12-03T11:10:53"
+},
+"dseb402b26/d1.6": {
+"system": 0.085148,
+"process": 0.001242,
+"status": "added",
+"at": "2026-12-03T11:10:53"
+},
+"dseb402b26/d1.9": {
+"system": 0.033961,
+"process": 0.003866,
+"status": "added",
+"at": "2026-12-03T11:10:53"
+},
+"dsce5add5a/d1.2": {
+"system": 0.000537,
+"process": 0.000176,
+"status": "added",
+"at": "2026-12-03T11:36:04"
+},
+"dsce5add5a/d1.3": {
+"system": 0.126338,
+"process": 0.00526,
+"status": "added",
+"at": "2026-12-03T11:36:07"
+},
+"dsce5add5a/d1.6": {
+"system": 0.024163,
+"process": 0.00282,
+"status": "added",
+"at": "2026-12-03T11:36:10"
+},
+"s55cc0f84/i1.r": {
+"system": 0.000149,
+"process": 3e-06,
+"status": "added",
+"at": "2026-12-04T09:29:48"
+},
+"s55cc0f84/i1.a": {
+"system": 0.00534,
+"process": 0.000299,
+"status": "added",
+"at": "2026-12-04T09:29:51"
+},
+"s55cc0f84/i2.r": {
+"system": 0.000202,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:30:15"
+},
+"s55cc0f84/i2.a": {
+"system": 0.000732,
+"process": 3e-06,
+"status": "added",
+"at": "2026-12-04T09:30:16"
+},
+"s55cc0f84/i3.r": {
+"system": 0.000179,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:30:31"
+},
+"s55cc0f84/i3.a": {
+"system": 0.000643,
+"process": 3e-06,
+"status": "added",
+"at": "2026-12-04T09:30:32"
+},
+"s55cc0f84/i4.r": {
+"system": 0.000357,
+"process": 1.8e-05,
+"status": "added",
+"at": "2026-12-04T09:30:41"
+},
+"s55cc0f84/i4.a": {
+"system": 0.000681,
+"process": 3.5e-05,
+"status": "added",
+"at": "2026-12-04T09:30:41"
+},
+"s55cc0f84/i5.r": {
+"system": 0.000265,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:30:55"
+},
+"s55cc0f84/i5.a": {
+"system": 0.00127,
+"process": 4e-06,
+"status": "added",
+"at": "2026-12-04T09:30:55"
+},
+"s55cc0f84/i6.r": {
+"system": 0.000181,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:31:07"
+},
+"s55cc0f84/i6.a": {
+"system": 0.000824,
+"process": 3e-06,
+"status": "added",
+"at": "2026-12-04T09:31:08"
+},
+"s55cc0f84/i7.r": {
+"system": 0.000213,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:31:20"
+},
+"s55cc0f84/i7.a": {
+"system": 0.000932,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:31:21"
+},
+"s55cc0f84/i8.r": {
+"system": 0.000101,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:31:29"
+},
+"s55cc0f84/i8.a": {
+"system": 0.000278,
+"process": 2e-06,
+"status": "added",
+"at": "2026-12-04T09:31:29"
+},
+"s55cc0f84/i9.r": {
+"system": 0.000285,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:31:37"
+},
+"s55cc0f84/i9.a": {
+"system": 0.001339,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:31:37"
+},
+"s55cc0f84/i10.r": {
+"system": 0.000266,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:31:50"
+},
+"s55cc0f84/i10.a": {
+"system": 0.001042,
+"process": 4e-06,
+"status": "added",
+"at": "2026-12-04T09:31:50"
+},
+"s55cc0f84/i11.r": {
+"system": 0.000161,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:00"
+},
+"s55cc0f84/i11.a": {
+"system": 0.0007,
+"process": 3e-06,
+"status": "added",
+"at": "2026-12-04T09:32:00"
+},
+"s55cc0f84/i12.r": {
+"status": "no-samples",
+"at": "2026-12-04T09:32:09"
+},
+"s55cc0f84/i12.a": {
+"system": 0.001252,
+"process": 6e-05,
+"status": "added",
+"at": "2026-12-04T09:32:10"
+},
+"s55cc0f84/i13.r": {
+"system": 0.000277,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:13"
+},
+"s55cc0f84/i13.a": {
+"system": 0.00178,
+"process": 7e-06,
+"status": "added",
+"at": "2026-12-04T09:32:13"
+},
+"s55cc0f84/i14.r": {
+"system": 6.7e-05,
+"process": 0.0,
+"status": "added",
+"at": "2026-12-04T09:32:16"
+},
+"s55cc0f84/i14.a": {
+"system": 0.000581,
+"process": 3.3e-05,
+"status": "added",
+"at": "2026-12-04T09:32:17"
+},
+"s55cc0f84/i15.r": {
+"system": 0.000293,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:27"
+},
+"s55cc0f84/i15.a": {
+"system": 0.001641,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:32:28"
+},
+"s55cc0f84/i16.r": {
+"system": 0.000286,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:35"
+},
+"s55cc0f84/i16.a": {
+"system": 0.001807,
+"process": 8e-06,
+"status": "added",
+"at": "2026-12-04T09:32:35"
+},
+"s55cc0f84/i17.r": {
+"system": 0.000304,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:37"
+},
+"s55cc0f84/i17.a": {
+"system": 0.001722,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:32:38"
+},
+"s55cc0f84/i18.r": {
+"system": 0.000195,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:32:40"
+},
+"s55cc0f84/i18.a": {
+"system": 0.001064,
+"process": 2.7e-05,
+"status": "added",
+"at": "2026-12-04T09:32:41"
+},
+"s55cc0f84/i19.r": {
+"system": 0.000269,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:42"
+},
+"s55cc0f84/i19.a": {
+"system": 0.00169,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:32:42"
+},
+"s55cc0f84/i20.r": {
+"system": 0.00022,
+"process": 1e-06,
+"status": "added",
+"at": "2026-12-04T09:32:45"
+},
+"s55cc0f84/i20.a": {
+"system": 0.001717,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T09:32:46"
+},
+"dsbf65413e/d1.2": {
+"system": 0.000361,
+"process": 4.3e-05,
+"status": "added",
+"at": "2026-12-04T10:05:04"
+},
+"dsbf65413e/d1.3": {
+"system": 0.156251,
+"process": 0.006624,
+"status": "added",
+"at": "2026-12-04T10:05:07"
+},
+"dsbf65413e/d1.6": {
+"system": 0.024943,
+"process": 0.002689,
+"status": "added",
+"at": "2026-12-04T10:05:10"
+},
+"cs486b06d9/w1.3": {
+"system": 0.000238,
+"process": 5e-06,
+"status": "added",
+"at": "2026-12-04T10:09:48"
+},
+"cs486b06d9/w1.4": {
+"system": 0.116519,
+"process": 0.014592,
+"status": "added",
+"at": "2026-12-04T10:09:56"
 }
 }

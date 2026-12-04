@@ -11,6 +11,8 @@ Two domains run on it here:
 - **AIM-PRO learning scenarios.** A learner works with a Socratic tutor on a local model. The pages show what each
   answer cost, give feedback tied to green competencies, and an assessment agent and an educator turn the
   sessions into assessment and certification records (AIM-PRO aIm, Attempt and Certification Design metamodels).
+  A tutor can also start a scenario from a brief: a workflow of tools and local models proposes it within an energy
+  limit, and the tutor edits and saves it. Its own cost is recorded too (`data/designs/`).
 - **A coding agent in VS Code.** An offline chat and task agent (local models only) that knows the open file,
   proposes changes as a diff, and records each command as a workflow of tool calls and model calls.
 
@@ -33,6 +35,10 @@ local server and models.
   `SustainabilityConstraint`, `Annotation` for what only one domain records.
 
 `models/instances/` holds one recorded session of each domain as a self-contained instance model.
+
+The 104 competencies of the AIM-PRO catalogue (Digital, Green, Resilience, Deep tech; the Jjodel model "AIM-PRO Catalogue")
+are `Objective`s in `models/aimpro_model.json` and are listed in `models/catalogue.json`. A scenario can work on any of them;
+only G01, G03, G06 and G23 have a GreenComp mapping and observation rules, so only they collect evidence in a session.
 
 ## Running it
 
@@ -63,6 +69,7 @@ Optional parts:
 | `server.py` | HTTP server, learner sessions, class views, the learning domain |
 | `coremodel.py`, `conformance.py` | Instances of the metamodel and the conformance check run on every stored record |
 | `gateway.py` | The coding domain: the gateway the VS Code extension calls |
+| `designer.py` | The tutor's agentic workflow (tools that invoke models, revisions, a nested parallel workflow) |
 | `agents.py` | Assessment and certification agents (aIm, Attempt, Certification Design records) |
 | `grid_hourly.py` | Hourly carbon intensity from Electricity Maps |
 | `external_meter.py` | The second energy source (InfluxDB) and the write-back |

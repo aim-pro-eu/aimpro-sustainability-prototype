@@ -1,0 +1,37 @@
+{
+ "name": "Cyber Defense Sprint",
+ "audience": "Upper secondary, computing option",
+ "durationMin": 90,
+ "region": "FR",
+ "tutorStyle": "direct",
+ "activities": [
+  "threat_identification",
+  "password_strength",
+  "encryption_activity"
+ ],
+ "greenCompetencies": [
+  "G03",
+  "G23"
+ ],
+ "constraints": [
+  {
+   "id": "c1",
+   "metricType": "ENERGY",
+   "operator": "LE",
+   "threshold": 1.5,
+   "unit": "Wh",
+   "scope": "SCENARIO",
+   "targetActivity": null,
+   "role": "LEARNER",
+   "aggregation": "SUM",
+   "violationPolicy": "WARN"
+  }
+ ],
+ "tasks": {
+  "threat_identification": "Imagine a scenario: Elias, a student at Northwood High, discovers a strange file named “Project_Phoenix.exe” on his school laptop after downloading a seemingly harmless game. It’s running in the background. \n\nDescribe this situation in detail. Then, identify the most likely cyber threat present and outline a brief response plan.",
+  "password_strength": "Analyze the following password list for strength. For each password, briefly explain *why* it’s weak, referencing factors like length, character variety, and the use of common words. Produce a short report listing each password and your assessment of its strength. Example passwords: “Password123”, “BlueSky”, “Admin”.",
+  "encryption_activity": "Analyze the following Caesar cipher encryption: \"Khoor Zruog!\" You’ve shifted the alphabet by three positions. Explain, in your own words, how this method works and why it’s considered weak. Then, create a similar encrypted message using a shift of five."
+ },
+ "designSession": "dseb402b26",
+ "id": "cyber_defense_sprint"
+}

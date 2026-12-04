@@ -61,6 +61,7 @@ def main():
     for f in sorted(os.listdir(os.path.join(ROOT, "data", "records"))):
         if f.startswith("att-") and f.endswith(".json"):
             paths.append("/api/attempts/" + f[:-5])
+    paths += ["/api/designs"] + ["/api/designs/" + d for d in get("/api/designs")]
     for p in paths:
         save(p, get(p))
     for sc in get("/api/scenarios"):      # a scenario's estimate is a POST without side effects

@@ -177,39 +177,39 @@
 "updatedAt": "2026-11-27T10:50:21.407Z"
 },
 "2026-11-27T11:00:00Z": {
-"g": 181,
+"g": 182,
 "estimated": true,
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
-"updatedAt": "2026-11-27T11:20:34.049Z"
+"updatedAt": "2026-11-27T11:49:39.848Z"
 },
 "2026-11-27T12:00:00Z": {
-"g": 184,
+"g": 182,
 "estimated": true,
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
-"updatedAt": "2026-11-27T10:50:21.021Z"
+"updatedAt": "2026-11-27T12:50:17.191Z"
 },
 "2026-11-27T13:00:00Z": {
-"g": 186,
+"g": 189,
 "estimated": true,
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
-"updatedAt": "2026-11-27T10:50:58.530Z"
+"updatedAt": "2026-11-27T13:49:37.892Z"
 },
 "2026-11-27T14:00:00Z": {
-"g": 186,
+"g": 159,
 "estimated": true,
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
-"updatedAt": "2026-11-27T10:51:04.920Z"
+"updatedAt": "2026-11-27T14:50:30.266Z"
 },
 "2026-11-27T15:00:00Z": {
-"g": 186,
+"g": 165,
 "estimated": true,
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
-"updatedAt": "2026-11-27T10:50:58.530Z"
+"updatedAt": "2026-11-27T15:20:23.701Z"
 },
 "2026-11-27T16:00:00Z": {
 "g": 186,
@@ -224,9 +224,191 @@
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
 "updatedAt": "2026-11-27T10:51:04.547Z"
+},
+"2026-12-03T08:00:00Z": {
+"g": 63,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T08:49:31.410Z"
+},
+"2026-12-03T09:00:00Z": {
+"g": 63,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T09:50:19.666Z"
+},
+"2026-12-03T10:00:00Z": {
+"g": 62,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T10:49:25.153Z"
+},
+"2026-12-03T11:00:00Z": {
+"g": 64,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T11:49:57.658Z"
+},
+"2026-12-03T12:00:00Z": {
+"g": 62,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T12:50:28.271Z"
+},
+"2026-12-03T13:00:00Z": {
+"g": 64,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T13:49:49.286Z"
+},
+"2026-12-03T14:00:00Z": {
+"g": 61,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T14:50:34.637Z"
+},
+"2026-12-03T15:00:00Z": {
+"g": 61,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T15:49:54.310Z"
+},
+"2026-12-03T16:00:00Z": {
+"g": 62,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T16:20:13.610Z"
+},
+"2026-12-03T17:00:00Z": {
+"g": 59,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T17:49:20.857Z"
+},
+"2026-12-03T18:00:00Z": {
+"g": 59,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T18:49:42.797Z"
+},
+"2026-12-03T19:00:00Z": {
+"g": 56,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T19:50:04.946Z"
+},
+"2026-12-03T20:00:00Z": {
+"g": 56,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T20:50:10.801Z"
+},
+"2026-12-03T21:00:00Z": {
+"g": 51,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T21:19:44.045Z"
+},
+"2026-12-03T22:00:00Z": {
+"g": 50,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T22:49:36.736Z"
+},
+"2026-12-03T23:00:00Z": {
+"g": 52,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-03T23:49:37.201Z"
+},
+"2026-12-04T00:00:00Z": {
+"g": 57,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T00:49:28.990Z"
+},
+"2026-12-04T01:00:00Z": {
+"g": 57,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T01:49:44.969Z"
+},
+"2026-12-04T02:00:00Z": {
+"g": 61,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T02:50:00.068Z"
+},
+"2026-12-04T03:00:00Z": {
+"g": 64,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T03:49:43.520Z"
+},
+"2026-12-04T04:00:00Z": {
+"g": 67,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T04:19:47.886Z"
+},
+"2026-12-04T05:00:00Z": {
+"g": 71,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T05:49:27.371Z"
+},
+"2026-12-04T06:00:00Z": {
+"g": 76,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T06:20:17.237Z"
+},
+"2026-12-04T08:00:00Z": {
+"g": 94,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T08:35:09.124Z"
+},
+"2026-12-04T09:00:00Z": {
+"g": 97,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T09:19:33.896Z"
+},
+"2026-12-04T10:00:00Z": {
+"g": 94,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T10:25:13.483Z"
 }
 },
 "historyAt": null,
 "absent": [],
-"latestAt": 1795779196.2560608
+"latestAt": 1796381155.8923268
 }

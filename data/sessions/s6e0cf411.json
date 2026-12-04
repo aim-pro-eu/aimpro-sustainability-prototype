@@ -1,0 +1,346 @@
+{
+ "_conformsTo": "Core (models/core_metamodel.txt, the Jjodel metamodel 'sustainability')",
+ "objects": [
+  {
+   "_class": "Core::Session",
+   "id": "s6e0cf411",
+   "actor": "learner-1",
+   "startedAt": "2026-12-03T09:57:25",
+   "device": "DeviceContext_0",
+   "zone": "FR",
+   "objectives": [
+    "G03",
+    "G06",
+    "G23"
+   ],
+   "constraints": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "activities": [
+    {
+     "_class": "Core::Activity",
+     "id": "A1",
+     "startedAt": "2026-12-03T09:57:34.139",
+     "type": "password_strength",
+     "constraints": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "events": [
+      {
+       "_class": "Core::ActivityEvent",
+       "id": "EV1",
+       "kind": "provenance-opened",
+       "time": "2026-12-03T09:57:58.702",
+       "about": "i1"
+      }
+     ],
+     "observations": [
+      {
+       "_class": "Core::Observation",
+       "id": "O1",
+       "positive": true,
+       "text": "A small model was used for “Check password strength”, which is enough for it.",
+       "time": "2026-12-03T09:57:37.485",
+       "by": "OR-G03-SUFFICIENT",
+       "about": "i1"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O2",
+       "positive": false,
+       "text": "A question of this kind can be answered from a local password-strength checker without calling a model.",
+       "time": "2026-12-03T09:57:37.485",
+       "by": "OR-G23-ALTERNATIVE",
+       "about": "i1"
+      },
+      {
+       "_class": "Core::Observation",
+       "id": "O3",
+       "positive": true,
+       "text": "Looked at how the figure of i1 was obtained.",
+       "time": "2026-12-03T09:57:58.703",
+       "by": "OR-G06-PROVENANCE",
+       "about": "i1",
+       "on": "EV1"
+      }
+     ],
+     "calls": [
+      {
+       "_class": "Core::Workflow",
+       "id": "i1",
+       "issuedAt": "2026-12-03T09:57:34.139",
+       "input": "Why is 'P@ssw0rd' a weak password?",
+       "mode": "SEQUENTIAL",
+       "steps": [
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.r",
+         "issuedAt": "2026-12-03T09:57:34.139",
+         "purpose": "activity recognition",
+         "model": "nomic-embed-text",
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.r-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.r-E",
+             "name": "Intent agent energy",
+             "unit": "Wh",
+             "value": 0.00013832474719666335,
+             "confidence": "MEASURED",
+             "source": "over 0.3 s: GPU 0 J and memory 0 J above idle, CPU 0 J (15% of 2 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-12-03T09:57:33.793",
+             "endTime": "2026-12-03T09:57:34.139",
+             "scope": "PROCESS",
+             "measuredBy": "MI-IOREPORT",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.r-C",
+             "name": "Intent agent CO2",
+             "unit": "gCO2e",
+             "value": 8.852783820586454e-06,
+             "confidence": "MEASURED",
+             "source": "energy x 64 gCO2/kWh (FR, Electricity Maps, 2026-12-03 08:00-09:00 UTC, measured hour)",
+             "startTime": "2026-12-03T09:57:33.793",
+             "endTime": "2026-12-03T09:57:34.139",
+             "derivedFrom": "i1.r-E",
+             "usingIntensity": "EM-FR-2026-12-03T08Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.r-E-XS",
+             "name": "activity recognition energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0006496149176359177,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 6.76 W over 1 sample of 2 s covering 100% of the call, times its duration",
+             "startTime": "2026-12-03T09:57:33.793",
+             "endTime": "2026-12-03T09:57:34.139",
+             "scope": "SYSTEM",
+             "measuredBy": "MI-POWERMETRICS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i1.r-E"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.r-E-XP",
+             "name": "activity recognition energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.00012071198413948218,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 1.26 W over 1 sample of 2 s covering 100% of the call, times its duration",
+             "startTime": "2026-12-03T09:57:33.793",
+             "endTime": "2026-12-03T09:57:34.139",
+             "scope": "PROCESS",
+             "measuredBy": "MI-POWERMETRICS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i1.r-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)"
+            }
+           ],
+           "parts": []
+          },
+          "result": "{\"activity\": \"password_strength\", \"score\": 0.812, \"margin\": 0.278, \"method\": \"embedding similarity (nomic-embed-text)\", \"continued\": null, \"overridden\": false}"
+         }
+        },
+        {
+         "_class": "Core::ModelCall",
+         "id": "i1.a",
+         "issuedAt": "2026-12-03T09:57:37.483",
+         "purpose": "answer",
+         "model": "gemma3:4b",
+         "promptTokens": 143,
+         "outputTokens": 28,
+         "returns": {
+          "_class": "Core::Response",
+          "consumption": {
+           "_class": "Core::Consumption",
+           "id": "i1.a-T",
+           "metrics": [
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E",
+             "name": "Interaction i1 energy",
+             "unit": "Wh",
+             "value": 0.008089433767411856,
+             "confidence": "MEASURED",
+             "source": "over 3.3 s: GPU 13 J and memory 4 J above idle, CPU 10 J (27% of 38 J); chip only. Screen, storage and power supply losses are not included",
+             "startTime": "2026-12-03T09:57:34.180",
+             "endTime": "2026-12-03T09:57:37.483",
+             "scope": "PROCESS",
+             "measuredBy": "MI-IOREPORT",
+             "baselineSubtracted": true,
+             "measuredOn": "DeviceContext_0",
+             "allocationRule": "GPU, memory and neural engine energy above their idle level, plus the share of CPU energy equal to the model runner's share of CPU time"
+            },
+            {
+             "_class": "Core::CO2EmissionMetric",
+             "id": "i1.a-C",
+             "name": "Interaction i1 CO2",
+             "unit": "gCO2e",
+             "value": 0.0005177237611143588,
+             "confidence": "MEASURED",
+             "source": "energy x 64 gCO2/kWh (FR, Electricity Maps, 2026-12-03 08:00-09:00 UTC, measured hour)",
+             "startTime": "2026-12-03T09:57:34.180",
+             "endTime": "2026-12-03T09:57:37.483",
+             "derivedFrom": "i1.a-E",
+             "usingIntensity": "EM-FR-2026-12-03T08Z"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E-XS",
+             "name": "answer energy, whole machine (powermetrics)",
+             "unit": "Wh",
+             "value": 0.012878539921577014,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 14.04 W over 2 samples of 2 s covering 80% of the call, times its duration",
+             "startTime": "2026-12-03T09:57:34.180",
+             "endTime": "2026-12-03T09:57:37.483",
+             "scope": "SYSTEM",
+             "measuredBy": "MI-POWERMETRICS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i1.a-E"
+            },
+            {
+             "_class": "Core::EnergyConsumptionMetric",
+             "id": "i1.a-E-XP",
+             "name": "answer energy, Ollama runner processes (powermetrics)",
+             "unit": "Wh",
+             "value": 0.0016605482734026165,
+             "confidence": "MEASURED",
+             "source": "powermetrics: mean 1.81 W over 2 samples of 2 s covering 80% of the call, times its duration",
+             "startTime": "2026-12-03T09:57:34.180",
+             "endTime": "2026-12-03T09:57:37.483",
+             "scope": "PROCESS",
+             "measuredBy": "MI-POWERMETRICS",
+             "baselineSubtracted": false,
+             "measuredOn": "DeviceContext_0",
+             "corroborates": "i1.a-E",
+             "allocationRule": "share of the measured CPU and GPU power by each process's CPU and GPU time (powermetrics_bridge.py)"
+            }
+           ],
+           "parts": []
+          },
+          "result": "Let’s think about what makes a password “strong.” What characteristics would you want a password to have to be difficult to guess?"
+         }
+        }
+       ],
+       "rules": [
+        "CR-ENERGY-SUM",
+        "CR-CO2-SUM"
+       ],
+       "returns": {
+        "_class": "Core::Response",
+        "consumption": {
+         "_class": "Core::Consumption",
+         "id": "i1-T",
+         "metrics": [
+          {
+           "name": "sum of i1",
+           "unit": "Wh",
+           "value": 0.008227758514608519,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s) by CR-ENERGY-SUM",
+           "startTime": "2026-12-03T09:57:33.793",
+           "endTime": "2026-12-03T09:57:37.483",
+           "_class": "Core::EnergyConsumptionMetric",
+           "id": "i1-E",
+           "scope": "PROCESS",
+           "baselineSubtracted": true,
+           "measuredOn": "DeviceContext_0",
+           "measuredBy": "MI-IOREPORT"
+          },
+          {
+           "_class": "Core::CO2EmissionMetric",
+           "id": "i1-C",
+           "name": "sum of i1",
+           "unit": "gCO2e",
+           "value": 0.0005265765449349452,
+           "confidence": "MEASURED",
+           "source": "sum of 2 step(s), each with the carbon intensity of its hour (Electricity Maps)",
+           "startTime": "2026-12-03T09:57:33.793",
+           "endTime": "2026-12-03T09:57:37.483",
+           "derivedFrom": "i1-E",
+           "usingIntensity": "EM-FR-2026-12-03T08Z"
+          }
+         ],
+         "parts": [
+          "i1.r-T",
+          "i1.a-T"
+         ]
+        },
+        "result": "Let’s think about what makes a password “strong.” What characteristics would you want a password to have to be difficult to guess?"
+       }
+      }
+     ]
+    }
+   ],
+   "violations": [],
+   "annotations": [
+    {
+     "_class": "Core::Annotation",
+     "source": "core",
+     "key": "domain",
+     "value": "aimpro"
+    }
+   ],
+   "context": "cybersecurity_threats_passwords_and_encr"
+  },
+  {
+   "id": "DeviceContext_0",
+   "deviceType": "LAPTOP",
+   "cpuClass": "Apple M5 Max",
+   "gpuClass": "Apple M5 Max (integrated)",
+   "ramGb": 36,
+   "zone": "FR",
+   "instruments": [
+    "MI-IOREPORT",
+    "MI-POWERMETRICS",
+    "MI-ESTIMATE-MODEL"
+   ],
+   "_class": "Core::DeviceContext"
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "gemma3:4b",
+   "name": "gemma3:4b",
+   "sizeClass": "small",
+   "inferenceMode": "STREAMING",
+   "runsOn": "DeviceContext_0",
+   "parameterSize": "3.9B",
+   "baselineEnergyWhPerToken": 0.00015432485585849425
+  },
+  {
+   "_class": "Core::AIModelProfile",
+   "id": "nomic-embed-text",
+   "name": "nomic-embed-text",
+   "sizeClass": "embedding",
+   "inferenceMode": "SINGLE",
+   "runsOn": "DeviceContext_0"
+  },
+  {
+   "_class": "Core::CarbonIntensity",
+   "id": "EM-FR-2026-12-03T08Z",
+   "zone": "FR",
+   "validFrom": "2026-12-03T09:00",
+   "validTo": "2026-12-03T09:59",
+   "gCO2PerKWh": 64.0,
+   "estimated": false,
+   "source": "Electricity Maps (API v4), lifecycle emission factors, hour 08:00-09:00 UTC, measured; updated 2026-12-03T10:05"
+  }
+ ]
+}
