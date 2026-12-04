@@ -11,13 +11,26 @@
 <div class="page">
 <div class="pagehead">
   <div><h1 id="pagetitle">New scenario</h1>
-  <p class="lede">Choose the activities in which learners may use AI, the green competencies the scenario works on, and the limits
+  <p class="lede">Choose the activities in which learners may use AI, the competencies the scenario works on, and the limits
   you want to hold. The expected footprint is computed before anyone runs anything.</p></div>
   <div class="actions"><span id="saved" class="small"></span><button class="primary" id="save">Save the scenario</button></div>
 </div>
 
 <div class="teach">
 <main class="panel">
+  <section id="brief">
+    <h2>Start from a brief</h2>
+    <p class="small">Optional. Local models search the activity catalogue, propose a scenario, check it against your energy limit, revise it
+    if needed and draft one task per activity. The proposal fills the sheet below; nothing is saved until you save it.</p>
+    <div class="field"><label for="b_text">Brief</label><textarea id="b_text" rows="3"></textarea></div>
+    <div class="field"><label for="b_aud">Audience</label><input type="text" id="b_aud"></div>
+    <div class="field"><label for="b_min">Minutes</label><input type="number" id="b_min" min="1" value="90"></div>
+    <div class="field"><label for="b_wh">Limit per learner (Wh)</label><input type="number" id="b_wh" min="0" step="any" value="1.5"></div>
+    <div class="field"><label for="b_zone">Where it runs</label><select id="b_zone"></select></div>
+    <div class="field"><label for="b_who">Your name</label><input type="text" id="b_who" value="tutor-1"></div>
+    <p><button id="b_go">Propose a scenario</button> <span id="b_state" class="small"></span></p>
+  </section>
+  <section id="designrec" hidden></section>
   <section>
     <h2><span class="n">1</span>Scenario</h2>
     <div class="field"><label for="name">Name</label><input type="text" id="name"></div>
@@ -36,14 +49,14 @@
       <tbody id="acts"></tbody>
     </table>
     <p class="small" style="margin-top:8px">The last three columns are working assumptions of the catalogue. They drive the estimate and the feedback to learners.</p>
+    <div id="tasks"></div>
   </section>
 
   <section>
-    <h2><span class="n">3</span>Green competencies</h2>
-    <table>
-      <thead><tr><th></th><th>Competency</th><th style="width:42%">GreenComp competence and statements</th><th>What counts as evidence in a session</th></tr></thead>
-      <tbody id="comps"></tbody>
-    </table>
+    <h2><span class="n">3</span>Competencies</h2>
+    <p class="small" style="margin-bottom:10px">The 104 competencies of the AIM-PRO catalogue, by category. Only G01, G03, G06 and G23 have
+    observation rules, so only they collect evidence during a session; the others are recorded as objectives of the scenario.</p>
+    <div id="comps"></div>
     <p class="small" style="margin-top:8px">Knowledge (K), skill (S) and attitude (A) statements from GreenComp (Bianchi et al., 2022, Appendix 2).
     Individual initiative is numbered 4.3 as in its Table 1; Appendix 2 numbers it 4.2.</p>
   </section>
@@ -93,6 +106,7 @@ const EVIDENCE = {
   G06: 'The learner opens how a figure was obtained.',
   G23: 'Repeated prompts, questions the documentation answers, long answers.'
 };
+const openCats = new Set(['Green']), closedCats = new Set();   // categories opened or closed by the tutor, kept across redraws
 let meta, sc = { name: '', audience: '', region: 'FR', tutorStyle: 'socratic', activities: [], greenCompetencies: [], constraints: [] };
 const unitOf = m => m === 'CO2' ? 'gCO2e' : m === 'ENERGY' ? 'Wh' : '';
 
@@ -115,6 +129,7 @@ function draw() {
     el('tr', {},
     el('td', {}, el('input', { type: 'checkbox', id: 'a_' + a.id, checked: sc.activities.includes(a.id), onchange: e => {
       sc.activities = meta.catalogue.activities.map(x => x.id).filter(id => id === a.id ? e.target.checked : sc.activities.includes(id));
+      if (sc.tasks) for (const id of Object.keys(sc.tasks)) if (!sc.activities.includes(id)) delete sc.tasks[id];
       sc.constraints.forEach(c => { if (c.targetActivity && !sc.activities.includes(c.targetActivity)) c.targetActivity = null; });
       draw();
     } })),
@@ -124,17 +139,45 @@ function draw() {
     el('td', { class: 'r' }, String(a.typicalOutputTokens)))]).filter(Boolean));
   if (!visible.length) $('#acts').append(el('tr', { class: 'empty' }, el('td', { colspan: 5 }, 'No activity chosen yet. Pick a subject above.')));
 
-  $('#comps').replaceChildren(...meta.catalogue.competencies.map(c => el('tr', {},
+  $('#tasks').replaceChildren(...(sc.tasks ? [el('h3', { style: 'margin-top:20px' }, 'Tasks for the learners'),
+    ...sc.activities.map(id => el('div', { class: 'field', style: 'grid-template-columns:150px minmax(0,1fr)' },
+      el('label', { for: 't_' + id }, meta.catalogue.activities.find(a => a.id === id).name),
+      el('textarea', { id: 't_' + id, rows: 3, oninput: e => { sc.tasks[id] = e.target.value; refresh(); } }, sc.tasks[id] || '')))] : []));
+
+  const allComps = meta.catalogue.competencies;
+  const chosenText = cat => { const n = allComps.filter(c => c.category === cat && sc.greenCompetencies.includes(c.id)).length; return n ? ` · ${n} chosen` : ''; };
+  const compRow = (c, mapped) => el('tr', {},
     el('td', {}, el('input', { type: 'checkbox', id: 'c_' + c.id, checked: sc.greenCompetencies.includes(c.id), onchange: e => {
-      sc.greenCompetencies = meta.catalogue.competencies.map(x => x.id).filter(id => id === c.id ? e.target.checked : sc.greenCompetencies.includes(id));
+      sc.greenCompetencies = allComps.map(x => x.id).filter(id => id === c.id ? e.target.checked : sc.greenCompetencies.includes(id));
+      $(`#comps details[data-cat="${c.category}"] .chosen`).textContent = chosenText(c.category);
       refresh();
     } })),
-    el('td', {}, el('label', { for: 'c_' + c.id, style: 'font-size:14px;color:var(--ink)' }, c.id + ' ' + c.name)),
-    el('td', {}, c.greenComp.map(g => el('div', { style: 'margin-bottom:6px' },
+    el('td', {}, el('label', { for: 'c_' + c.id, style: 'font-size:14px;color:var(--ink)' }, c.id + ' ' + c.name),
+      el('div', { class: 'small' }, c.description),
+      el('div', { class: 'small' }, `${c.ksa} · ${c.proficiency} · relevance HE ${c.relevance.HE}, VET ${c.relevance.VET}, SME ${c.relevance.SME} · ${c.sourceFrameworks.join(', ')}`)),
+    mapped ? el('td', {}, c.greenComp.map(g => el('div', { style: 'margin-bottom:6px' },
       el('div', {}, g.competence, g.role === 'primary' ? '' : el('span', { class: 'small' }, ' · secondary')),
       g.statements.map(s => el('div', { class: 'small' }, el('b', {}, s.id), ' ', s.text)))),
-      el('span', { class: 'proposed' }, c.mappingStatus)),
-    el('td', {}, EVIDENCE[c.id] || ''))));
+      c.greenComp.length ? el('span', { class: 'proposed' }, c.mappingStatus) : '') : null,
+    mapped ? el('td', {}, EVIDENCE[c.id] || '') : null);
+  const CATS = [['Green', 'Green'], ['Digital', 'Digital'], ['Resilience', 'Resilience and entrepreneurship'], ['Deep_tech', 'Deep tech']];
+  $('#comps').replaceChildren(...CATS.map(([cat, label]) => {
+    const list = allComps.filter(c => c.category === cat), chosen = list.filter(c => sc.greenCompetencies.includes(c.id)).length;
+    const mapped = list.some(c => c.greenComp.length);
+    const box = el('details', { 'data-cat': cat },
+      el('summary', { style: 'cursor:pointer;margin:10px 0 6px;font-size:14px' }, `${label} (${list.length})`,
+        el('span', { class: 'small chosen' }, chosenText(cat))),
+      el('table', {},
+        el('thead', {}, el('tr', {}, el('th', {}), el('th', {}, 'Competency'),
+          mapped ? el('th', { style: 'width:36%' }, 'GreenComp competence and statements') : null,
+          mapped ? el('th', {}, 'What counts as evidence in a session') : null)),
+        el('tbody', {}, list.map(c => compRow(c, mapped)))));
+    box.open = openCats.has(cat) || (chosen > 0 && !closedCats.has(cat));
+    box.addEventListener('toggle', () => {
+      if (box.open) { openCats.add(cat); closedCats.delete(cat); } else { openCats.delete(cat); closedCats.add(cat); }
+    });
+    return box;
+  }));
 
   const E = meta.metamodel.enums;
   const actName = id => id ? meta.catalogue.activities.find(a => a.id === id).name : 'any';
@@ -151,6 +194,70 @@ function draw() {
     el('td', {}, el('button', { class: 'link', onclick: () => { sc.constraints.splice(k, 1); draw(); } }, 'remove')))));
   if (!sc.constraints.length) $('#cons').append(el('tr', {}, el('td', { colspan: 9, class: 'small' }, 'No limit set.')));
   refresh();
+}
+
+// What the design workflow did and what it cost, read from its session record. Nested steps are indented.
+const metricOf = (r, cls) => (r.returns?.consumption?.metrics || []).find(m => m._class === 'Core::' + cls && !m.corroborates);
+function drawDesign(rec, note) {
+  const s = rec.doc.objects[0], act = s.activities[0], wf = act.calls[0];
+  const zone = id => rec.doc.objects.find(o => o.id === id);
+  const rows = (st, deep) => { const e = metricOf(st, 'EnergyConsumptionMetric'), c = metricOf(st, 'CO2EmissionMetric');
+    const what = st.purpose || st.toolName || `${lower(st.mode)} workflow of ${st.steps.length} calls`;
+    return [el('tr', {}, el('td', { style: `padding-left:${8 + 18 * deep}px` }, what,
+        st.invokes ? el('div', { class: 'small' }, 'invokes ' + st.invokes.join(', ')) : null),
+      el('td', {}, st.id), el('td', {}, st._class.split('::')[1]), el('td', {}, st.model || ''), el('td', { class: 'r' }, st.outputTokens != null ? String(st.outputTokens) : ''),
+      el('td', { class: 'r', title: e?.source || '' }, e ? (e.value < 5e-6 ? '< 0.01 mWh' : fmtWh(e.value)) : ''), el('td', { class: 'r', title: c ? zone(c.usingIntensity)?.source || '' : '' }, c ? (c.value < 5e-6 ? '< 0.01 mg' : fmtG(c.value)) : ''),
+      el('td', { class: 'small' }, e ? lower(e.confidence) : '')), ...(st.steps || []).flatMap(x => rows(x, deep + 1))]; };
+  const e = metricOf(wf, 'EnergyConsumptionMetric'), c = metricOf(wf, 'CO2EmissionMetric');
+  const box = $('#designrec');
+  box.hidden = false;
+  box.replaceChildren(el('h2', {}, 'How this scenario was proposed'), ...(note ? [el('p', {}, note)] : []),
+    el('p', { class: 'small' }, `${s.actor}: “${wf.input}”`),
+    el('div', { class: 'scrollx' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Step'), el('th', {}, 'Id'), el('th', {}, 'Kind'), el('th', {}, 'Model'),
+        el('th', { class: 'r' }, 'Tokens out'), el('th', { class: 'r' }, 'Energy'), el('th', { class: 'r' }, 'CO2'), el('th', {}, 'Obtained'))),
+      el('tbody', {}, wf.steps.flatMap(x => rows(x, 0))),
+      el('tfoot', {}, el('tr', {}, el('td', { colspan: 5 }, 'Designing the scenario'), el('td', { class: 'r' }, e ? fmtWh(e.value) : ''), el('td', { class: 'r' }, c ? fmtG(c.value) : ''),
+        el('td', { class: 'small' }, e ? lower(e.confidence) : ''))))),
+    el('p', { class: 'small ' + (rec.conformance.length ? 'bad' : '') }, rec.conformance.length ? `Does not conform: ${rec.conformance.slice(0, 3).join('; ')}`
+      : 'Session ' + s.id + ' conforms to the metamodel.' + (act.events.length ? ' Decision of the tutor: ' + act.events.map(x => x.kind.replace(/-/g, ' ')).join(', ') + '.' : '')),
+    el('details', {}, el('summary', { class: 'small' }, 'Model records of this session'), tree({ _class: 'session model', objects: rec.doc.objects })));
+}
+
+async function propose() {
+  const say = t => $('#b_state').textContent = t, names = { searchCatalogue: 'searched the catalogue', plan: 'planned', estimateFootprint: 'estimated the footprint',
+    validateScenario: 'validated the plan', revise: 'revised the plan', PARALLEL: 'drafted the tasks' };
+  $('#b_go').disabled = true;
+  say('Working…');
+  try {
+    const r = await fetch('/api/design', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brief: $('#b_text').value,
+      audience: $('#b_aud').value, durationMin: $('#b_min').value, budgetWh: $('#b_wh').value, region: $('#b_zone').value, tutor: $('#b_who').value }) });
+    if (!r.ok) throw new Error('The server does not know this function yet. Restart server.py.');
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const l of lines.filter(Boolean)) {
+        const m = JSON.parse(l);
+        if (m.type === 'error') say(m.error);
+        if (m.type === 'step' && names[m.what]) say(`Working… ${names[m.what]}.`);
+        if (m.type === 'done') {
+          sc = m.scenario;
+          for (const k of ['name', 'audience', 'region', 'tutorStyle']) $('#' + k).value = sc[k] || '';
+          $('#subj').value = '*chosen';
+          drawDesign(m.record, m.rationale);
+          const x = m.estimate;
+          say(`Proposal ready, not saved. ${m.revisions ? `Revised ${m.revisions === 1 ? 'once' : m.revisions + ' times'}. ` : ''}Expected per learner: ${fmtWh(x.allLargeWh)} on the large model, `
+            + (x.holds ? 'within your limit.' : 'still over your limit: remove an activity or raise the limit.') + (m.errors.length ? ' To fix: ' + m.errors.join(' ') : ''));
+          draw();
+        }
+      }
+    }
+  } catch (e) { say(e instanceof TypeError ? 'The server did not answer. Is server.py running?' : e.message); }
+  $('#b_go').disabled = false;
 }
 
 let timer;
@@ -188,6 +295,7 @@ function refresh() {
       $('#est').replaceChildren();
       return;
     }
+    if (r.error) { $('#est').replaceChildren(el('p', { class: 'small' }, r.error)); return; }
     const less = r.totalWh ? Math.round(100 * (1 - r.soberWh / r.totalWh)) : 0;
     $('#est').replaceChildren(
       el('table', {},
@@ -213,8 +321,13 @@ function refresh() {
   meta = await api('/api/meta');
   $('#region').append(...[...meta.catalogue.gridZones].sort((a, b) => a.name.localeCompare(b.name))
     .map(z => el('option', { value: z.code }, `${z.name} · ${z.code}`)));
+  $('#b_zone').append(...[...$('#region').options].map(o => o.cloneNode(true)));
+  $('#b_zone').value = 'FR';
+  $('#b_go').onclick = propose;
   if (param('scenario')) sc = (await api('/api/scenarios')).find(s => s.id === param('scenario')) || sc;
   sc.tutorStyle = sc.tutorStyle || 'socratic';
+  if (sc.id) $('#brief').hidden = true;
+  if (sc.designSession) api('/api/designs/' + sc.designSession).then(r => { if (r.doc) drawDesign(r); });
   if (sc.id) { $('#pagetitle').textContent = 'Scenario sheet'; setContext(sc, 'sheet'); }
   for (const k of ['name', 'audience', 'region', 'tutorStyle']) {
     $('#' + k).value = sc[k] || '';
@@ -233,6 +346,8 @@ function refresh() {
     $('#pagetitle').textContent = 'Scenario sheet';
     setContext(r, 'sheet');
     $('#saved').textContent = 'Saved.';
+    $('#brief').hidden = true;
+    if (r.designSession) api('/api/designs/' + r.designSession).then(d => { if (d.doc) drawDesign(d); });
     draw();
   };
   draw();

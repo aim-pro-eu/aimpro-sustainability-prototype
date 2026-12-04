@@ -405,10 +405,10 @@
 "estimated": true,
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
-"updatedAt": "2026-12-04T10:25:13.483Z"
+"updatedAt": "2026-12-04T10:49:21.001Z"
 }
 },
 "historyAt": null,
 "absent": [],
-"latestAt": 1796381155.8923268
+"latestAt": 1796381981.777662
 }

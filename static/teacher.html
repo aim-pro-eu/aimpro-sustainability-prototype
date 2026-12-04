@@ -295,6 +295,7 @@ function refresh() {
       $('#est').replaceChildren();
       return;
     }
+    if (r.error) { $('#est').replaceChildren(el('p', { class: 'small' }, r.error)); return; }
     const less = r.totalWh ? Math.round(100 * (1 - r.soberWh / r.totalWh)) : 0;
     $('#est').replaceChildren(
       el('table', {},

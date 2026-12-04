@@ -210,13 +210,15 @@ function ledger() {
     el('dt', {}, `${c.id} ${c.name}`),
     el('dd', {}, c.positive + c.negative === 0 ? 'no evidence yet'
       : `${c.positive} in favour, ${c.negative} to work on`),
-    el('dd', { class: 'small', title: (c.greenComp || []).flatMap(g => g.statements.map(s => `${g.competence} ${s.id}: ${s.text}`)).join('\n') },
-      'GreenComp: ' + gcShort(c.greenComp))]));
+    (c.greenComp || []).length
+      ? el('dd', { class: 'small', title: c.greenComp.flatMap(g => g.statements.map(s => `${g.competence} ${s.id}: ${s.text}`)).join('\n') },
+        'GreenComp: ' + gcShort(c.greenComp))
+      : el('dd', { class: 'small' }, c.description || '')]));
   scoreboard();
   const max = Math.max(0, ...Object.values(d.perActivity).map(p => p.wh)) || 1;
   $('#acts').replaceChildren(...scenario.activities.map(id => {
     const a = meta.catalogue.activities.find(x => x.id === id), p = d.perActivity[id];
-    return el('tr', {}, el('td', {}, a.name, p ? meter(p.wh, max) : null),
+    return el('tr', {}, el('td', {}, a.name, scenario.tasks?.[id] ? el('div', { class: 'small' }, scenario.tasks[id]) : null, p ? meter(p.wh, max) : null),
       el('td', { class: 'r' }, p ? String(p.n) : '–'), el('td', { class: 'r' }, p ? fmtWh(p.wh) : ''));
   }));
 }

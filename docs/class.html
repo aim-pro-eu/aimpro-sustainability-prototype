@@ -261,7 +261,9 @@ function compTable(S) {
     el('tbody', {}, V.competencies.map(c => {
       const o = S.observations.filter(x => x.competency === c.id);
       return el('tr', {},
-        el('td', {}, `${c.id} ${c.name}`, el('div', { class: 'small', title: (c.greenComp || []).flatMap(g => g.statements.map(x => `${g.competence} ${x.id}: ${x.text}`)).join('\n') }, 'GreenComp ' + gcShort(c.greenComp))),
+        el('td', {}, `${c.id} ${c.name}`, (c.greenComp || []).length
+          ? el('div', { class: 'small', title: c.greenComp.flatMap(g => g.statements.map(x => `${g.competence} ${x.id}: ${x.text}`)).join('\n') }, 'GreenComp ' + gcShort(c.greenComp))
+          : el('div', { class: 'small' }, 'No observation rule yet')),
         el('td', { class: 'r' }, `${new Set(o.map(x => x.session)).size} of ${s}`),
         el('td', { class: 'r' }, String(o.filter(x => x.positive).length)),
         el('td', { class: 'r' }, String(o.filter(x => !x.positive).length)));
@@ -293,7 +295,7 @@ function render() {
       el('p', { class: 'small' }, 'Sorted by energy. Medians compare answers of the same activity across model sizes.'), byActivity(S)),
     el('div', { class: 'section two' },
       el('div', {}, el('h2', {}, 'Limits'), el('p', { class: 'small' }, 'As set on the scenario sheet.'), limitsTable(S)),
-      el('div', {}, el('h2', {}, 'Green competencies'),
+      el('div', {}, el('h2', {}, 'Competencies'),
         el('p', { class: 'small' }, 'What the sessions recorded, not a mark. Hover a GreenComp line for the statements.'), compTable(S))));
   strip(S, chart);
 }

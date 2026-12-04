@@ -2743,10 +2743,10 @@
 "estimated": true,
 "method": "TIME_SLICER_AVERAGE",
 "factor": "lifecycle",
-"updatedAt": "2026-12-04T10:25:10.798Z"
+"updatedAt": "2026-12-04T10:49:35.139Z"
 }
 },
 "historyAt": 1796379354.602877,
 "absent": [],
-"latestAt": 1796381155.800106
+"latestAt": 1796381981.8647869
 }
