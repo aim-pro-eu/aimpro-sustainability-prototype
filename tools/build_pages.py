@@ -62,6 +62,9 @@ def main():
         if f.startswith("att-") and f.endswith(".json"):
             paths.append("/api/attempts/" + f[:-5])
     paths += ["/api/designs"] + ["/api/designs/" + d for d in get("/api/designs")]
+    alm = get("/api/alm/runs")
+    paths += ["/api/alm/runs"] + ["/api/alm/runs/" + urllib.parse.quote(r["request"], safe="") for r in alm]
+    paths += ["/api/sessions/%s/model" % s for s in sorted({r["session"] for r in alm})]
     for p in paths:
         save(p, get(p))
     for sc in get("/api/scenarios"):      # a scenario's estimate is a POST without side effects

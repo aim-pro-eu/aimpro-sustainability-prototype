@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALM agents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="page">
+<div class="pagehead">
+  <div><h1>ALM agents</h1>
+  <p class="lede">The third domain on the same metamodel: the agents of the AIM-PRO ALM prototype. Each job or learner request is an
+  activity; each run of their orchestrator is a workflow of the lead's model calls, the specialist steps that invoke model calls,
+  and the retrievals. Local calls are measured; OpenRouter calls are estimated from tokens.</p></div>
+</div>
+<div class="review">
+  <aside>
+    <table class="attempts">
+      <thead><tr><th>Run</th><th>Models</th><th class="r">Energy</th></tr></thead>
+      <tbody id="list"><tr class="empty"><td colspan="3">Loading…</td></tr></tbody>
+    </table>
+    <p class="small" style="margin-top:16px">Runs are recorded when the ALM copy uses the <code>aimpro-local</code> or
+    <code>aimpro-openrouter</code> profile (<code>design/2026-12-04-alm-integration-plan.md</code>).</p>
+  </aside>
+  <main id="detail"></main>
+</div>
+</div>
+
+<script src="common.js"></script>
+<script>
+$('#top').replaceWith(topbar('alm.html'));
+const when = t => new Date(t).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const wh = c => c && c.energyWh != null ? fmtWh(c.energyWh) + (c.confidence === 'MEASURED' ? '' : ' (' + c.confidence.toLowerCase() + ')') : '–';
+
+async function show(req) {
+  const r = await api('/api/alm/runs/' + encodeURIComponent(req));
+  $('#detail').replaceChildren(
+    el('h2', {}, (r.label ? r.label + ' · ' : '') + r.type.replace('alm_', '')),
+    el('p', { class: 'small' }, 'Request ' + r.request + ' · context ' + r.context + ' · ',
+      el('a', { href: 'model.html?session=' + r.session }, 'instance model'),
+      r.conformance.length ? el('span', { class: 'bad' }, ' · ' + r.conformance.length + ' conformance error(s)') : ' · conforms'),
+    ...r.runs.map(run => el('div', {},
+      el('h3', {}, 'Run ' + run.workflow + ': ' + wh(run.total) + (run.total && run.total.co2g != null ? ' · ' + fmtG(run.total.co2g) : '')),
+      el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Step'), el('th', {}, 'Agent or tool'), el('th', {}, 'Model'),
+          el('th', { class: 'r' }, 'Tokens in/out'), el('th', { class: 'r' }, 'Energy'))),
+        el('tbody', {}, run.steps.map(s => el('tr', {},
+          el('td', {}, s.id + (s.invokes.length ? ' → ' + s.invokes.join(', ') : '')),
+          el('td', {}, s.tool || s.agent || '', s.role ? el('div', { class: 'small' }, s.role) : null, s.error ? el('div', { class: 'small bad' }, s.error) : null),
+          el('td', {}, s.model ? s.model + (s.route === 'openrouter' ? ' (OpenRouter)' : '') : ''),
+          el('td', { class: 'r' }, s.kind === 'ModelCall' && s.promptTokens != null && s.outputTokens != null ? s.promptTokens + '/' + s.outputTokens : '–'),
+          el('td', { class: 'r' }, wh(s.consumption)))))))),
+    r.violations.length ? el('div', {}, el('h3', {}, 'Limits'), ...r.violations.map(v =>
+      el('div', { class: 'small' }, `${v.constraint}, ${v.phase} ${v.request}: ${v.policyApplied.toLowerCase()}` + (v.note ? ' (' + v.note + ')' : '')))) : '',
+    r.observations.length ? el('div', {}, el('h3', {}, 'Observations'), ...r.observations.map(o => el('div', { class: 'small' }, o.text))) : '');
+}
+
+(async () => {
+  const runs = await api('/api/alm/runs');
+  $('#list').replaceChildren(...(runs.length ? runs.map(r => el('tr', { style: 'cursor:pointer', onclick: () => show(r.request) },
+    el('td', {}, el('b', {}, r.label || r.type.replace('alm_', '')), el('div', { class: 'small' }, when(r.started) + (r.violations ? ' · ' + r.violations + ' limit event(s)' : ''))),
+    el('td', {}, r.routes.join(', ')),
+    el('td', { class: 'r' }, r.finished ? wh(r) : 'running'))) : [el('tr', { class: 'empty' }, el('td', { colspan: 3 }, 'No run recorded yet.'))]));
+  if (runs.length) show(runs[0].request);
+})();
+</script>
+</body>
+</html>
