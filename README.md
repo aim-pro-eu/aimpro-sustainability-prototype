@@ -20,7 +20,7 @@ Three domains run on it here:
   `/api/alm/events`; each run becomes a workflow of the lead's calls, the specialist steps and the retrievals.
   Local calls are measured, OpenRouter calls estimated from tokens (`alm.html`, `GET /api/alm/runs`).
 
-**Read-only demo:** https://ricksonsimioni.github.io/aimpro-sustainability-prototype/ shows the recorded sessions,
+**Read-only demo:** https://aim-pro-eu.github.io/aimpro-sustainability-prototype/ shows the recorded sessions,
 class results, assessments, coding sessions and the metamodel. Asking the tutor, assessing and reviewing need the
 local server and models.
 
@@ -38,7 +38,8 @@ local server and models.
 - `Objective` (linked to external frameworks through `ExternalRef`), `ObservationRule` (conditions as model elements),
   `SustainabilityConstraint`, `Annotation` for what only one domain records.
 
-`models/instances/` holds one recorded session of each domain as a self-contained instance model.
+`models/instances/` holds the instance model of each article scenario (student session, tutor's design workflow, developer session,
+ALM learning and preparation runs, plus an earlier VS Code chat), each self-contained; the same models are in the Jjodel project.
 
 The 104 competencies of the AIM-PRO catalogue (Digital, Green, Resilience, Deep tech; the Jjodel model "AIM-PRO Catalogue")
 are `Objective`s in `models/aimpro_model.json` and are listed in `models/catalogue.json`. A scenario can work on any of them;

@@ -2865,14 +2865,35 @@
 "updatedAt": "2026-12-09T09:50:42.881Z"
 },
 "2026-12-09T10:00:00Z": {
-"g": 61,
+"g": 60,
 "estimated": true,
 "method": "TIME_SLICER_AVERAGE",
 "factor": "lifecycle",
-"updatedAt": "2026-12-09T10:19:41.349Z"
+"updatedAt": "2026-12-09T10:49:40.502Z"
+},
+"2026-12-09T11:00:00Z": {
+"g": 58,
+"estimated": true,
+"method": "TIME_SLICER_AVERAGE",
+"factor": "lifecycle",
+"updatedAt": "2026-12-09T11:49:31.841Z"
+},
+"2026-12-09T12:00:00Z": {
+"g": 57,
+"estimated": true,
+"method": "TIME_SLICER_AVERAGE",
+"factor": "lifecycle",
+"updatedAt": "2026-12-09T12:49:39.696Z"
+},
+"2026-12-09T13:00:00Z": {
+"g": 58,
+"estimated": true,
+"method": "TIME_SLICER_AVERAGE",
+"factor": "lifecycle",
+"updatedAt": "2026-12-09T13:19:58.918Z"
 }
 },
 "historyAt": 1796404244.088268,
 "absent": [],
-"latestAt": 1796812629.312632
+"latestAt": 1796823079.596929
 }
