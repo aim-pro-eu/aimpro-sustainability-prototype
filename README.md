@@ -6,7 +6,7 @@ carbon intensity of the grid at the hour of the call, and how each figure was ob
 domain; a domain adds instances (activity types, objectives, observation rules, measurement instruments) and
 annotations, not classes.
 
-Two domains run on it here:
+Three domains run on it here:
 
 - **AIM-PRO learning scenarios.** A learner works with a Socratic tutor on a local model. The pages show what each
   answer cost, give feedback tied to green competencies, and an assessment agent and an educator turn the
@@ -15,6 +15,10 @@ Two domains run on it here:
   limit, and the tutor edits and saves it. Its own cost is recorded too (`data/designs/`).
 - **A coding agent in VS Code.** An offline chat and task agent (local models only) that knows the open file,
   proposes changes as a diff, and records each command as a workflow of tool calls and model calls.
+- **The agents of the AIM-PRO ALM prototype** ([aim-pro-eu/AIM-PRO-AILiteracy](https://github.com/aim-pro-eu/AIM-PRO-AILiteracy)).
+  A local copy of their repository sends its model calls to `/alm/v1/chat/completions` here and its events to
+  `/api/alm/events`; each run becomes a workflow of the lead's calls, the specialist steps and the retrievals.
+  Local calls are measured, OpenRouter calls estimated from tokens (`alm.html`, `GET /api/alm/runs`).
 
 **Read-only demo:** https://ricksonsimioni.github.io/aimpro-sustainability-prototype/ shows the recorded sessions,
 class results, assessments, coding sessions and the metamodel. Asking the tutor, assessing and reviewing need the
@@ -59,6 +63,14 @@ Optional parts:
 - **A second energy source**: a local InfluxDB fed by `powermetrics` through
   [powerapi-configurator](https://gitlab.inria.fr/qperez/powerapi-configurator) (macOS adaptation). See
   `measurement.json`; each call is also written back to InfluxDB and `grafana/aimpro_ai_calls.json` is a dashboard.
+- **The ALM agents**: their repository is used through a local copy at `../alm-aimpro-copy` (beside this folder)
+  (branch `aimpro-integration`, push disabled), started from upstream commit `7384f359d2b979b51fa8bd63d2e5986906eed4ab`.
+  The bridge is `agent_system/aimpro.py` plus small hooks in their runtime. `aimpro_profile.sh` switches their agents
+  between the profiles `aimpro-local` and `aimpro-openrouter`; `aimpro_runs.sh` runs the comparison questions and
+  `aimpro_ask.sh` one question or teaching draft. They need `SEARCH_BACKEND=mock` (no Qdrant or PostgreSQL), and the seeded delivery must be activated with their CLI before a
+  learning question counts as a LEARNING run. The scripts set `ALM_EVENT_LOG`, which `ask` needs to bind a run
+  (without it every call is refused with `missing_run`). OpenRouter calls use free models only and read the key from
+  `~/.config/aimpro/openrouter_token` (chmod 600), which you create yourself; the project never stores it.
 - **The VS Code agent**: `vscode-extension/run_offline.sh [folder]` starts VS Code with the extension in an isolated,
   offline profile, talking to the server above.
 
@@ -71,6 +83,8 @@ Optional parts:
 | `gateway.py` | The coding domain: the gateway the VS Code extension calls |
 | `designer.py` | The tutor's agentic workflow (tools that invoke models, revisions, a nested parallel workflow) |
 | `agents.py` | Assessment and certification agents (aIm, Attempt, Certification Design records) |
+| `alm_gateway.py`, `alm_events.py`, `alm_report.py` | The ALM domain: the model endpoint and constraints / their events / the run report |
+| `tests/` | Tests of the ALM domain: `python3 -m unittest discover -s tests` |
 | `grid_hourly.py` | Hourly carbon intensity from Electricity Maps |
 | `external_meter.py` | The second energy source (InfluxDB) and the write-back |
 | `static/` | The pages |

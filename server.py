@@ -1129,6 +1129,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
         try:
+            if (path.startswith("/alm/") or path.startswith("/api/alm/")) and self.client_address[0] not in gateway.LOOPBACK:
+                return self.send_json({"error": "local callers only"}, 403)
+            if path == "/alm/v1/models":
+                names = [p["name"] for p in model_profiles() if p.get("installed")] + [o["id"] for o in alm_gateway.DOM.of_class("AIModelProfile")]
+                return self.send_json({"object": "list", "data": [{"id": n, "object": "model", "owned_by": "aimpro"} for n in names]})
+            if path == "/api/alm/runs":
+                q = dict(urllib.parse.parse_qsl(self.path.partition("?")[2]))
+                return self.send_json(alm_report.runs(q.get("context")))
+            m = re.match(r"/api/alm/runs/([\w.:-]+)$", path)
+            if m:
+                try:
+                    return self.send_json(alm_report.run_report(m.group(1)))
+                except KeyError as e:
+                    return self.send_json({"error": str(e.args[0])}, 404)
             if path == "/api/meta":
                 return self.send_json({
                     "metamodel": METAMODEL, "catalogue": CATALOGUE, "models": model_profiles(),
@@ -1167,6 +1181,9 @@ class Handler(BaseHTTPRequestHandler):
                 d = os.path.join(DATA, "scenarios")
                 return self.send_json([load(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith(".json")])
             m = re.match(r"/api/sessions/([\w-]+)(/story|/model)?$", path)
+            if m and m.group(1).startswith("al") and m.group(2) == "/model":
+                doc = alm_gateway.load(m.group(1))
+                return self.send_json({"doc": doc, "conformance": alm_gateway.validate(doc)})
             if m:
                 doc = load_doc(m.group(1))
                 sc = load(scenario_path(CM.session_obj(doc)["context"]))
@@ -1191,6 +1208,19 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         try:
             body = self.body()
+            if path.startswith("/alm/") or path.startswith("/api/alm/"):
+                if self.client_address[0] not in gateway.LOOPBACK:
+                    return self.send_json({"error": "local callers only"}, 403)
+            if path == "/alm/v1/chat/completions":
+                try:
+                    return self.send_json(alm_gateway.chat_completion(body, self.headers))
+                except alm_gateway.Refused as r:
+                    return self.send_json({"error": {"message": str(r), "type": "aimpro_gateway", "code": r.code}}, r.status)
+            if path == "/api/alm/events":
+                try:
+                    return self.send_json(alm_events.receive(body))
+                except ValueError as e:
+                    return self.send_json({"error": str(e)}, 400)
             if path == "/api/estimate":
                 errs = validate_scenario(body)
                 return self.send_json({"errors": errs} if errs else estimate(body))
@@ -1297,12 +1327,17 @@ import gateway  # noqa: E402  (second domain: the coding agent in VS Code)
 gateway.ctx = sys.modules[__name__]
 import designer  # noqa: E402  (the tutor's agentic workflow)
 designer.ctx = sys.modules[__name__]
+import alm_gateway  # noqa: E402  (third domain: the agents of the AIM-PRO ALM prototype)
+alm_gateway.ctx = sys.modules[__name__]
+import alm_events  # noqa: E402
+import alm_report  # noqa: E402
 
 
 if __name__ == "__main__":
     print("AIM-PRO sustainability prototype on http://127.0.0.1:%d" % PORT)
     XM.configure(load, save)
-    records = [(os.path.join(DATA, "sessions"), "aimpro"), (designer.DIR, "aimpro"), (gateway.DIR, "coding")]
+    os.makedirs(alm_gateway.DIR, exist_ok=True)
+    records = [(os.path.join(DATA, "sessions"), "aimpro"), (designer.DIR, "aimpro"), (gateway.DIR, "coding"), (alm_gateway.DIR, "alm")]
     XM.scan(records)
     GH.configure(XM, records)
     XM.PRICE = lambda d: GH.price(d)

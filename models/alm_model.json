@@ -1,0 +1,26 @@
+{
+ "_note": "The ALM domain (agents of aim-pro-eu/AIM-PRO-AILiteracy) as instances of the core metamodel. A run of their agents is a Workflow in an Activity of type alm_preparation or alm_learning; the Wh limits are demonstration values derived from runs on 2026-12-04: learning warn 0.5 and substitute 0.8 of a local learning question (3.64 Wh measured), preparation warn 0.8 of a local teaching draft (5.11 Wh measured).",
+ "objects": [
+  {"_class": "Core::Objective", "id": "OBJ-ALM-FRUGAL", "name": "Keep each agent run within its energy limit", "category": "Green",
+   "definedBy": [{"_class": "Core::ExternalRef", "metamodel": "Team policy", "type": "Guideline", "id": "frugal-coding-agent/frugal"}]},
+  {"_class": "Core::ActivityType", "id": "alm_preparation", "name": "ALM preparation job", "description": "A job of the ALM authoring side: a Curator syllabus, Evaluator assessments, Teacher or Trainer material.", "serves": ["OBJ-ALM-FRUGAL"]},
+  {"_class": "Core::ActivityType", "id": "alm_learning", "name": "ALM learning request", "description": "A learner's question to the ALM agents, or a runtime assessment.", "expectedOutputTokens": 400, "sufficientModel": "REF-SMALL", "serves": ["OBJ-ALM-FRUGAL"]},
+  {"_class": "Core::ActivityType", "id": "alm_unspecified", "name": "ALM run without a mode", "description": "A run whose events carry no PREPARATION or LEARNING mode.", "serves": ["OBJ-ALM-FRUGAL"]},
+  {"_class": "Core::ObservationRule", "id": "OR-ALM-WITHIN", "condition": "workflow != None and workflow.limitWh != None and workflow.energyWh <= workflow.limitWh", "positive": true,
+   "message": "Run {workflow.id} used {workflow.energyWh} Wh, within its limit of {workflow.limitWh} Wh.", "evidences": "OBJ-ALM-FRUGAL", "appliesTo": []},
+  {"_class": "Core::ObservationRule", "id": "OR-ALM-OVER", "condition": "workflow != None and workflow.limitWh != None and workflow.energyWh > workflow.limitWh", "positive": false,
+   "message": "Run {workflow.id} used {workflow.energyWh} Wh, above its limit of {workflow.limitWh} Wh.", "evidences": "OBJ-ALM-FRUGAL", "appliesTo": []},
+  {"_class": "Core::SustainabilityConstraint", "id": "C-ALM-LEARN-WARN", "metricType": "ENERGY", "operator": "LE", "threshold": 1.82, "scope": "WORKFLOW", "violationPolicy": "WARN", "targetType": "alm_learning"},
+  {"_class": "Core::SustainabilityConstraint", "id": "C-ALM-LEARN-SUB", "metricType": "ENERGY", "operator": "LE", "threshold": 2.91, "scope": "WORKFLOW", "violationPolicy": "SUBSTITUTE", "targetType": "alm_learning",
+   "annotations": [{"_class": "Core::Annotation", "source": "alm", "key": "substitute", "value": "openrouter/*=qwen3.8:latest; qwen3.8:latest=gemma3:4b"}]},
+  {"_class": "Core::SustainabilityConstraint", "id": "C-ALM-PREP-WARN", "metricType": "ENERGY", "operator": "LE", "threshold": 4.09, "scope": "WORKFLOW", "violationPolicy": "WARN", "targetType": "alm_preparation"},
+  {"_class": "Core::MeasurementInstrument", "id": "MI-ESTIMATE-SCALED", "name": "estimate scaled from a local measurement", "kind": "ESTIMATE", "scopes": ["PROCESS"],
+   "method": "Output tokens x the Wh per output token measured here for a local reference model x (active parameters of the cloud model / active parameters of the reference model). Ignores data-centre hardware and PUE."},
+  {"_class": "Core::MeasurementInstrument", "id": "MI-ESTIMATE-RETRIEVAL", "name": "estimate for a document retrieval", "kind": "ESTIMATE", "scopes": ["PROCESS"],
+   "method": "Duration of the retrieval times an assumed 5 W for the retrieval process."},
+  {"_class": "Core::AIModelProfile", "id": "openrouter/nvidia/nemotron-3.5-super-vl:free", "name": "nvidia/nemotron-3.5-super-vl:free (OpenRouter)", "parameterSize": "12B", "sizeClass": "large", "inferenceMode": "SINGLE",
+   "annotations": [{"_class": "Core::Annotation", "source": "alm", "key": "referenceModel", "value": "qwen3.8:latest"},
+    {"_class": "Core::Annotation", "source": "alm", "key": "activeParamsB", "value": "12"},
+    {"_class": "Core::Annotation", "source": "alm", "key": "paramSource", "value": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16 (120B total, 12B active)"}]}
+ ]
+}

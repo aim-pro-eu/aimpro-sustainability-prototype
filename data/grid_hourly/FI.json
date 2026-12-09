@@ -406,9 +406,135 @@
 "method": "FORECASTS_HIERARCHY",
 "factor": "lifecycle",
 "updatedAt": "2026-12-04T10:49:21.001Z"
+},
+"2026-12-04T11:00:00Z": {
+"g": 84,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T11:49:44.436Z"
+},
+"2026-12-04T12:00:00Z": {
+"g": 75,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T12:49:38.620Z"
+},
+"2026-12-04T13:00:00Z": {
+"g": 65,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T13:49:34.723Z"
+},
+"2026-12-04T14:00:00Z": {
+"g": 68,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T14:19:56.688Z"
+},
+"2026-12-04T15:00:00Z": {
+"g": 63,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T15:49:22.338Z"
+},
+"2026-12-04T16:00:00Z": {
+"g": 57,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T16:50:02.854Z"
+},
+"2026-12-04T17:00:00Z": {
+"g": 55,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T17:49:33.108Z"
+},
+"2026-12-04T18:00:00Z": {
+"g": 50,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T18:49:54.433Z"
+},
+"2026-12-04T19:00:00Z": {
+"g": 45,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T19:49:32.702Z"
+},
+"2026-12-04T20:00:00Z": {
+"g": 49,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T20:19:31.280Z"
+},
+"2026-12-04T21:00:00Z": {
+"g": 47,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T21:49:34.566Z"
+},
+"2026-12-04T22:00:00Z": {
+"g": 46,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T22:50:11.985Z"
+},
+"2026-12-04T23:00:00Z": {
+"g": 47,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-04T23:49:41.461Z"
+},
+"2026-12-05T00:00:00Z": {
+"g": 51,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-05T00:19:10.527Z"
+},
+"2026-12-05T01:00:00Z": {
+"g": 49,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-05T01:50:08.477Z"
+},
+"2026-12-05T02:00:00Z": {
+"g": 50,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-05T02:34:27.265Z"
+},
+"2026-12-09T09:00:00Z": {
+"g": 125,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-09T09:50:44.172Z"
+},
+"2026-12-09T10:00:00Z": {
+"g": 124,
+"estimated": true,
+"method": "FORECASTS_HIERARCHY",
+"factor": "lifecycle",
+"updatedAt": "2026-12-09T10:19:49.037Z"
 }
 },
 "historyAt": null,
 "absent": [],
-"latestAt": 1796381981.777662
+"latestAt": 1796812629.2077188
 }

@@ -50,7 +50,7 @@ const param = k => new URLSearchParams(location.search).get(k);
 
 // Top bar. With a scenario, a second row names it and links its three views: sheet, class results, learner session.
 function topbar(here, scenario, view) {
-  const links = [['index.html', 'Scenarios'], ['teacher.html', 'New scenario'], ['learner.html', 'Learners'], ['coding.html', 'Coding agent'], ['model.html', 'Metamodel']];
+  const links = [['index.html', 'Scenarios'], ['teacher.html', 'New scenario'], ['learner.html', 'Learners'], ['coding.html', 'Coding agent'], ['alm.html', 'ALM agents'], ['model.html', 'Metamodel']];
   return el('header', { class: 'top' },
     el('div', { class: 'bar' },
       el('a', { class: 'brand', href: 'index.html' }, el('b', {}, 'AIM-PRO'), el('span', {}, 'Sustainability view')),

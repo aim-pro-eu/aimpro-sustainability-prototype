@@ -236,6 +236,8 @@ def _calls(doc):
         ms = ((call.get("returns") or {}).get("consumption") or {}).get("metrics", [])
         prim = next((m for m in ms if m.get("_class") == PRIMARY and not m.get("corroborates")), None)
         if prim and prim.get("startTime") and prim.get("endTime"):
+            if prim.get("measuredOn") not in (None, doc["objects"][0].get("device")):
+                continue   # run elsewhere (a cloud provider): this machine's power says nothing about it
             out.append((call, prim, wf))
     return out
 

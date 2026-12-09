@@ -218,6 +218,17 @@ def _same(a, b):
     return all(a.get(k) == b.get(k) for k in ("gCO2PerKWh", "estimated", "validFrom", "validTo", "zone"))
 
 
+def _zone_for(roots, em, zone):
+    """The zone whose hourly intensity prices a figure: the zone of the device it was measured on, else the session's.
+    None for a cloud device with no zone stated (its data centre is not known, so the figure gets no CO2)."""
+    dev = roots.get(em.get("measuredOn"))
+    if not dev or dev.get("_class") != "Core::DeviceContext":
+        return zone
+    if dev.get("zone"):
+        return dev["zone"]
+    return None if dev.get("deviceType") == "CLOUD_VM" else zone
+
+
 def price(doc, domain=None, final_only=False):
     """Gives every request of the session its CO2 from the cached hourly intensity of the session's zone, and
     re-prices requests whose hour has a newer value. Returns (number of figures added or changed, store points)."""
@@ -249,12 +260,15 @@ def price(doc, domain=None, final_only=False):
                    "startTime": em["startTime"], "endTime": em["endTime"], "derivedFrom": em["id"],
                    "usingIntensity": max(parts, key=lambda p: p["value"])["usingIntensity"]}
         else:
+            rzone = _zone_for(roots, em, zone)
+            if not rzone:
+                continue
             a, b = _local(em["startTime"]), _local(em["endTime"])
-            hit = hour_value(zone, (a + b) / 2, fallback=not final_only)
+            hit = hour_value(rzone, (a + b) / 2, fallback=not final_only)
             if not hit:
                 continue
             key, h, exact = hit
-            ci = _ci_record(zone, key, h)
+            ci = _ci_record(rzone, key, h)
             if ci["id"] in roots:
                 if not _same(roots[ci["id"]], ci):
                     roots[ci["id"]].update(ci)
@@ -266,7 +280,7 @@ def price(doc, domain=None, final_only=False):
                    "name": (em.get("name") or r["id"]).replace(" energy", "") + " CO2", "unit": "gCO2e",
                    "value": em["value"] / 1000.0 * h["g"], "confidence": "MEASURED" if measured else "ESTIMATED",
                    "source": "energy x %g gCO2/kWh (%s, Electricity Maps, %s %s-%s:00 UTC%s)" % (
-                       h["g"], zone, key[:10], key[11:16], "%02d" % ((int(key[11:13]) + 1) % 24),
+                       h["g"], rzone, key[:10], key[11:16], "%02d" % ((int(key[11:13]) + 1) % 24),
                        ", estimated hour" if h.get("estimated") else ", measured hour") +
                        ("" if exact else "; the hour of the call was not known yet, so the last known hour was used"),
                    "startTime": em["startTime"], "endTime": em["endTime"], "derivedFrom": em["id"], "usingIntensity": ci["id"]}
