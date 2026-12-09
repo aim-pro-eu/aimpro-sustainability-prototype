@@ -20,7 +20,7 @@ Three domains run on it here:
   `/api/alm/events`; each run becomes a workflow of the lead's calls, the specialist steps and the retrievals.
   Local calls are measured, OpenRouter calls estimated from tokens (`alm.html`, `GET /api/alm/runs`).
 
-**Read-only demo:** https://aim-pro-eu.github.io/aimpro-sustainability-prototype/ shows the recorded sessions,
+**Read-only demo:** https://aim-pro.eu/aimpro-sustainability-prototype/ shows the recorded sessions,
 class results, assessments, coding sessions and the metamodel. Asking the tutor, assessing and reviewing need the
 local server and models.
 

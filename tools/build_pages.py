@@ -45,6 +45,13 @@ def main():
     shutil.copytree(os.path.join(ROOT, "static"), OUT)
     os.makedirs(os.path.join(OUT, "snapshot"))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    for f in os.listdir(OUT):   # read-only on any host (the organization's Pages use its own domain, not github.io)
+        if f.endswith(".html"):
+            p = os.path.join(OUT, f)
+            with open(p, encoding="utf-8") as fh:
+                s = fh.read()
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="static-snapshot" content="1">', 1))
     paths = ["/api/meta", "/api/scenarios", "/api/learners", "/api/coding/sessions"]
     for sc in get("/api/scenarios"):
         paths += ["/api/class/" + sc["id"], "/api/attempts?scenario=" + sc["id"]]
